@@ -88,8 +88,10 @@ MVP: extraction, safety engine, dialogue, interactive browser demo,
 clinician dashboard, Twilio Gather webhook, tests and evaluation harness.
 The selected 2-minute-9-second synthetic demo screen recording is public
 at https://youtu.be/ngzqQ47_Xfk on Zyn Malik @ZynMalikDev; it is not a
-live Twilio call recording. Next: connect the deployed webhook to the
-Twilio trial number, verify a carefully limited live synthetic call,
+live Twilio call recording. Live synthetic dashboard: https://zainmushtaq5439.pythonanywhere.com/
+(free PythonAnywhere, extended to 25 Jan 2027; live smoke tests pass).
+Next: connect the deployed webhook to the Twilio trial number,
+verify a carefully limited live synthetic call,
 enable Conversation Relay after the promo code, tune Urdu speech and
 record a live-call demo segment. Deadline 25 Jan 2027, 5 PM Pacific.
 Synthetic data only; no clinical validation claimed.
