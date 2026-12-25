@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SehatCall Clinician Dashboard (Synthetic)</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f8f7; color: #17201c; }
+    main { width: min(1040px, calc(100% - 32px)); margin: 32px auto 56px; }
+    h1 { margin-bottom: 8px; }
+    .notice, .card, .demo { background: #fff; border: 1px solid #d7dfdb; border-radius: 14px; padding: 18px; margin: 16px 0; box-shadow: 0 2px 10px rgb(0 0 0 / 4%); }
+    .notice { border-left: 6px solid #087f5b; }
+    .urgent { background: #fff1f1; border: 1px solid #d64545; border-radius: 14px; padding: 18px; margin: 16px 0; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { border: 1px solid #dfe6e2; padding: 8px 10px; text-align: left; }
+    button, input { font: inherit; }
+    button { border: 0; border-radius: 999px; padding: 10px 16px; background: #087f5b; color: #fff; cursor: pointer; font-weight: 650; }
+    button.secondary { background: #e7f0ec; color: #145c45; }
+    button:disabled { opacity: .55; cursor: wait; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+    .chat { display: grid; gap: 10px; margin: 16px 0; }
+    .bubble { max-width: 88%; padding: 11px 14px; border-radius: 16px; line-height: 1.45; white-space: pre-wrap; }
+    .agent { background: #e8f5ef; justify-self: start; }
+    .patient { background: #e9eefc; justify-self: end; }
+    .error { display: none; background: #fff1f1; border: 1px solid #d64545; border-radius: 10px; padding: 12px; }
+    .error.visible { display: block; }
+    #answer { flex: 1 1 280px; padding: 11px 14px; border: 1px solid #b9c7c0; border-radius: 999px; }
+    .muted { color: #5b6b63; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>SehatCall — Clinician Dashboard</h1>
+  <section class="notice">
+    <strong>Synthetic demo data only.</strong> No diagnosis. No medicine dose advice.
+    Deterministic safety rules decide escalation; extraction only records what the patient said.
+  </section>
+
+  <section class="demo" aria-labelledby="demo-title">
+    <h2 id="demo-title">Try the live text-call demo</h2>
+    <p class="muted">This browser demo uses the same backend dialogue and safety core as the Twilio webhook. Use synthetic answers only.</p>
+    <div class="row">
+      <button id="start-demo" type="button">Start synthetic call</button>
+      <button id="routine-demo" class="secondary" type="button">Run routine example</button>
+      <button id="urgent-demo" class="secondary" type="button">Run urgent example</button>
+      <a href="/health">Health check</a>
+    </div>
+    <div id="demo-error" class="error" role="alert"></div>
+    <div id="chat" class="chat" aria-live="polite"></div>
+    <form id="answer-form" class="row">
+      <label class="muted" for="answer">Your synthetic answer</label>
+      <input id="answer" name="answer" autocomplete="off" placeholder="Example: 128 over 84" disabled>
+      <button id="send-answer" type="submit" disabled>Send</button>
+    </form>
+    <p id="demo-result" class="muted"></p>
+  </section>
+
+  {% if urgent %}
+  <section class="urgent">
+    <h2>URGENT — needs human review now ({{ urgent|length }})</h2>
+    {% for c in urgent %}
+      <p>{{ c.patient_code }}: {{ c.systolic }}/{{ c.diastolic }} — flags {{ c.red_flags }} — rules {{ c.rules_fired }}</p>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <h2>Synthetic patients and BP trend</h2>
+  {% for p in patients %}
+  <section class="card">
+    <h3>{{ p.label }} ({{ p.code }}) — {{ p.language }}</h3>
+    <table>
+      <thead><tr><th>Date</th><th>Systolic</th><th>Diastolic</th></tr></thead>
+      <tbody>
+      {% for r in p.readings %}
+        <tr><td>{{ r.date }}</td><td>{{ r.systolic }}</td><td>{{ r.diastolic }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% endfor %}
+
+  <h2>Recent calls</h2>
+  {% for c in calls %}
+  <section class="card">
+    <strong>{{ c.level }}</strong> {{ c.patient_code }} {{ c.systolic }}/{{ c.diastolic }}
+    medicine taken: {{ c.medicine_taken }} rules: {{ c.rules_fired }}
+    <details>
+      <summary>Transcript</summary>
+      {% for t in c.transcript %}<p><b>{{ t.speaker }}:</b> {{ t.text }}</p>{% endfor %}
+    </details>
+  </section>
+  {% else %}
+  <p>No calls yet. Start the synthetic call above.</p>
+  {% endfor %}
+</main>
+<script>
+(() => {
+  const chat = document.getElementById('chat');
+  const errorBox = document.getElementById('demo-error');
+  const result = document.getElementById('demo-result');
+  const answer = document.getElementById('answer');
+  const send = document.getElementById('send-answer');
+  const startButton = document.getElementById('start-demo');
+  const routineButton = document.getElementById('routine-demo');
+  const urgentButton = document.getElementById('urgent-demo');
+  let sessionId = null;
+  let busy = false;
+  function showError(message) { errorBox.textContent = message; errorBox.classList.add('visible'); }
+  function clearError() { errorBox.textContent = ''; errorBox.classList.remove('visible'); }
+  function addBubble(speaker, text) {
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble ' + speaker;
+    bubble.textContent = text;
+    chat.appendChild(bubble);
+    bubble.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  }
+  function setBusy(value) {
+    busy = value;
+    startButton.disabled = value;
+    routineButton.disabled = value;
+    urgentButton.disabled = value;
+    send.disabled = value || !sessionId;
+    answer.disabled = value || !sessionId;
+  }
+  async function postJson(url, body) {
+    const response = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+    let data = {};
+    try { data = await response.json(); } catch (_) {}
+    if (!response.ok) throw new Error(data.error || ('Server returned HTTP ' + response.status));
+    return data;
+  }
+  async function startCall() {
+    clearError(); result.textContent = ''; chat.replaceChildren(); setBusy(true);
+    try {
+      const data = await postJson('/api/call/start', {patient_code: 'DEMO1'});
+      sessionId = data.session_id;
+      addBubble('agent', data.agent);
+      return data;
+    } catch (error) {
+      sessionId = null;
+      showError('Could not start the demo: ' + error.message);
+      throw error;
+    } finally { setBusy(false); if (sessionId) answer.focus(); }
+  }
+  async function sendAnswer(text) {
+    if (!sessionId || busy) return null;
+    clearError(); addBubble('patient', text); setBusy(true);
+    try {
+      const data = await postJson('/api/call/step', {session_id: sessionId, text});
+      addBubble('agent', data.agent);
+      if (data.done) {
+        const level = data.summary && data.summary.level ? data.summary.level : data.state;
+        result.textContent = 'Demo complete: ' + level + '. Refresh the page to see the saved synthetic call below.';
+        sessionId = null;
+      }
+      return data;
+    } catch (error) {
+      showError('Could not send that answer: ' + error.message);
+      throw error;
+    } finally { setBusy(false); if (sessionId) answer.focus(); }
+  }
+  async function runExample(answers) {
+    try {
+      await startCall();
+      for (const text of answers) {
+        const data = await sendAnswer(text);
+        if (!data || data.done) break;
+      }
+    } catch (_) {}
+  }
+  startButton.addEventListener('click', () => startCall().catch(() => {}));
+  routineButton.addEventListener('click', () => runExample(['128 over 84', 'yes', 'yes taken', 'none']));
+  urgentButton.addEventListener('click', () => runExample(['168 over 102 and I have chest pain']));
+  document.getElementById('answer-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const text = answer.value.trim();
+    if (!text) return;
+    answer.value = '';
+    try { await sendAnswer(text); } catch (_) {}
+  });
+})();
+</script>
+</body>
+</html>
