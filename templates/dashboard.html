@@ -176,7 +176,7 @@
   document.getElementById('answer-form').addEventListener('submit', async (event) => {
     event.preventDefault();
     const text = answer.value.trim();
-    if (!text) return;
+    if (!text) { showError('Please type a synthetic answer first, for example: 128 over 84.'); answer.focus(); return; }
     answer.value = '';
     try { await sendAnswer(text); } catch (_) {}
   });
