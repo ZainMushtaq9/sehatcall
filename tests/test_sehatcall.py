@@ -5342,3 +5342,31 @@ def test_mouth_droops_and_face_tilted_one_side_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_sagging_lopsided_face_escalates():
+    # Sagging / lopsided face wordings and Roman Urdu / Urdu-script
+    # latak (hanging) without "aik taraf" filed ROUTINE, although
+    # "face droops" and "chehra aik taraf latak gaya" escalated.
+    for text in ("face sagging on one side", "my face sagged",
+                 "cheek sagging", "mouth sagging on one side",
+                 "smile only on one side",
+                 "one cheek is drooping", "cheek droops",
+                 "lips drooping on one side", "lip droops",
+                 "face looks lopsided", "lopsided smile",
+                 "lopsided face", "muskarahat aik taraf hai",
+                 "chehra latak gaya hai", "munh latak gaya hai",
+                 "chehre ka aik hissa latak gaya hai",
+                 "چہرہ لٹک گیا ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "weakness_speech" in r["red_flags"], text
+    for text in ("face is not sagging", "no lopsided smile",
+                 "chehra latak nahi gaya",
+                 "muskarahat aik taraf nahi hai",
+                 "smile is not only on one side",
+                 "my face looks tired", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

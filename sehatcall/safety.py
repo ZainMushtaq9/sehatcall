@@ -380,7 +380,32 @@ RED_FLAGS = {
                         "munh aik taraf jhuk gaya",
                         "munh ek taraf jhuk gaya",
                         "چہرہ ایک طرف جھک گیا",
-                        "منہ ایک طرف جھک گیا"],
+                        "منہ ایک طرف جھک گیا",
+                        # Sagging / lopsided face wordings and
+                        # Roman Urdu / Urdu-script latak (hanging)
+                        # without "aik taraf" filed ROUTINE,
+                        # although "face droops" and "chehra aik
+                        # taraf latak gaya" escalated: "face
+                        # sagging on one side", "lopsided smile",
+                        # "smile only on one side", "chehra latak
+                        # gaya". Negated forms ("face is not
+                        # sagging", "no lopsided smile", "chehra
+                        # latak nahi gaya") must not fire.
+                        "face sagging","face is sagging",
+                        "face sagged","mouth sagging",
+                        "cheek sagging","cheek is drooping",
+                        "cheek droops","lip droops",
+                        "lips drooping","lopsided face",
+                        "lopsided smile","face looks lopsided",
+                        "smile looks lopsided",
+                        "smile only on one side",
+                        "smile is only on one side",
+                        "chehra latak gaya","munh latak gaya",
+                        "chehre ka aik hissa latak gaya",
+                        "chehre ka ek hissa latak gaya",
+                        "muskarahat aik taraf",
+                        "muskurahat aik taraf",
+                        "چہرہ لٹک گیا","منہ لٹک گیا"],
     # Sudden vision-loss wordings filed ROUTINE with a normal reading
     # (only "vision loss" / "cannot see" were covered): "went blind
     # in one eye", "vision went black", "can't see from my left eye".
