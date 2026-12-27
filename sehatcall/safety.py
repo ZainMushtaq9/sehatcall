@@ -263,7 +263,27 @@ RED_FLAGS = {
                         "sudden blurry vision","suddenly blurry vision",
                         "vision blurry suddenly","vision suddenly blurry",
                         "vision went blurry suddenly",
-                        "vision went suddenly blurry"],
+                        "vision went suddenly blurry",
+                        # Roman Urdu double vision ("dohri nazar"),
+                        # sudden-darkening ("aankhon ke aage
+                        # andhera", "sab kala nazar", "everything
+                        # went dark", "vision blacked out") and
+                        # reversed sudden-blur wordings filed ROUTINE,
+                        # although English "double vision" / "vision
+                        # went black" escalated. Negated forms
+                        # ("dohri nazar nahi hai", "everything did not
+                        # go dark") must not fire.
+                        "dohri nazar","dohari nazar","دوہری نظر",
+                        "aankhon ke aage andhera",
+                        "aankhon ke age andhera",
+                        "آنکھوں کے آگے اندھیرا",
+                        "sab kala nazar","sab kaala nazar",
+                        "everything went dark","everything goes dark",
+                        "vision blacked out",
+                        "nazar dhundli ho gayi achanak",
+                        "achanak nazar dhundli",
+                        "suddenly everything looks blurry",
+                        "suddenly everything looks blurred"],
     # Thunderclap / bursting-head wordings filed ROUTINE with a normal
     # reading (only "severe/worst headache" and shadeed sar dard were
     # covered). Escalation only, no diagnosis; negated forms ("no
@@ -2467,10 +2487,14 @@ def _is_negated(t, idx, phrase):
             r"\s+phool\b", t[idx + len(phrase):]):
         return True
     # "do nazar nahi aa raha" = NOT seeing double; the "nazar nahi"
-    # phrase (cannot see) must not fire on it. Same in Urdu script.
-    if phrase == "nazar nahi" and _re.search(r"\bdo\s+$", t[:idx]):
+    # phrase (cannot see) must not fire on it. Same for "dohri nazar
+    # nahi hai" (no double vision) and "sab kala nazar nahi aa raha"
+    # (not seeing everything black), and in Urdu script.
+    if phrase == "nazar nahi" and _re.search(
+            r"\b(?:do|dohri|dohari|kala|kaala)\s+$", t[:idx]):
         return True
-    if phrase.startswith("نظر نہیں") and t[:idx].rstrip().endswith("دو"):
+    if phrase.startswith("نظر نہیں") and t[:idx].rstrip().endswith(
+            ("دو", "دوہری", "کالا")):
         return True
     # "blue lipstick" contains "blue lips" as a substring.
     if phrase == "blue lips" and t[idx + len(phrase):].startswith("tick"):

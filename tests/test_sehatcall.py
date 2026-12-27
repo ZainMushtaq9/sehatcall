@@ -5032,3 +5032,32 @@ def test_future_faint_and_bohat_chakkar_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_dohri_nazar_and_sudden_darkening_escalate():
+    # Roman Urdu double vision, sudden-darkening and reversed
+    # sudden-blur wordings filed ROUTINE, although English "double
+    # vision" / "vision went black" escalated. The negated forms
+    # contain the "nazar nahi" cannot-see phrase and must not fire.
+    for text in ("dohri nazar aa rahi hai", "dohari nazar hai",
+                 "دوہری نظر آ رہی ہے",
+                 "aankhon ke aage andhera aa gaya",
+                 "آنکھوں کے آگے اندھیرا آ گیا",
+                 "sab kala nazar aa raha hai",
+                 "everything went dark suddenly",
+                 "my vision blacked out",
+                 "nazar dhundli ho gayi achanak",
+                 "suddenly everything looks blurry",
+                 "dohri nazar nahi, kuch nazar nahi aa raha"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "vision_loss" in r["red_flags"], text
+    for text in ("dohri nazar nahi hai", "دوہری نظر نہیں ہے",
+                 "aankhon ke aage andhera nahi hai",
+                 "sab kala nazar nahi aa raha",
+                 "everything did not go dark",
+                 "vision is a little blurry today", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
