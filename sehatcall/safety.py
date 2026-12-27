@@ -279,6 +279,28 @@ RED_FLAGS = {
                         "words are coming out garbled",
                         "words coming out mixed up",
                         "words are coming out mixed up",
+                        # Jumbled / mixed-up / cannot-find-words speech
+                        # filed ROUTINE (garbled and coming-out-mixed-up
+                        # were covered). Negated forms ("words are not
+                        # jumbled", "not mixing up my words", "alfaz
+                        # ulat pulat nahi ho rahe") must not fire.
+                        "words are coming out jumbled",
+                        "words coming out jumbled",
+                        "words are jumbled","jumbled words",
+                        "speech is jumbled","jumbled speech",
+                        "words are mixed up","mixing up my words",
+                        "mixing up words","mixed up words",
+                        "cannot find my words","can't find my words",
+                        "cannot find the words","can't find the words",
+                        "cannot find the right words",
+                        "struggling to find words",
+                        "words will not come out",
+                        "words won't come out",
+                        "talking nonsense",
+                        "alfaz ulat pulat","lafz nahi mil rahe",
+                        "alfaz nahi mil rahe",
+                        "الفاظ الٹ پلٹ","لفظ نہیں مل رہے",
+                        "الفاظ نہیں مل رہے",
                         # Limb-weakness word order / spelling variants
                         # filed ROUTINE (only "arm weak", "arm feels
                         # weak" and "tang kamzor" were covered): "arm
@@ -2852,7 +2874,7 @@ def _is_negated(t, idx, phrase):
     uwords = _re.findall(r"[^\W\d_]+", after_clause)
     for i, w in enumerate(uwords[:3]):
         if w == "نہیں" and (i + 1 == len(uwords) or uwords[i + 1] in
-                ("ہے", "ہیں", "ہوں", "تھا", "تھی", "تھے", "ہوا", "ہوئی", "ہوئے", "آ",
+                ("ہے", "ہیں", "ہوں", "تھا", "تھی", "تھے", "ہوا", "ہوئی", "ہوئے", "ہو", "آ",
                  "لگی", "لگا", "گئی", "گیا", "گری", "گرا", "پڑا", "پڑی")):
             return True
     # A bare trailing "no" answering the phrase: "chest pain? no".

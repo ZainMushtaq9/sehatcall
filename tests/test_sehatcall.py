@@ -5503,3 +5503,36 @@ def test_leg_function_loss_escalates():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_jumbled_mixed_cannot_find_words_escalates():
+    # Jumbled/mixed-up words, cannot find words, words will not come
+    # out and talking nonsense filed ROUTINE, although garbled speech
+    # and words coming out mixed up escalated.
+    for text in ("words are coming out jumbled",
+                 "my words are jumbled", "jumbled words",
+                 "speech is jumbled", "my words are mixed up",
+                 "words are mixed up",
+                 "I keep mixing up my words", "mixing up words",
+                 "I cannot find my words", "can't find the words",
+                 "I cannot find the right words",
+                 "struggling to find words",
+                 "words will not come out", "words won't come out",
+                 "talking nonsense suddenly",
+                 "alfaz ulat pulat ho rahe hain",
+                 "lafz nahi mil rahe", "alfaz nahi mil rahe",
+                 "الفاظ الٹ پلٹ ہو رہے ہیں", "لفظ نہیں مل رہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("words are not jumbled", "no jumbled words",
+                 "my words are not mixed up",
+                 "I am not mixing up my words",
+                 "I can find my words fine", "words come out fine",
+                 "not talking nonsense",
+                 "alfaz ulat pulat nahi ho rahe",
+                 "lafz mil rahe hain",
+                 "الفاظ الٹ پلٹ نہیں ہو رہے", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
