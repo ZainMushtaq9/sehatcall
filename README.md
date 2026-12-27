@@ -62,8 +62,8 @@ Patient phone -> Twilio number -> Gather webhook / Conversation Relay
 ## Evaluation (synthetic, refreshed 27 Dec 2026)
 `python3 eval/run_eval.py`: extraction 12/12, red-flag recall 10/10,
 false urgent on negated symptoms 0/6, dialogue completion 8/8.
-`python3 run_tests.py`: 193 passed, 0 failed, 1 skipped in an environment
-without Flask on 27 Dec 2026; the suite contains 194 tests including the
+`python3 run_tests.py`: 194 passed, 0 failed, 1 skipped in an environment
+without Flask on 27 Dec 2026; the suite contains 195 tests including the
 Flask endpoint test. Negated symptoms ("no chest pain") do not escalate;
 implausible readings are re-asked; Urdu compound numbers supported.
 

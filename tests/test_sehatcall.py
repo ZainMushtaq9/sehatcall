@@ -4657,3 +4657,42 @@ def test_blood_stained_vomit_and_bloody_sputum_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_blood_clots_in_urine_stool_vomit_sputum_escalate():
+    # Clot forms filed ROUTINE with a normal reading, although
+    # "blood in urine" and "vomiting blood clots" escalated.
+    cases = (("blood clots in urine", "blood_in_urine_or_stool"),
+             ("blood clots in my urine", "blood_in_urine_or_stool"),
+             ("blood clots in stool", "blood_in_urine_or_stool"),
+             ("blood clots in my stool", "blood_in_urine_or_stool"),
+             ("khoon ke lothre peshab mein",
+              "blood_in_urine_or_stool"),
+             ("khoon ke lothre pakhanay mein",
+              "blood_in_urine_or_stool"),
+             ("pakhana mein khoon ke lothre",
+              "blood_in_urine_or_stool"),
+             ("پیشاب میں خون کے لوتھڑے", "blood_in_urine_or_stool"),
+             ("پاخانے میں خون کے لوتھڑے", "blood_in_urine_or_stool"),
+             ("blood clots in vomit", "vomiting_blood"),
+             ("blood clots in my vomit", "vomiting_blood"),
+             ("khoon ke lothre ulti mein", "vomiting_blood"),
+             ("الٹی میں خون کے لوتھڑے", "vomiting_blood"),
+             ("blood clots in sputum", "coughing_blood"),
+             ("khoon ke lothre balgham mein", "coughing_blood"),
+             ("بلغم میں خون کے لوتھڑے", "coughing_blood"))
+    for text, flag in cases:
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert flag in r["red_flags"], (text, r["red_flags"])
+    for text in ("no blood clots in urine",
+                 "blood clots in urine nahi hain",
+                 "no blood clots in vomit",
+                 "blood clots in sputum nahi hain",
+                 "khoon ke lothre peshab mein nahi hain",
+                 "clear urine", "normal stool", "clear sputum",
+                 "vomited once", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

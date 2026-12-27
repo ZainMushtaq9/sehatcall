@@ -293,7 +293,17 @@ RED_FLAGS = {
                        # plain vomiting must not fire.
                        "blood-stained vomit","blood stained vomit",
                        "vomit is bloody","khoon wali ulti",
-                       "ulti khoon wali","خون والی الٹی"],
+                       "ulti khoon wali","خون والی الٹی",
+                       # Clot forms ("blood clots in vomit",
+                       # "khoon ke lothre ulti mein") filed ROUTINE;
+                       # only "vomiting blood clots" matched.
+                       # Negated forms must not fire.
+                       "blood clots in vomit",
+                       "blood clots in my vomit",
+                       "blood clots in the vomit",
+                       "khoon ke lothre ulti mein",
+                       "ulti mein khoon ke lothre",
+                       "الٹی میں خون کے لوتھڑے"],
     # Convulsion wordings filed ROUTINE with a normal reading (only
     # "seizure" / "had a fit" / "dora para" were covered):
     # "he is convulsing", "shaking uncontrollably", "mirgi ka dora"
@@ -498,7 +508,14 @@ RED_FLAGS = {
                    "sputum is bloody","haemoptysis","hemoptysis",
                    "khoon wala balgham","balgham mein khoon",
                    "balgham main khoon","بلغم میں خون",
-                   "خون والا بلغم"],
+                   "خون والا بلغم",
+                   # Clot forms ("blood clots in sputum",
+                   # "khoon ke lothre balgham mein") filed ROUTINE.
+                   "blood clots in sputum",
+                   "blood clots in my sputum",
+                   "blood clots in the sputum",
+                   "khoon ke lothre balgham mein",
+                   "بلغم میں خون کے لوتھڑے"],
     # Blood in urine or stool / black stools filed ROUTINE with a
     # normal reading. Escalation only, no diagnosis; negated forms
     # ("no blood in urine", "peshab mein khoon nahi hai") must not fire.
@@ -544,7 +561,25 @@ RED_FLAGS = {
                    "urine is bloody","khoon wala pakhana",
                    "khoon wala pakhane","khoon wala peshab",
                    "pakhana khoon wala","peshab khoon wala",
-                   "خون والا پاخانہ","خون والا پیشاب"],
+                   "خون والا پاخانہ","خون والا پیشاب",
+                   # Clot forms ("blood clots in urine/stool",
+                   # "khoon ke lothre peshab mein") filed ROUTINE;
+                   # only "clots of blood in urine" matched. A
+                   # clot elsewhere ("blood clot in my leg") and
+                   # negated forms must not fire here.
+                   "blood clots in urine",
+                   "blood clots in my urine",
+                   "blood clots in the urine",
+                   "blood clots in stool",
+                   "blood clots in my stool",
+                   "blood clots in the stool",
+                   "blood clots in stools",
+                   "khoon ke lothre peshab mein",
+                   "khoon ke lothre pakhanay mein",
+                   "khoon ke lothre pakhane mein",
+                   "pakhana mein khoon ke lothre",
+                   "پیشاب میں خون کے لوتھڑے",
+                   "پاخانے میں خون کے لوتھڑے"],
     # Severe abdominal pain filed ROUTINE with a normal reading.
     # Escalation only, no diagnosis; negated forms ("no severe
     # stomach pain", "pait mein shadeed dard nahi hai") and a mild
