@@ -5470,3 +5470,36 @@ def test_hand_function_loss_escalates():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_leg_function_loss_escalates():
+    # Named-side dragging, knee buckling, leg giving way, stumbling
+    # to one side, cannot lift a named foot, leg will not bear
+    # weight, tripping over a foot and foot slapping the ground
+    # filed ROUTINE, although leg-is-dragging / cannot-lift-my-leg
+    # escalated. Bare "cannot walk" stays excluded by design
+    # (cannot walk fast/far).
+    for text in ("dragging my left leg", "dragging my right foot",
+                 "my knee keeps buckling", "my left leg gives way",
+                 "I keep stumbling to one side",
+                 "I cannot lift my left foot",
+                 "I cannot lift my right foot",
+                 "my leg will not bear weight",
+                 "I keep tripping over my right foot",
+                 "my right foot slaps the ground",
+                 "ٹانگ گھسیٹ کر چل رہا ہوں"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("my leg is not dragging",
+                 "my knee is not buckling",
+                 "my leg does not give way",
+                 "not stumbling to one side",
+                 "I can lift my left foot",
+                 "my leg will bear weight",
+                 "not tripping over my right foot",
+                 "my foot does not slap the ground",
+                 "I can walk normally", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

@@ -2349,7 +2349,29 @@ RED_FLAGS = {
                    "tang ghaseet raha","tang ghaseet rahi",
                    "paon ghaseet kar chal","tang ghaseet kar chal",
                    "اچانک پاؤں گھسیٹ","پاؤں گھسیٹ رہا",
-                   "پاؤں گھسیٹ رہی","ٹانگ گھسیٹ رہا"],
+                   "پاؤں گھسیٹ رہی","ٹانگ گھسیٹ رہا",
+                   # Leg-function loss filed ROUTINE: named-side
+                   # dragging, knee buckling, leg giving way,
+                   # stumbling to one side, cannot lift a named
+                   # foot, leg will not bear weight, tripping over
+                   # a foot, foot slapping the ground, Urdu-script
+                   # dragging the leg while walking. Negated /
+                   # can-do forms must not fire.
+                   "dragging my left leg","dragging my right leg",
+                   "dragging my left foot","dragging my right foot",
+                   "knee keeps buckling","knee is buckling",
+                   "leg gives way","leg gave way",
+                   "stumbling to one side","stumble to one side",
+                   "cannot lift my left foot",
+                   "cannot lift my right foot",
+                   "can't lift my left foot",
+                   "can't lift my right foot",
+                   "leg will not bear weight",
+                   "leg won't bear weight",
+                   "tripping over my left foot",
+                   "tripping over my right foot",
+                   "foot slaps the ground","foot slapping the ground",
+                   "ٹانگ گھسیٹ کر چل","پاؤں گھسیٹ کر چل"],
     # Sudden difficulty understanding speech / words making no
     # sense filed ROUTINE with a normal reading (slurred speech
     # and words-not-coming-out were covered, not understanding
