@@ -1564,7 +1564,29 @@ RED_FLAGS = {
                    "blood sugar dropped","sugar is low","sugar low",
                    "sugar kam ho gayi","sugar kam ho gaya",
                    "hypoglycaemia","hypoglycemia","hypoglycaemic",
-                   "hypoglycemic","شوگر کم","شوگر لو"],
+                   "hypoglycemic","شوگر کم","شوگر لو",
+                   # Severity-inserted and glucose-synonym forms filed
+                   # ROUTINE ("blood sugar is very low" — "very" breaks
+                   # the "blood sugar is low" substring; "glucose is
+                   # low" — only the sugar wording was covered), as
+                   # did Roman Urdu / Urdu-script "sugar bohat kam"
+                   # (only "sugar kam ho gayi" was covered). Negated
+                   # forms ("blood sugar is not very low", "glucose
+                   # is not low", "sugar bohat kam nahi hai") and a
+                   # slightly/a-bit low sugar must not fire.
+                   "blood sugar is very low","sugar is very low",
+                   "blood sugar is extremely low",
+                   "sugar is extremely low",
+                   "blood sugar is dangerously low",
+                   "sugar is dangerously low",
+                   "blood sugar very low","sugar very low",
+                   "glucose is low","glucose low","low glucose",
+                   "blood glucose is low","blood glucose low",
+                   "low blood glucose","glucose is very low",
+                   "blood glucose is very low",
+                   "sugar bohat kam","sugar bahut kam",
+                   "sugar bohat low","sugar bahut low",
+                   "شوگر بہت کم","شوگر بہت لو"],
     # A very-high-blood-sugar report filed ROUTINE with a normal
     # reading (only the low-sugar wording was covered). Escalation
     # only, no diagnosis or treatment advice; negated forms
@@ -1584,7 +1606,19 @@ RED_FLAGS = {
                    "hyperglycaemia","hyperglycemia",
                    "hyperglycaemic","hyperglycemic",
                    "diabetic ketoacidosis","ketoacidosis",
-                   "شوگر بہت زیادہ"],
+                   "شوگر بہت زیادہ",
+                   # Glucose-synonym forms filed ROUTINE ("glucose is
+                   # very high") although the sugar wording escalated.
+                   # Only the very/extremely/dangerously wording is
+                   # stated, so a slightly/a-bit high glucose and
+                   # negated forms ("glucose is not very high") must
+                   # not fire.
+                   "glucose is very high","blood glucose is very high",
+                   "very high glucose","very high blood glucose",
+                   "glucose is extremely high",
+                   "blood glucose is extremely high",
+                   "glucose is dangerously high",
+                   "blood glucose is dangerously high"],
     # Blue lips / fingertips (cyanosis) filed ROUTINE with a normal
     # reading. Escalation only, no diagnosis; negated forms ("no blue
     # lips", "hont neele nahi hain") and blue lipstick/clothing must

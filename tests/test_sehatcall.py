@@ -5658,3 +5658,36 @@ def test_roman_urdu_achanak_inserted_limb_forms_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_very_low_and_glucose_sugar_forms_escalate():
+    # Severity-inserted ("blood sugar is very low"), glucose-synonym
+    # ("glucose is low" / "glucose is very high") and Roman Urdu /
+    # Urdu-script "sugar bohat kam" forms filed ROUTINE, although
+    # "sugar is low" and "sugar is very high" escalated. Negated and
+    # slightly/a-bit forms must not fire.
+    for text in ("blood sugar is very low", "sugar is very low",
+                 "blood sugar is extremely low",
+                 "blood sugar is dangerously low",
+                 "glucose is low", "glucose low", "low glucose",
+                 "blood glucose is low", "glucose is very low",
+                 "glucose is very high",
+                 "blood glucose is very high", "very high glucose",
+                 "glucose is extremely high",
+                 "sugar bohat kam ho gayi hai", "sugar bahut kam hai",
+                 "sugar bohat low hai",
+                 "شوگر بہت کم ہو گئی ہے", "شوگر بہت لو ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("blood sugar is not very low", "sugar is not low",
+                 "glucose is not low", "blood sugar is a bit low",
+                 "sugar slightly low", "glucose is normal",
+                 "sugar bohat kam nahi hai", "شوگر بہت کم نہیں ہے",
+                 "blood sugar is a bit high",
+                 "glucose is slightly high",
+                 "glucose is not very high", "glucose is a bit high",
+                 "sugar bohat low nahi hai", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
