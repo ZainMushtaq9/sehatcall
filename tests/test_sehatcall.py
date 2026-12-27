@@ -5212,3 +5212,26 @@ def test_limb_weak_word_order_and_taang_kamzor_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_numb_limb_side_weak_and_uneven_face_escalate():
+    # Adjective-first "numb arm", copula "right side is weak" and
+    # "face has drooped" / "face looks uneven" filed ROUTINE, although
+    # "arm numb", "right side weak", "face drooping" and "uneven
+    # smile" escalated.
+    for text in ("numb arm", "my numb leg", "numb hand", "numb face",
+                 "right side is weak", "left side is weak",
+                 "weak right side", "weak left side",
+                 "face has drooped", "mouth has drooped",
+                 "face looks uneven", "uneven face"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "weakness_speech" in r["red_flags"], text
+    for text in ("no numb arm", "numb arm? no",
+                 "right side is not weak", "face is not uneven",
+                 "numb with cold", "I feel weak today",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

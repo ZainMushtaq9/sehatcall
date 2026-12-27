@@ -285,7 +285,24 @@ RED_FLAGS = {
                         "taang kamzor","pair kamzor","paon kamzor",
                         "paun kamzor",
                         "بازو کمزور","ٹانگ کمزور","ہاتھ کمزور",
-                        "پاؤں کمزور"],
+                        "پاؤں کمزور",
+                        # Adjective-first numbness, copula side-weakness
+                        # and drooped/uneven-face wordings filed ROUTINE
+                        # (only "arm numb", "right side weak", "face
+                        # drooping" and "uneven smile" were covered):
+                        # "numb arm", "right side is weak", "weak left
+                        # side", "face has drooped", "face looks
+                        # uneven". Limb/face-specific only, so "numb
+                        # with cold" does not fire; negated forms
+                        # ("no numb arm", "right side is not weak",
+                        # "face is not uneven") must not fire.
+                        "numb arm","numb leg","numb hand","numb foot",
+                        "numb face","numb arms","numb legs","numb hands",
+                        "right side is weak","left side is weak",
+                        "weak right side","weak left side",
+                        "face has drooped","mouth drooped",
+                        "mouth has drooped","face looks uneven",
+                        "face is uneven","uneven face"],
     # Sudden vision-loss wordings filed ROUTINE with a normal reading
     # (only "vision loss" / "cannot see" were covered): "went blind
     # in one eye", "vision went black", "can't see from my left eye".
