@@ -5235,3 +5235,61 @@ def test_numb_limb_side_weak_and_uneven_face_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_one_sided_face_numbness_roman_urdu_escalates():
+    # "chehre ka aik hissa sunn hai" / Urdu-script equivalent filed
+    # ROUTINE, although "face numb on one side" and "chehra sunn"
+    # escalated.
+    for text in ("chehre ka aik hissa sunn hai",
+                 "chehre ka ek hissa sunn hai",
+                 "chehre ki aik taraf sunn hai",
+                 "chehre ki ek taraf sunn hai",
+                 "چہرے کا ایک حصہ سن ہے",
+                 "چہرے کی ایک طرف سن ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "weakness_speech" in r["red_flags"], text
+    for text in ("chehre ka aik hissa sunn nahi hai",
+                 "چہرے کا ایک حصہ سن نہیں ہے",
+                 "no numb face", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
+
+
+def test_half_face_and_one_side_face_weak_escalate():
+    # Half-face / munh numbness and one-sided face weakness filed
+    # ROUTINE, although "chehre ka aik hissa sunn" and "right side
+    # is weak" escalated.
+    for text in ("chehre ka aadha hissa sunn hai",
+                 "chehra aadha sunn hai",
+                 "munh ka aik hissa sunn hai",
+                 "munh ki aik taraf sunn hai",
+                 "munh ka aadha hissa sunn hai",
+                 "chehre ki dahini taraf sunn hai",
+                 "چہرے کا آدھا حصہ سن ہے",
+                 "منہ کا ایک حصہ سن ہے",
+                 "one side of face weak",
+                 "one side of my face is weak",
+                 "half face weak",
+                 "half of my face is weak",
+                 "face weak on one side",
+                 "chehre ka aik hissa kamzor hai",
+                 "chehre ka aadha hissa kamzor hai",
+                 "چہرے کا ایک حصہ کمزور ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "weakness_speech" in r["red_flags"], text
+    for text in ("chehre ka aadha hissa sunn nahi hai",
+                 "munh ka aik hissa sunn nahi hai",
+                 "چہرے کا آدھا حصہ سن نہیں ہے",
+                 "one side of my face is not weak",
+                 "no half face weak",
+                 "chehre ka aik hissa kamzor nahi hai",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

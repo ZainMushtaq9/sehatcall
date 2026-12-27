@@ -302,7 +302,56 @@ RED_FLAGS = {
                         "weak right side","weak left side",
                         "face has drooped","mouth drooped",
                         "mouth has drooped","face looks uneven",
-                        "face is uneven","uneven face"],
+                        "face is uneven","uneven face",
+                        # One-sided face numbness in Roman Urdu /
+                        # Urdu script filed ROUTINE, although
+                        # "face numb on one side" and "chehra sunn"
+                        # escalated: the aik-hissa/aik-taraf wording
+                        # breaks the "chehra sunn" substring. Negated
+                        # forms ("chehre ka aik hissa sunn nahi hai")
+                        # must not fire.
+                        "chehre ka aik hissa sunn",
+                        "chehre ka ek hissa sunn",
+                        "chehre ki aik taraf sunn",
+                        "chehre ki ek taraf sunn",
+                        "chehre ka aik side sunn",
+                        "چہرے کا ایک حصہ سن",
+                        "چہرے کی ایک طرف سن",
+                        # Half-face / munh (mouth) and one-sided
+                        # face-weakness variants of the same sign
+                        # filed ROUTINE: "chehre ka aadha hissa
+                        # sunn", "munh ka aik hissa sunn", "one side
+                        # of face weak", "chehre ka aik hissa
+                        # kamzor". Negated forms ("chehre ka aadha
+                        # hissa sunn nahi hai", "one side of my face
+                        # is not weak") must not fire.
+                        "chehre ka aadha hissa sunn",
+                        "chehre ki aadhi taraf sunn",
+                        "chehra aadha sunn",
+                        "munh ka aik hissa sunn",
+                        "munh ka ek hissa sunn",
+                        "munh ki aik taraf sunn",
+                        "munh ki ek taraf sunn",
+                        "munh ka aadha hissa sunn",
+                        "chehre ki dahini taraf sunn",
+                        "chehre ki bayein taraf sunn",
+                        "chehre ki baayein taraf sunn",
+                        "چہرے کا آدھا حصہ سن",
+                        "منہ کا ایک حصہ سن",
+                        "منہ کی ایک طرف سن",
+                        "one side of face weak",
+                        "one side of my face is weak",
+                        "one side of the face is weak",
+                        "half face weak","half of face weak",
+                        "half of my face is weak",
+                        "face weak on one side",
+                        "chehre ka aik hissa kamzor",
+                        "chehre ka ek hissa kamzor",
+                        "chehre ki aik taraf kamzor",
+                        "chehre ka aadha hissa kamzor",
+                        "munh ka aik hissa kamzor",
+                        "چہرے کا ایک حصہ کمزور",
+                        "چہرے کا آدھا حصہ کمزور"],
     # Sudden vision-loss wordings filed ROUTINE with a normal reading
     # (only "vision loss" / "cannot see" were covered): "went blind
     # in one eye", "vision went black", "can't see from my left eye".
