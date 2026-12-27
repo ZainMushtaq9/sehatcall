@@ -5691,3 +5691,43 @@ def test_very_low_and_glucose_sugar_forms_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_present_tense_vision_seizure_spreading_pain_escalate():
+    # Present-tense / inserted-word forms filed ROUTINE with a normal
+    # reading: "vision went dark", "everything went black", singular
+    # "aankh ke saamne andhera", Urdu-script andhera, "daura par raha
+    # hai" (seizure happening now) and spreading pain "dard baazu tak
+    # phail raha hai" / "pain is spreading to my jaw", although the
+    # completed/plain forms escalated. Negated forms, a room going
+    # dark and bare "dard phail raha hai" (no destination) must not fire.
+    for text in ("my vision went dark suddenly", "vision went dark",
+                 "everything went black suddenly",
+                 "aankh ke saamne andhera aa gaya",
+                 "aankh ke samne andhera aa gaya hai",
+                 "آنکھوں کے سامنے اندھیرا آ گیا",
+                 "آنکھ کے سامنے اندھیرا آ گیا",
+                 "daura par raha hai", "us ko daura par raha hai",
+                 "dora par raha hai", "doura par raha hai",
+                 "دورہ پڑ رہا ہے",
+                 "dard baazu tak phail raha hai",
+                 "dard kandhay tak phail raha hai",
+                 "dard jabray tak phail raha hai",
+                 "درد بازو تک پھیل رہا ہے",
+                 "pain is spreading to my jaw",
+                 "pain is spreading to my left arm"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("vision did not go dark",
+                 "everything did not go black",
+                 "aankh ke saamne andhera nahi aaya",
+                 "آنکھوں کے سامنے اندھیرا نہیں آیا",
+                 "daura nahi par raha", "دورہ نہیں پڑ رہا",
+                 "dard baazu tak nahi phail raha",
+                 "pain is not spreading to my jaw",
+                 "room went dark when light went out",
+                 "dard phail raha hai", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

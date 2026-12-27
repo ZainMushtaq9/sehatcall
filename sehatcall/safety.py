@@ -523,7 +523,19 @@ RED_FLAGS = {
                         "nazar dhundli ho gayi achanak",
                         "achanak nazar dhundli",
                         "suddenly everything looks blurry",
-                        "suddenly everything looks blurred"],
+                        "suddenly everything looks blurred",
+                        # "Vision went dark" / "everything went black"
+                        # and singular-eye / Urdu-script andhera
+                        # filed ROUTINE, although "vision went
+                        # black" / "everything went dark" escalated.
+                        # Negated forms ("vision did not go dark",
+                        # "aankh ke saamne andhera nahi aaya") do
+                        # not match; a room going dark does not fire.
+                        "vision went dark","everything went black",
+                        "aankh ke saamne andhera",
+                        "aankh ke samne andhera",
+                        "آنکھوں کے سامنے اندھیرا",
+                        "آنکھ کے سامنے اندھیرا"],
     # Thunderclap / bursting-head wordings filed ROUTINE with a normal
     # reading (only "severe/worst headache" and shadeed sar dard were
     # covered). Escalation only, no diagnosis; negated forms ("no
@@ -644,7 +656,15 @@ RED_FLAGS = {
                 # spellings were covered. Negated "doura nahi para"
                 # must not fire.
                 "doura para","doura pada","doura par gaya",
-                "doura pad gaya","mirgi ka doura"],
+                "doura pad gaya","mirgi ka doura",
+                # Present-continuous forms filed ROUTINE ("daura
+                # par raha hai"); only completed para/par-gaya
+                # forms were covered. Negated "daura nahi par
+                # raha" does not match and must not fire.
+                "daura par raha","daura pad raha",
+                "dora par raha","dora pad raha",
+                "doura par raha","doura pad raha",
+                "دورہ پڑ رہا","دورہ پڑ رہی"],
     # Severe / unstoppable bleeding filed ROUTINE with a normal
     # reading. Only heavy or not-stopping bleeding fires; a mild
     # nosebleed that stopped and negated forms ("no heavy bleeding",
@@ -1157,7 +1177,23 @@ RED_FLAGS = {
                    "pain going down my left arm",
                    "pain going down my arm",
                    "pain going down the left arm",
-                   "درد بائیں بازو تک جا رہا"],
+                   "درد بائیں بازو تک جا رہا",
+                   # Spreading (phail raha) forms and "pain is
+                   # spreading to" filed ROUTINE, although
+                   # "dard baazu tak ja raha" / "pain spreading
+                   # to" escalated. Destination is stated, so
+                   # bare "dard phail raha hai" does not fire;
+                   # negated forms do not match.
+                   "pain is spreading to",
+                   "dard baazu tak phail raha",
+                   "dard bazu tak phail raha",
+                   "dard kandhay tak phail raha",
+                   "dard kandhe tak phail raha",
+                   "dard jabray tak phail raha",
+                   "dard jabre tak phail raha",
+                   "درد بازو تک پھیل رہا",
+                   "درد جبڑے تک پھیل رہا",
+                   "درد کندھے تک پھیل رہا"],
     # Altered consciousness (cannot stay awake, unresponsive, not
     # waking) filed ROUTINE with a normal reading. Escalation only,
     # no diagnosis; negated forms ("not unresponsive", "no trouble
@@ -2988,6 +3024,7 @@ def _is_negated(t, idx, phrase):
     for i, w in enumerate(uwords[:3]):
         if w == "نہیں" and (i + 1 == len(uwords) or uwords[i + 1] in
                 ("ہے", "ہیں", "ہوں", "تھا", "تھی", "تھے", "ہوا", "ہوئی", "ہوئے", "ہو", "آ",
+                 "آیا", "آئی", "آئے",
                  "لگی", "لگا", "گئی", "گیا", "گری", "گرا", "پڑا", "پڑی")):
             return True
     # A bare trailing "no" answering the phrase: "chest pain? no".
