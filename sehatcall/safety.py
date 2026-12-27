@@ -438,7 +438,20 @@ RED_FLAGS = {
                         "chehre ka ek hissa latak gaya",
                         "muskarahat aik taraf",
                         "muskurahat aik taraf",
-                        "چہرہ لٹک گیا","منہ لٹک گیا"],
+                        "چہرہ لٹک گیا","منہ لٹک گیا",
+                        # Sudden numbness with achanak inserted filed
+                        # ROUTINE ("haath achanak sun ho gaya") although
+                        # "haath sun" escalated; the adverb broke the
+                        # substring. Negated forms must not fire.
+                        "haath achanak sun","baazu achanak sun",
+                        "bazu achanak sun","taang achanak sun",
+                        "tang achanak sun","pair achanak sun",
+                        "chehra achanak sun","munh achanak sun",
+                        "haath mein achanak sunpan",
+                        "baazu mein achanak sunpan",
+                        "ہاتھ اچانک سن","بازو اچانک سن",
+                        "ٹانگ اچانک سن","پاؤں اچانک سن",
+                        "چہرہ اچانک سن"],
     # Sudden vision-loss wordings filed ROUTINE with a normal reading
     # (only "vision loss" / "cannot see" were covered): "went blind
     # in one eye", "vision went black", "can't see from my left eye".
@@ -1081,7 +1094,14 @@ RED_FLAGS = {
                    "aik taang sooj","ek taang sooj","taang sooj gayi",
                    "taang mein shadeed dard","shadeed taang dard",
                    "ایک ٹانگ سوج","ٹانگ سوج گئی",
-                   "ٹانگ میں شدید درد","پنڈلی میں شدید درد"],
+                   "ٹانگ میں شدید درد","پنڈلی میں شدید درد",
+                   # Sudden leg swelling with achanak inserted filed
+                   # ROUTINE ("taang achanak sooj gayi") although
+                   # "taang sooj gayi" escalated.
+                   "taang achanak sooj","tang achanak sooj",
+                   "taang mein achanak soojan",
+                   "tang mein achanak soojan",
+                   "ٹانگ اچانک سوج","ٹانگ میں اچانک سوجن"],
     # Pain radiating to the arm/jaw, left-arm pain, or severe jaw pain
     # filed ROUTINE with a normal reading. Escalation only, no
     # diagnosis; negated forms ("no pain radiating to my arm",
@@ -2274,7 +2294,14 @@ RED_FLAGS = {
                    "arm drifts down","arm drifting down",
                    "arm keeps falling down","arm keeps dropping down",
                    "left arm keeps falling","right arm keeps falling",
-                   "ٹانگ اٹھا نہیں سکتی","ہاتھ اٹھا نہیں سکتی"],
+                   "ٹانگ اٹھا نہیں سکتی","ہاتھ اٹھا نہیں سکتی",
+                   # taang (double-a) / plural taangein not-moving
+                   # spellings filed ROUTINE although "tang hil nahi
+                   # rahi" escalated.
+                   "taang hil nahi rahi","taangein hil nahi rahi",
+                   "taangein hil nahi raheen",
+                   "taang hil nahi sakti","taangein hil nahi sakti",
+                   "ٹانگیں ہل نہیں رہی","ٹانگیں ہل نہیں رہیں"],
     # Sudden inability to smile / face or mouth hanging on one side
     # filed ROUTINE with a normal reading (face drooping was covered,
     # "cannot smile on one side" and Roman/Urdu forms were not).

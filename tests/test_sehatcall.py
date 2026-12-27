@@ -5628,3 +5628,33 @@ def test_stiff_neck_became_stiff_cannot_turn_escalates():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_roman_urdu_achanak_inserted_limb_forms_escalate():
+    # Achanak inserted between limb and symptom, and taang/taangein
+    # spellings, filed ROUTINE although the plain forms escalated.
+    # Negated and moving-normally forms must not fire.
+    for text in ("mera haath achanak sun ho gaya",
+                 "baazu achanak sun ho gaya hai",
+                 "taang achanak sun ho gayi",
+                 "haath mein achanak sunpan aa gaya hai",
+                 "ہاتھ اچانک سن ہو گیا",
+                 "ٹانگ اچانک سن ہو گئی",
+                 "taang hil nahi rahi hai",
+                 "taangein hil nahi rahi hain",
+                 "ٹانگیں ہل نہیں رہی",
+                 "taang achanak sooj gayi hai",
+                 "taang mein achanak soojan aa gayi hai",
+                 "ٹانگ اچانک سوج گئی ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("haath achanak sun nahi hua",
+                 "taang achanak sooj nahi gayi",
+                 "taangein hil rahi hain",
+                 "taang sooji hui nahi hai",
+                 "haath thoda sun hai kal se",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
