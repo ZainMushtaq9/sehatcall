@@ -4535,3 +4535,62 @@ def test_chest_tightness_word_order_variants_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_site_specific_severe_pain_escalates():
+    # Site-specific severe pain filed ROUTINE with a normal reading,
+    # although generic "severe pain" / "pain is severe" escalated:
+    # a body site between the severity word and "pain" broke the
+    # contiguous phrases, and only a few sites had their own entries.
+    cases = ("severe shoulder pain", "severe neck pain",
+             "unbearable knee pain", "excruciating hip pain",
+             "worst arm pain", "severe lower left leg pain",
+             "pain in my shoulder is severe",
+             "shoulder pain is severe",
+             "pain in my left shoulder feels unbearable",
+             "no severe shoulder pain but severe knee pain")
+    for text in cases:
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "severe_or_unbearable_pain" in r["red_flags"], (
+            text, r["red_flags"])
+    for text in ("mild shoulder pain", "no severe shoulder pain",
+                 "not severe shoulder pain",
+                 "shoulder pain is not severe",
+                 "severe shoulder pain nahi hai",
+                 "shoulder pain is mild", "a little neck pain",
+                 "severe painkiller shortage"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
+
+
+def test_not_breathing_bare_and_third_person_forms_escalate():
+    # Bare / third-person not-breathing forms filed ROUTINE with a
+    # normal reading, although "is not breathing" escalated: a
+    # relative reporting "patient not breathing" or "she's not
+    # breathing" was missed, as was "breathing has stopped" and
+    # present-state Roman Urdu "saans band hai".
+    cases = ("not breathing", "patient not breathing",
+             "baby not breathing", "she's not breathing",
+             "they are not breathing", "aren't breathing",
+             "arent breathing", "isnt breathing",
+             "was not breathing", "no breathing",
+             "breathing has stopped", "saans band hai",
+             "sans band hai", "سانس بند ہے")
+    for text in cases:
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "not_breathing_or_no_pulse" in r["red_flags"], (
+            text, r["red_flags"])
+    for text in ("no breathing difficulty", "no breathing problems",
+                 "not breathing difficulty", "no difficulty breathing",
+                 "breathing normally", "breathing is normal",
+                 "he is breathing normally", "has not stopped breathing",
+                 "saans band nahi hai", "saans theek aa raha hai",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

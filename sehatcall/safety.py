@@ -1200,6 +1200,19 @@ RED_FLAGS = {
     "not_breathing_or_no_pulse": ["stopped breathing",
                    "breathing stopped","is not breathing",
                    "isn't breathing","not breathing at all",
+                   # Bare / third-person forms filed ROUTINE: only
+                   # "is not breathing" was covered, so "patient
+                   # not breathing", "she's not breathing", "they
+                   # are not breathing" and "breathing has stopped"
+                   # missed, as did present-state "saans band hai".
+                   # "no/not breathing difficulty" is guarded in
+                   # _is_negated; breathing normally must not fire.
+                   "not breathing","aren't breathing",
+                   "arent breathing","isnt breathing",
+                   "wasnt breathing","werent breathing",
+                   "no breathing","breathing has stopped",
+                   "saans band hai","sans band hai",
+                   "سانس بند ہے",
                    "no pulse","pulse is gone","no heartbeat",
                    "heart stopped","heart has stopped",
                    "cardiac arrest","saans band ho gaya",
@@ -2134,6 +2147,11 @@ def _is_negated(t, idx, phrase):
     # "blue lipstick" contains "blue lips" as a substring.
     if phrase == "blue lips" and t[idx + len(phrase):].startswith("tick"):
         return True
+    # "severe painkiller shortage" contains "severe pain"; the plural
+    # "severe pains" / "chest pains" must still flag.
+    if phrase.endswith("pain") and t[idx + len(phrase):].startswith(
+            "killer"):
+        return True
     # A price "deep cut" is not a wound.
     if phrase == "deep cut" and _re.match(
             r"\s+in\s+(?:[a-z]+\s+){0,2}?(?:price|prices|cost|costs|rate|rates)\b",
@@ -2142,6 +2160,12 @@ def _is_negated(t, idx, phrase):
     # "unconscious bias" is not a loss of consciousness.
     if phrase == "unconscious" and _re.match(
             r"\s+bias\b", t[idx + len(phrase):]):
+        return True
+    # "no breathing difficulty" / "not breathing problems" denies a
+    # difficulty; it is not a report of absent breathing.
+    if phrase in ("no breathing", "not breathing") and _re.match(
+            r"\s+(?:difficulty|difficulties|trouble|problems?|issues?)\b",
+            t[idx + len(phrase):]):
         return True
     before = _CLAUSE_BREAKS.split(t[:idx])[-1]
     words = _re.findall(r"[a-z']+", before)
@@ -2187,6 +2211,26 @@ _SEVERE_BURN_PATTERNS = (
     _re.compile(r"\b(?:burned|burnt)\b[^,;.!?]{0,30}?\bbadly\b"),
     _re.compile(r"\bburn\s+is\s+(?:very\s+)?severe\b"),
     _re.compile(r"\bjal\s+(?:gaya|gayi|gaye)\b[^,;.!?]{0,20}?\bshadeed\b"),
+)
+
+
+# Site-specific severe pain filed ROUTINE with a normal reading: the
+# generic phrases ("severe pain", "pain is severe") escalate, but a
+# body site between the severity word and "pain" ("severe shoulder
+# pain", "unbearable knee pain", "pain in my shoulder is severe",
+# "shoulder pain is severe") broke the contiguous phrases, and only
+# a few sites (back, leg, jaw, abdomen, head) had their own entries.
+# Same severity words as the generic list, site words only between
+# them, negation checked on the whole match; mild pain and "shoulder
+# pain is not severe" never fire.
+_SEVERE_PAIN_PATTERNS = (
+    _re.compile(r"\b(?:severe|unbearable|excruciating|worst)\s+"
+                r"(?:[a-z]+\s+){1,3}pain\b"),
+    _re.compile(r"\bpain\s+in\s+(?:my\s+|the\s+|his\s+|her\s+)?"
+                r"(?:[a-z]+\s+){0,2}?(?:is|feels)\s+(?:very\s+)?"
+                r"(?:severe|unbearable|excruciating)\b"),
+    _re.compile(r"\b[a-z]+\s+pain\s+(?:is|feels)\s+(?:very\s+)?"
+                r"(?:severe|unbearable|excruciating)\b"),
 )
 
 
@@ -2527,6 +2571,14 @@ def detect_red_flags(text):
             match = pattern.search(t)
             if match and not _is_negated(t, match.start(), match.group(0)):
                 hits.append("severe_burn")
+                break
+    if "severe_or_unbearable_pain" not in hits:
+        for pattern in _SEVERE_PAIN_PATTERNS:
+            for match in pattern.finditer(t):
+                if not _is_negated(t, match.start(), match.group(0)):
+                    hits.append("severe_or_unbearable_pain")
+                    break
+            if "severe_or_unbearable_pain" in hits:
                 break
     if "high_fever" not in hits and _numeric_high_fever(t):
         hits.append("high_fever")
