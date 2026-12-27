@@ -1476,7 +1476,23 @@ RED_FLAGS = {
                    # "pregnant, no bleeding" must not fire.
                    "pregnant bleeding","bleeding while pregnant",
                    "pregnant hoon bleeding","hamla hai aur khoon",
-                   "haamla hai aur khoon"],
+                   "haamla hai aur khoon",
+                   # Mixed-language / movement-stopped forms filed
+                   # ROUTINE: "pregnancy mein khoon", "hamla hoon
+                   # bleeding", "bacha hil nahi raha" (hilna, not
+                   # harkat) and "bachay ki harkat band ho gayi"
+                   # (stopped, not nahi/kam). Negated forms
+                   # ("pregnancy mein khoon nahi hai", "bacha hil
+                   # raha hai", "bachay ki harkat band nahi hui")
+                   # must not fire.
+                   "pregnancy mein khoon","pregnancy mein bleeding",
+                   "hamla hoon bleeding","haamla hoon bleeding",
+                   "hamla hai bleeding","haamla hai bleeding",
+                   "hamla aurat ko khoon","haamla aurat ko khoon",
+                   "bacha hil nahi","bachay ki harkat band",
+                   "bacha ki harkat band","bachay ki harkat ruk",
+                   "بچہ ہل نہیں","بچے کی حرکت بند",
+                   "بچے کی حرکت رک"],
     # An explicit stroke / paralysis report filed ROUTINE with a
     # normal reading (only individual stroke signs were covered).
     # Escalation only, no diagnosis; negated forms ("no signs of a

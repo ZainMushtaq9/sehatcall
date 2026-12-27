@@ -5769,3 +5769,38 @@ def test_not_passing_urine_and_bilkul_forms_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_pregnancy_mixed_language_and_movement_stopped_escalate():
+    # Mixed-language / movement-stopped forms filed ROUTINE with a
+    # normal reading, although "hamal mein khoon", "pregnant hoon
+    # bleeding" and "bachay ki harkat nahi" escalated. Negated and
+    # normal-movement forms must not fire.
+    for text in ("pregnancy mein khoon aa raha hai",
+                 "pregnancy me khoon aa raha hai",
+                 "pregnancy mein bleeding ho rahi hai",
+                 "hamla hoon bleeding ho rahi hai",
+                 "haamla hoon bleeding",
+                 "woh hamla hai bleeding ho rahi hai",
+                 "hamla aurat ko khoon aa raha hai",
+                 "bacha hil nahi raha",
+                 "pait mein bacha hil nahi raha hai",
+                 "bachay ki harkat band ho gayi hai",
+                 "bachay ki harkat ruk gayi hai",
+                 "بچہ ہل نہیں رہا", "بچے کی حرکت بند ہو گئی",
+                 "بچے کی حرکت رک گئی ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("pregnancy mein khoon nahi hai",
+                 "pregnancy mein bleeding nahi hai",
+                 "hamla hoon bleeding nahi ho rahi",
+                 "hamla aurat ko khoon nahi aa raha",
+                 "bacha hil raha hai",
+                 "bachay ki harkat band nahi hui",
+                 "bachay ki harkat theek hai",
+                 "بچہ ہل رہا ہے", "بچے کی حرکت بند نہیں ہوئی",
+                 "pregnant, routine checkup", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
