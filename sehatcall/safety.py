@@ -48,7 +48,20 @@ RED_FLAGS = {
                    "tight feeling in chest","tight feeling in my chest",
                    "seene mein ghutan","seenay mein ghutan",
                    "seene me ghutan","seenay me ghutan",
-                   "seena ghut raha","سینے میں گھٹن"],
+                   "seena ghut raha","سینے میں گھٹن",
+                   # Pressure word-order / Roman Urdu dabao filed
+                   # ROUTINE although "chest pressure" escalated:
+                   # "pressure on my chest", "seene par dabao hai".
+                   # Chest must be stated, so blood pressure / peer
+                   # pressure / pressure cooker do not fire; negated
+                   # forms ("no pressure on my chest", "seene par
+                   # dabao nahi hai") must not fire.
+                   "pressure on my chest","pressure on the chest",
+                   "pressure in my chest","pressure in the chest",
+                   "pressure on chest","pressure in chest",
+                   "seene par dabao","seenay par dabao",
+                   "seene mein dabao","seenay mein dabao",
+                   "سینے پر دباؤ","سینے میں دباؤ"],
     "severe_breathlessness": ["cannot breathe","can't breathe","severe breathless","saans nahi","sans nahi","سانس نہیں","shortness of breath",
                               "difficulty breathing","trouble breathing","hard to breathe",
                               "saans phool","saans lene mein mushkil","saans ruk gaya",
@@ -888,7 +901,20 @@ RED_FLAGS = {
                    "seenay ka dard jabray tak",
                    "dard jabde tak ja raha","dard jabray tak ja raha",
                    "درد بازو تک جا رہا","سینے کا درد جبڑے تک",
-                   "درد جبڑے تک جا رہا","درد کندھے تک جا رہا"],
+                   "درد جبڑے تک جا رہا","درد کندھے تک جا رہا",
+                   # Left-arm / jabre spelling and "going down"
+                   # travelling-pain forms filed ROUTINE although
+                   # "dard baazu tak ja raha" escalated. Negated
+                   # forms ("dard baayein baazu tak nahi ja raha")
+                   # do not match; mild arm ache still does not fire.
+                   "dard baayein baazu tak ja raha",
+                   "dard bayein bazu tak ja raha",
+                   "dard baayein bazu tak ja raha",
+                   "dard jabre tak ja raha",
+                   "pain going down my left arm",
+                   "pain going down my arm",
+                   "pain going down the left arm",
+                   "درد بائیں بازو تک جا رہا"],
     # Altered consciousness (cannot stay awake, unresponsive, not
     # waking) filed ROUTINE with a normal reading. Escalation only,
     # no diagnosis; negated forms ("not unresponsive", "no trouble

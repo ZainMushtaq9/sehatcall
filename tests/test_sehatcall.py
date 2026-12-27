@@ -5061,3 +5061,38 @@ def test_dohri_nazar_and_sudden_darkening_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_chest_pressure_word_order_and_dabao_escalate():
+    # "pressure on my chest" / "seene par dabao" filed ROUTINE,
+    # although "chest pressure" escalated; left-arm travelling pain
+    # with the side stated likewise.
+    for text, flag in (("I feel pressure on my chest", "chest_pain"),
+                       ("pressure in my chest", "chest_pain"),
+                       ("pressure in the chest", "chest_pain"),
+                       ("seene par dabao hai", "chest_pain"),
+                       ("seene mein dabao hai", "chest_pain"),
+                       ("seenay par dabao mehsoos ho raha hai",
+                        "chest_pain"),
+                       ("سینے پر دباؤ ہے", "chest_pain"),
+                       ("dard baayein baazu tak ja raha hai",
+                        "radiating_arm_or_jaw_pain"),
+                       ("dard bayein bazu tak ja raha hai",
+                        "radiating_arm_or_jaw_pain"),
+                       ("dard jabre tak ja raha hai",
+                        "radiating_arm_or_jaw_pain"),
+                       ("pain going down my left arm",
+                        "radiating_arm_or_jaw_pain")):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert flag in r["red_flags"], text
+    for text in ("no pressure on my chest",
+                 "seene par dabao nahi hai",
+                 "my blood pressure is 120 over 80",
+                 "peer pressure at work",
+                 "dard baayein baazu tak nahi ja raha",
+                 "baazu mein halka dard hai", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
