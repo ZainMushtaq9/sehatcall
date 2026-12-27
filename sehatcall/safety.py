@@ -1255,7 +1255,21 @@ RED_FLAGS = {
                    "cannot bend my neck","can't bend my neck",
                    "cannot move my neck","can't move my neck",
                    "gardan akad","gardan akri","gardan hila nahi",
-                   "گردن اکڑ","گردن ہلا نہیں"],
+                   "گردن اکڑ","گردن ہلا نہیں",
+                   # Became-stiff / cannot-turn word orders and Roman
+                   # Urdu akarr / hil nahi rahi filed ROUTINE; only
+                   # stiff-neck and cannot-bend/move were covered.
+                   # Negated and can-turn/mild-ache forms must not fire.
+                   "neck suddenly became stiff","neck became stiff",
+                   "neck has become stiff","neck went stiff",
+                   "cannot turn my neck","can't turn my neck",
+                   "unable to turn my neck","unable to move my neck",
+                   "unable to bend my neck",
+                   "gardan achanak akad","gardan achanak akarr",
+                   "gardan akarr","gardan hil nahi rahi",
+                   "gardan ghuma nahi sakta","gardan ghuma nahi sakti",
+                   "گردن اچانک اکڑ","گردن ہل نہیں رہی",
+                   "گردن گھما نہیں سکتا","گردن گھما نہیں سکتی"],
     # A high/severe fever filed ROUTINE with a normal reading.
     # Escalation only, no diagnosis; negated forms ("no high fever",
     # "tez bukhar nahi hai") and a mild fever must not fire, so the

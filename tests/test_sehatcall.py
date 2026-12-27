@@ -5597,3 +5597,34 @@ def test_sudden_altered_mental_state_escalates():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_stiff_neck_became_stiff_cannot_turn_escalates():
+    # Became-stiff / cannot-turn neck and Roman Urdu akarr /
+    # hil nahi rahi filed ROUTINE, although stiff neck and
+    # cannot-bend/move escalated. Negated, can-turn and mild
+    # neck ache must not fire.
+    for text in ("my neck suddenly became stiff",
+                 "my neck became stiff this morning",
+                 "neck has become stiff", "my neck went stiff",
+                 "I cannot turn my neck", "can't turn my neck",
+                 "unable to turn my neck", "unable to move my neck",
+                 "unable to bend my neck",
+                 "gardan achanak akarr gayi hai",
+                 "gardan achanak akad gayi hai",
+                 "gardan hil nahi rahi hai",
+                 "gardan ghuma nahi sakta",
+                 "گردن اچانک اکڑ گئی ہے", "گردن ہل نہیں رہی",
+                 "گردن گھما نہیں سکتا"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("my neck is not stiff", "no stiff neck",
+                 "neck did not become stiff",
+                 "I can turn my neck fine",
+                 "gardan akad nahi gayi", "gardan hil rahi hai",
+                 "گردن اکڑ نہیں گئی", "mild neck ache",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
