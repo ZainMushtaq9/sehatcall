@@ -5096,3 +5096,24 @@ def test_chest_pressure_word_order_and_dabao_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_chest_uneasiness_bechaini_escalates():
+    # "seene mein bechaini" / "chest uneasiness" filed ROUTINE,
+    # although "chest discomfort" escalated.
+    for text in ("seene mein bechaini hai", "seenay mein bechaini hai",
+                 "seene me bechaini hai", "seena bechain hai",
+                 "سینے میں بے چینی ہے", "chest uneasiness",
+                 "uneasiness in my chest",
+                 "uneasy feeling in my chest"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "chest_pain" in r["red_flags"], text
+    for text in ("seene mein bechaini nahi hai",
+                 "سینے میں بے چینی نہیں ہے",
+                 "no chest uneasiness", "bechaini hai",
+                 "general uneasiness", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

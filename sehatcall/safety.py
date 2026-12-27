@@ -61,7 +61,17 @@ RED_FLAGS = {
                    "pressure on chest","pressure in chest",
                    "seene par dabao","seenay par dabao",
                    "seene mein dabao","seenay mein dabao",
-                   "سینے پر دباؤ","سینے میں دباؤ"],
+                   "سینے پر دباؤ","سینے میں دباؤ",
+                   # Chest uneasiness / bechaini filed ROUTINE although
+                   # "chest discomfort" escalated. Chest must be stated,
+                   # so general restlessness ("bechaini hai") and negated
+                   # forms ("seene mein bechaini nahi hai") do not fire.
+                   "chest uneasiness","uneasiness in chest",
+                   "uneasiness in my chest","uneasiness in the chest",
+                   "uneasy feeling in chest","uneasy feeling in my chest",
+                   "seene mein bechaini","seenay mein bechaini",
+                   "seene me bechaini","seenay me bechaini",
+                   "seena bechain","سینے میں بے چینی"],
     "severe_breathlessness": ["cannot breathe","can't breathe","severe breathless","saans nahi","sans nahi","سانس نہیں","shortness of breath",
                               "difficulty breathing","trouble breathing","hard to breathe",
                               "saans phool","saans lene mein mushkil","saans ruk gaya",
