@@ -5561,3 +5561,39 @@ def test_sudden_drooling_cannot_control_saliva_escalates():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_sudden_altered_mental_state_escalates():
+    # Sudden altered mental state in plain English filed ROUTINE,
+    # although sudden confusion and Roman Urdu not-recognising
+    # escalated. Bare medicine confusion and negated forms must
+    # not fire.
+    for text in ("I suddenly feel confused",
+                 "I feel confused suddenly",
+                 "suddenly feeling confused since morning",
+                 "I cannot recognize my family",
+                 "can't recognise anyone",
+                 "does not recognize anyone suddenly",
+                 "she doesn't recognise me",
+                 "not recognizing anyone",
+                 "does not know who I am",
+                 "sudden personality change",
+                 "sudden behaviour change",
+                 "acting strange suddenly",
+                 "suddenly acting strange",
+                 "suddenly not himself",
+                 "achanak ajeeb bartao kar raha hai",
+                 "اچانک عجیب برتاؤ کر رہا ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("not suddenly feel confused",
+                 "I can recognize my family",
+                 "he recognizes everyone fine",
+                 "no sudden personality change",
+                 "not acting strange suddenly",
+                 "confused about the medicine timing",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

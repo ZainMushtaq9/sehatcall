@@ -2802,6 +2802,27 @@ RED_FLAGS = {
                    "munh se raal gir","munh se laar gir",
                    "raal tapak rahi","laar tapak rahi",
                    "منہ سے رال گر","منہ سے لعاب گر","رال ٹپک رہی"],
+    # Sudden altered mental state in plain English filed ROUTINE
+    # with a normal reading, although sudden confusion and Roman
+    # Urdu not-recognising-people escalated. Escalation only, no
+    # diagnosis; bare "confused" (medicine timing), can-recognise
+    # and negated forms must not fire, so sudden/cannot-recognise
+    # wording is stated.
+    "sudden_altered_mental_state": [
+                   "suddenly feel confused","feel confused suddenly",
+                   "suddenly feeling confused",
+                   "cannot recognize","can't recognize",
+                   "cannot recognise","can't recognise",
+                   "does not recognize","doesn't recognize",
+                   "does not recognise","doesn't recognise",
+                   "not recognizing anyone","not recognising anyone",
+                   "does not know who i am","doesn't know who i am",
+                   "does not know who he is","does not know who she is",
+                   "sudden personality change",
+                   "sudden behaviour change","sudden behavior change",
+                   "acting strange suddenly","suddenly acting strange",
+                   "suddenly not himself","suddenly not herself",
+                   "achanak ajeeb bartao","اچانک عجیب برتاؤ"],
     "emergency_help_requested": ["call an ambulance","call ambulance",
                    "send an ambulance","need an ambulance",
                    "ambulance bulao","ambulance bhejo","ambulance bhej dein",
