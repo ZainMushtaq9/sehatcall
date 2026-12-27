@@ -5370,3 +5370,22 @@ def test_sagging_lopsided_face_escalates():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_urdu_script_limb_not_moving_escalates():
+    # Urdu-script limb-not-moving and pair/paon Roman Urdu filed
+    # ROUTINE, although "bazu nahi hil raha" escalated.
+    for text in ("بازو نہیں ہل رہا ہے", "ٹانگ نہیں ہل رہی ہے",
+                 "ہاتھ نہیں ہل رہا ہے", "پاؤں نہیں ہل رہا ہے",
+                 "بازو ہلا نہیں سکتی", "ٹانگ ہلا نہیں سکتا",
+                 "ٹانگ ہلا نہیں سکتی", "ہاتھ ہلا نہیں سکتا",
+                 "pair nahi hil raha hai", "paon nahi hil raha hai"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "weakness_speech" in r["red_flags"], text
+    for text in ("بازو ہل رہا ہے", "ہاتھ ہل رہا ہے",
+                 "pair hil raha hai", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

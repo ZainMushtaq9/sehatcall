@@ -187,6 +187,17 @@ RED_FLAGS = {
                         "haath nahi hil raha","bazu nahi hil raha",
                         "baazu nahi hil raha","tang nahi hil rahi",
                         "taang nahi hil rahi",
+                        # Urdu-script limb-not-moving and pair/paon
+                        # Roman Urdu filed ROUTINE, although the
+                        # bazu/tang Roman forms escalated. Moving
+                        # normally ("بازو ہل رہا ہے") must not fire.
+                        "pair nahi hil raha","paon nahi hil raha",
+                        "paun nahi hil raha",
+                        "بازو نہیں ہل رہا","ٹانگ نہیں ہل رہی",
+                        "ہاتھ نہیں ہل رہا","پاؤں نہیں ہل رہا",
+                        "بازو ہلا نہیں سکتی","ٹانگ ہلا نہیں سکتا",
+                        "ٹانگ ہلا نہیں سکتی","ہاتھ ہلا نہیں سکتا",
+                        "ہاتھ ہلا نہیں سکتی",
                         "hila nahi sakti","is numb","went numb","gone numb",
                         "numbness","sunn ho gaya","sunn ho gayi",
                         "sudden confusion","suddenly confused",
