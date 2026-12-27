@@ -2785,6 +2785,23 @@ RED_FLAGS = {
                    "gaari ne kuchal diya","truck ne kuchal diya",
                    "گاڑی نے ٹکر مار دی","گاڑی کے نیچے آ گیا",
                    "گاڑی کے نیچے آ گئی","ٹرک نے کچل دیا"],
+    # Sudden / uncontrolled drooling filed ROUTINE with a normal
+    # reading, although mouth leaking from one side and drooling
+    # with inability to swallow escalated. Escalation only, no
+    # diagnosis; baby drooling normally and negated forms must not
+    # fire, so sudden/keep/one-side/cannot-control wording is
+    # stated, not bare "drooling".
+    "sudden_drooling_or_cannot_control_saliva": [
+                   "suddenly drooling","started drooling suddenly",
+                   "suddenly started drooling","keep drooling",
+                   "drooling from one side","drooling from my mouth",
+                   "saliva drooling","saliva is drooling",
+                   "saliva leaking from my mouth",
+                   "cannot control my saliva","can't control my saliva",
+                   "cannot control saliva","drool coming out of my mouth",
+                   "munh se raal gir","munh se laar gir",
+                   "raal tapak rahi","laar tapak rahi",
+                   "منہ سے رال گر","منہ سے لعاب گر","رال ٹپک رہی"],
     "emergency_help_requested": ["call an ambulance","call ambulance",
                    "send an ambulance","need an ambulance",
                    "ambulance bulao","ambulance bhejo","ambulance bhej dein",

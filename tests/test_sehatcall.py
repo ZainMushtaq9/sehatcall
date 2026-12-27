@@ -5536,3 +5536,28 @@ def test_jumbled_mixed_cannot_find_words_escalates():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_sudden_drooling_cannot_control_saliva_escalates():
+    # Sudden/uncontrolled drooling filed ROUTINE, although mouth
+    # leaking from one side escalated. Baby drooling normally and
+    # negated forms must not fire.
+    for text in ("suddenly drooling", "suddenly started drooling",
+                 "I keep drooling", "drooling from one side of my mouth",
+                 "drooling from my mouth", "saliva is drooling from my mouth",
+                 "saliva leaking from my mouth",
+                 "I cannot control my saliva",
+                 "drool coming out of my mouth",
+                 "munh se raal gir rahi hai", "munh se laar gir rahi hai",
+                 "raal tapak rahi hai",
+                 "منہ سے رال گر رہی ہے", "منہ سے لعاب گر رہا ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("not suddenly drooling", "no saliva drooling",
+                 "I can control my saliva", "baby is drooling normally",
+                 "munh se raal nahi gir rahi",
+                 "منہ سے رال نہیں گر رہی", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
