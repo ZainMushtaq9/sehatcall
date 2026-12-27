@@ -1088,7 +1088,32 @@ RED_FLAGS = {
                    "peshab nahi kiya","urine nahi ho raha",
                    "urine nahi aa raha","urine ruk gaya",
                    "urine band ho gaya","پیشاب نہیں آ رہا",
-                   "پیشاب رک گیا","پیشاب بند ہو گیا"],
+                   "پیشاب رک گیا","پیشاب بند ہو گیا",
+                   # Present-tense / output / bilkul-inserted forms
+                   # filed ROUTINE with a normal reading although
+                   # "cannot pass urine" / "peshab nahi aa raha"
+                   # escalated: "not passing (any) urine", "did not
+                   # pass urine", "no urine output / coming out",
+                   # "urine is not coming", "cannot pass any urine",
+                   # and Roman Urdu / Urdu-script "peshab bilkul
+                   # nahi aa raha" / "peshab aa hi nahi raha".
+                   # Passing urine normally and "peshab bilkul theek
+                   # aa raha hai" must not fire.
+                   "not passing urine","not passing any urine",
+                   "did not pass urine","didn't pass urine",
+                   "no urine output","urine output has stopped",
+                   "not producing urine","no urine coming out",
+                   "urine is not coming","urine not coming out",
+                   "cannot pass any urine","can't pass any urine",
+                   "peshab bilkul nahi aa raha",
+                   "peshab bilkul nahi ho raha",
+                   "peshab bilkul band hai",
+                   "peshab bilkul ruk gaya",
+                   "peshab aa hi nahi raha",
+                   "peshab ho hi nahi raha",
+                   "urine bilkul nahi aa raha",
+                   "پیشاب بالکل نہیں آ رہا","پیشاب بالکل بند ہے",
+                   "پیشاب آ ہی نہیں رہا"],
     # Sudden/severe back pain filed ROUTINE with a normal reading.
     # Escalation only, no diagnosis; negated forms ("no severe back
     # pain", "kamar mein shadeed dard nahi hai") and a mild back ache

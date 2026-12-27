@@ -5731,3 +5731,41 @@ def test_present_tense_vision_seizure_spreading_pain_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_not_passing_urine_and_bilkul_forms_escalate():
+    # Present-tense / output / bilkul-inserted inability-to-urinate
+    # forms filed ROUTINE with a normal reading, although "cannot
+    # pass urine" and "peshab nahi aa raha" escalated. Passing urine
+    # normally must not fire.
+    for text in ("not passing urine", "I am not passing urine",
+                 "he is not passing any urine",
+                 "not passing any urine since morning",
+                 "did not pass urine", "didn't pass urine",
+                 "no urine output", "urine output has stopped",
+                 "not producing urine", "no urine coming out",
+                 "urine is not coming", "urine not coming out",
+                 "cannot pass any urine", "can't pass any urine",
+                 "peshab bilkul nahi aa raha hai",
+                 "peshab bilkul nahi ho raha",
+                 "peshab bilkul band hai",
+                 "peshab bilkul ruk gaya hai",
+                 "peshab aa hi nahi raha hai",
+                 "peshab ho hi nahi raha",
+                 "urine bilkul nahi aa raha",
+                 "پیشاب بالکل نہیں آ رہا", "پیشاب بالکل بند ہے",
+                 "پیشاب آ ہی نہیں رہا"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("passing urine normally",
+                 "no problem passing urine",
+                 "no difficulty passing urine",
+                 "I passed urine normally",
+                 "urine is coming normally",
+                 "peshab aa raha hai",
+                 "peshab bilkul theek aa raha hai",
+                 "پیشاب آ رہا ہے", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
