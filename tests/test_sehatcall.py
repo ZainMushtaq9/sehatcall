@@ -4758,3 +4758,32 @@ def test_unstoppable_nosebleed_word_orders_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_unstoppable_gum_bleeding_escalates():
+    # Gum word orders filed ROUTINE, although "bleeding heavily"
+    # and unstoppable nosebleed escalated.
+    for text in ("bleeding from my gums will not stop",
+                 "bleeding from my gums won't stop",
+                 "bleeding from gums is not stopping",
+                 "blood from my gums is not stopping",
+                 "my gums are bleeding a lot",
+                 "gums bleeding a lot",
+                 "masoodon se khoon ruk nahi raha hai",
+                 "masoodon se bohat khoon aa raha hai",
+                 "khoon masoodon se aa raha hai aur ruk nahi raha",
+                 "مسوڑوں سے خون رک نہیں رہا",
+                 "مسوڑوں سے بہت خون آ رہا ہے",
+                 "مسوڑوں سے خون آ رہا ہے اور رک نہیں رہا"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "severe_bleeding" in r["red_flags"], text
+    for text in ("gums bleeding a little", "bleeding from my gums",
+                 "bleeding from my gums stopped",
+                 "no bleeding from my gums",
+                 "masoodon se khoon band ho gaya",
+                 "مسوڑوں سے خون بند ہو گیا", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

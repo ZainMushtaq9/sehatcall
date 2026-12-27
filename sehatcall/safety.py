@@ -366,7 +366,31 @@ RED_FLAGS = {
                         # ruk nahi raha" was covered. Bleeding that
                         # stopped ("khoon band ho gaya hai") must not.
                         "khoon band nahi ho raha","khoon band nahi ho rahi",
-                        "khoon nahi ruk raha","khoon nahi band ho raha"],
+                        "khoon nahi ruk raha","khoon nahi band ho raha",
+                        # Unstoppable/heavy gum bleeding filed ROUTINE:
+                        # only contiguous "bleeding heavily/will not
+                        # stop" was covered, so the gum word orders
+                        # missed. Bare/stopped gum bleeding and
+                        # negated forms must not fire; Urdu will-not-
+                        # stop forms keep "nahi"/"نہیں" inside phrase.
+                        "bleeding from my gums will not stop",
+                        "bleeding from my gums won't stop",
+                        "bleeding from my gums is not stopping",
+                        "bleeding from my gums not stopping",
+                        "bleeding from gums will not stop",
+                        "bleeding from gums won't stop",
+                        "bleeding from gums is not stopping",
+                        "blood from my gums will not stop",
+                        "blood from my gums won't stop",
+                        "blood from my gums is not stopping",
+                        "gums are bleeding a lot","gums bleeding a lot",
+                        "masoodon se khoon ruk nahi raha",
+                        "masoodon se khoon band nahi ho raha",
+                        "masoodon se bohat khoon","masoodon se zyada khoon",
+                        "khoon masoodon se aa raha hai aur ruk nahi raha",
+                        "مسوڑوں سے خون رک نہیں رہا",
+                        "مسوڑوں سے بہت خون","مسوڑوں سے زیادہ خون",
+                        "مسوڑوں سے خون آ رہا ہے اور رک نہیں رہا"],
     # An explicit request for emergency help is itself an escalation:
     # "call an ambulance" at the BP question previously got a BP
     # re-ask (then incomplete/REVIEW), never the urgent script.
