@@ -595,6 +595,15 @@ RED_FLAGS = {
                    "swelling of face","swelling of the face",
                    "swelling of my face","swelling of throat",
                    "swelling of the throat","swelling of my throat",
+                   # Singular "lip swelling", past-tense "swelled up"
+                   # and the "honth" spelling filed ROUTINE although
+                   # "lips swelling" / "hont sooj" escalated.
+                   "lip swelling","lip is swelling","lip swollen",
+                   "swollen lip","lips swelled","lip swelled",
+                   "swelling lips","swelling lip","swelling tongue",
+                   "swelling face","swelling throat",
+                   "tongue swelled","face swelled","throat swelled",
+                   "honth sooj",
                    "cannot swallow","can't swallow",
                    "gala sooj","galla sooj","hont sooj","zuban sooj",
                    "zubaan sooj","chehra sooj","gala band ho raha",

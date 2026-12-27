@@ -5167,3 +5167,26 @@ def test_short_of_breath_and_saans_takleef_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_lip_swelling_swelled_up_and_honth_escalate():
+    # Singular "lip swelling", past-tense "swelled up" and the
+    # "honth" spelling filed ROUTINE, although "lips swelling"
+    # and "hont sooj" escalated.
+    for text in ("lip swelling", "my lip is swelling",
+                 "allergic reaction swelling lips",
+                 "my face swelled up", "lips swelled up",
+                 "tongue swelled up", "throat swelled up",
+                 "honth sooj gaye hain",
+                 "allergy se honth sooj gaye"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "severe_allergic_reaction" in r["red_flags"], text
+    for text in ("no lip swelling", "honth nahi sooje",
+                 "mild rash", "khujli ho rahi hai",
+                 "swollen ankle", "paon sooj gaya hai",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
