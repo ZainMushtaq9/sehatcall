@@ -5140,3 +5140,30 @@ def test_heart_dil_pain_escalates():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_short_of_breath_and_saans_takleef_escalate():
+    # "short of breath" / "breathing is difficult" / "saans lene mein
+    # takleef" filed ROUTINE, although "shortness of breath" and
+    # "difficulty breathing" escalated.
+    for text in ("I am short of breath", "feeling short of breath",
+                 "very short of breath", "breathing is difficult",
+                 "difficult to breathe", "very breathless",
+                 "laboured breathing",
+                 "saans lene mein takleef hai",
+                 "saans lene mein dushwari hai",
+                 "saans mein takleef hai",
+                 "سانس لینے میں تکلیف ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "severe_breathlessness" in r["red_flags"], text
+    for text in ("not short of breath", "no shortness of breath",
+                 "breathing is not difficult",
+                 "saans lene mein takleef nahi hai",
+                 "سانس لینے میں تکلیف نہیں ہے",
+                 "mild breathlessness after stairs",
+                 "breathing normally", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

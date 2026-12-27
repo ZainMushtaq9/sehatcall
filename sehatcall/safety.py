@@ -132,7 +132,26 @@ RED_FLAGS = {
                               # breathing). Bare "breathlessness"
                               # stays excluded: mild breathlessness
                               # after stairs is routine by design.
-                              "breathing difficulty"],
+                              "breathing difficulty",
+                              # Equivalent plain wordings filed ROUTINE
+                              # although "shortness of breath" /
+                              # "difficulty breathing" escalated:
+                              # "short of breath", "breathing is
+                              # difficult", Roman Urdu/Urdu-script
+                              # "saans lene mein takleef". Bare
+                              # "breathless" stays excluded (mild
+                              # breathlessness after stairs is routine
+                              # by design); negated forms ("not short
+                              # of breath", "saans lene mein takleef
+                              # nahi hai") must not fire.
+                              "short of breath","breathing is difficult",
+                              "difficult to breathe","very breathless",
+                              "severely breathless","laboured breathing",
+                              "labored breathing",
+                              "saans lene mein takleef",
+                              "saans lene mein dushwari",
+                              "saans mein takleef",
+                              "سانس لینے میں تکلیف"],
     "weakness_speech": ["weakness","speech problem","bol nahi","munh tedha","face droop","arm weak","کمزوری",
                         "slurred speech","speech is slurred","one side weak",
                         # Reversed word order filed ROUTINE: "speech
