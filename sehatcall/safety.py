@@ -997,7 +997,20 @@ RED_FLAGS = {
                    "saanp kaat gaya","kutte ne kaat",
                    "kutta kaat gaya","bichhu ne dank",
                    "bichoo ne dank","سانپ نے کاٹا","کتے نے کاٹا",
-                   "بچھو نے ڈنک"],
+                   "بچھو نے ڈنک",
+                   # Cat/monkey/generic animal bites, the "kuttay"
+                   # spelling and the "ne kata" past form filed
+                   # ROUTINE although dog/snake bites escalated.
+                   "cat bite","bitten by a cat","monkey bite",
+                   "bitten by a monkey","animal bite",
+                   "bitten by an animal","kuttay ne kaat",
+                   "kutte ne kata","kuttay ne kata",
+                   "saanp ne kata","billi ne kaat","billi ne kata",
+                   "bandar ne kaat","bandar ne kata",
+                   "janwar ne kaat","janwar ne kata",
+                   "bichhu ne kaat","bichoo ne kaat",
+                   "بلی نے کاٹا","بندر نے کاٹا","جانور نے کاٹا",
+                   "کتے نے کاٹ لیا"],
     # Choking / food stuck in the throat filed ROUTINE with a normal
     # reading. Escalation only, no diagnosis or treatment advice;
     # negated forms ("I am not choking", "gale mein khana phans nahi

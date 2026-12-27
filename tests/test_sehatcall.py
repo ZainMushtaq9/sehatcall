@@ -4976,3 +4976,27 @@ def test_swelling_of_lost_consciousness_and_dharak_spelling_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_cat_monkey_animal_and_kuttay_bite_wordings_escalate():
+    # Cat/monkey/generic animal bites, the "kuttay" spelling and
+    # the "ne kata" past form filed ROUTINE, although dog/snake
+    # bites and "kutte ne kaat" escalated.
+    for text in ("cat bite", "bitten by a cat", "monkey bite",
+                 "bitten by a monkey", "animal bite",
+                 "bitten by an animal", "kuttay ne kaat liya",
+                 "kutte ne kata hai", "saanp ne kata",
+                 "billi ne kaat liya", "bandar ne kata",
+                 "janwar ne kaat liya", "bichoo ne kaat liya",
+                 "بلی نے کاٹا", "کتے نے کاٹ لیا"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "animal_bite_or_sting" in r["red_flags"], text
+    for text in ("no cat bite", "billi ne nahi kata",
+                 "kuttay ne kaat nahi liya", "mosquito bite",
+                 "ant bite", "kutta bhonk raha hai",
+                 "cat scratch", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
