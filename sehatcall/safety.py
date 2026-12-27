@@ -507,7 +507,21 @@ RED_FLAGS = {
                    "khoon pakhane mein aa raha",
                    "پیشاب میں خون","پاخانے میں خون","کالا پاخانہ",
                    "پاخانہ کالا ہو گیا","پیشاب گہرا بھورا",
-                   "خون پیشاب میں آ رہا","خون پاخانے میں آ رہا"],
+                   "خون پیشاب میں آ رہا","خون پاخانے میں آ رہا",
+                   # Adjective forms ("bloody stool", "khoon wala
+                   # pakhana") filed ROUTINE; only "blood in ..." was
+                   # covered. Explicit blood wording only -- a red
+                   # colour alone is not added. Negated forms ("no
+                   # bloody stool", "khoon wala pakhana nahi hai")
+                   # must not fire.
+                   "bloody stool","bloody stools","bloody urine",
+                   "blood-stained stool","blood stained stool",
+                   "blood-stained urine","blood stained urine",
+                   "stool is bloody","stools are bloody",
+                   "urine is bloody","khoon wala pakhana",
+                   "khoon wala pakhane","khoon wala peshab",
+                   "pakhana khoon wala","peshab khoon wala",
+                   "خون والا پاخانہ","خون والا پیشاب"],
     # Severe abdominal pain filed ROUTINE with a normal reading.
     # Escalation only, no diagnosis; negated forms ("no severe
     # stomach pain", "pait mein shadeed dard nahi hai") and a mild

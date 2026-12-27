@@ -4594,3 +4594,29 @@ def test_not_breathing_bare_and_third_person_forms_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_bloody_stool_and_urine_adjective_forms_escalate():
+    # Adjective forms filed ROUTINE with a normal reading, although
+    # "blood in stool/urine" escalated.
+    cases = ("bloody stool", "bloody stools", "bloody urine",
+             "blood-stained stool", "blood stained urine",
+             "stool is bloody", "urine is bloody",
+             "khoon wala pakhana", "khoon wala peshab",
+             "pakhana khoon wala", "peshab khoon wala",
+             "خون والا پاخانہ", "خون والا پیشاب")
+    for text in cases:
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "blood_in_urine_or_stool" in r["red_flags"], (
+            text, r["red_flags"])
+    for text in ("no bloody stool", "not bloody urine",
+                 "bloody stool nahi hai",
+                 "khoon wala pakhana nahi hai",
+                 "khoon wala peshab nahi hai",
+                 "stool is not bloody", "urine is not bloody",
+                 "normal stool", "clear urine", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
