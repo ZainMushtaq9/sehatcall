@@ -4620,3 +4620,40 @@ def test_bloody_stool_and_urine_adjective_forms_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_blood_stained_vomit_and_bloody_sputum_escalate():
+    # Adjective/sputum forms filed ROUTINE with a normal reading,
+    # although "bloody vomit" and "coughing blood" escalated.
+    cases = (("blood-stained vomit", "vomiting_blood"),
+             ("blood stained vomit", "vomiting_blood"),
+             ("vomit is bloody", "vomiting_blood"),
+             ("khoon wali ulti", "vomiting_blood"),
+             ("ulti khoon wali", "vomiting_blood"),
+             ("خون والی الٹی", "vomiting_blood"),
+             ("bloody sputum", "coughing_blood"),
+             ("blood in sputum", "coughing_blood"),
+             ("blood in my sputum", "coughing_blood"),
+             ("blood-stained sputum", "coughing_blood"),
+             ("sputum is bloody", "coughing_blood"),
+             ("haemoptysis", "coughing_blood"),
+             ("hemoptysis", "coughing_blood"),
+             ("khoon wala balgham", "coughing_blood"),
+             ("balgham mein khoon", "coughing_blood"),
+             ("بلغم میں خون", "coughing_blood"),
+             ("خون والا بلغم", "coughing_blood"))
+    for text, flag in cases:
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert flag in r["red_flags"], (text, r["red_flags"])
+    for text in ("no blood-stained vomit", "vomit is not bloody",
+                 "khoon wali ulti nahi hui", "no bloody sputum",
+                 "sputum is not bloody",
+                 "balgham mein khoon nahi hai",
+                 "khoon wala balgham nahi hai",
+                 "vomited once", "clear sputum", "mild cough",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

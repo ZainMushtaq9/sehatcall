@@ -284,7 +284,16 @@ RED_FLAGS = {
                        "ulti main coffee jaisa kala",
                        "khoon ki ulti","ulti mein khoon",
                        "ulti main khoon","ulti ke saath khoon",
-                       "خون کی الٹی","الٹی میں خون"],
+                       "خون کی الٹی","الٹی میں خون",
+                       # Adjective forms ("blood-stained vomit",
+                       # "khoon wali ulti") filed ROUTINE; only
+                       # "bloody vomit" / "blood in vomit" were
+                       # covered. Negated forms ("no blood-stained
+                       # vomit", "khoon wali ulti nahi hui") and
+                       # plain vomiting must not fire.
+                       "blood-stained vomit","blood stained vomit",
+                       "vomit is bloody","khoon wali ulti",
+                       "ulti khoon wali","خون والی الٹی"],
     # Convulsion wordings filed ROUTINE with a normal reading (only
     # "seizure" / "had a fit" / "dora para" were covered):
     # "he is convulsing", "shaking uncontrollably", "mirgi ka dora"
@@ -475,7 +484,21 @@ RED_FLAGS = {
                    "blood in my cough","blood when i cough",
                    "khoon ki khansi","khansi mein khoon",
                    "khansi main khoon","khansi ke saath khoon",
-                   "کھانسی میں خون","خون کی کھانسی"],
+                   "کھانسی میں خون","خون کی کھانسی",
+                   # Sputum forms ("bloody sputum", "blood in
+                   # sputum", "khoon wala balgham") and the
+                   # clinical word haemoptysis filed ROUTINE;
+                   # only cough-worded forms were covered.
+                   # Negated forms ("no bloody sputum",
+                   # "balgham mein khoon nahi hai") and a plain
+                   # cough / clear sputum must not fire.
+                   "bloody sputum","blood in sputum",
+                   "blood in my sputum","blood in the sputum",
+                   "blood-stained sputum","blood stained sputum",
+                   "sputum is bloody","haemoptysis","hemoptysis",
+                   "khoon wala balgham","balgham mein khoon",
+                   "balgham main khoon","بلغم میں خون",
+                   "خون والا بلغم"],
     # Blood in urine or stool / black stools filed ROUTINE with a
     # normal reading. Escalation only, no diagnosis; negated forms
     # ("no blood in urine", "peshab mein khoon nahi hai") must not fire.
