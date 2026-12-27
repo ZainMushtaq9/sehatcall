@@ -1689,7 +1689,28 @@ RED_FLAGS = {
                    "naak se zyada khoon",
                    "ناک سے شدید خون","ناک سے خون بند نہیں",
                    "ناک سے خون رک نہیں","ناک سے بہت خون آ رہا",
-                   "ناک سے زیادہ خون آ رہا"],
+                   "ناک سے زیادہ خون آ رہا",
+                   # "nose is bleeding and ..." / "nose won't stop
+                   # bleeding" / prolonged "has been bleeding"
+                   # and khoon-before-bohat orders filed ROUTINE.
+                   "nose is bleeding and won't stop",
+                   "nose is bleeding and will not stop",
+                   "nose is bleeding and is not stopping",
+                   "nose is bleeding a lot",
+                   "nose won't stop bleeding",
+                   "nose will not stop bleeding",
+                   "nose is not stopping bleeding",
+                   "nose has been bleeding for half an hour",
+                   "nose has been bleeding for 30 minutes",
+                   "nose has been bleeding for thirty minutes",
+                   "nose has been bleeding for 20 minutes",
+                   "nose has been bleeding for twenty minutes",
+                   "nose has been bleeding for an hour",
+                   "naak se khoon bohat aa raha",
+                   "naak se khoon boht aa raha",
+                   "naak se khoon zyada aa raha",
+                   "ناک سے خون بہت آ رہا",
+                   "ناک سے خون زیادہ آ رہا"],
     # A suddenly pale / blue / cold limb filed ROUTINE with a normal
     # reading. Escalation only, no diagnosis or treatment advice;
     # negated forms ("my foot is not blue", "paon neela nahi hai",
