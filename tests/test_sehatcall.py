@@ -5409,3 +5409,30 @@ def test_arm_drift_eyelid_droops_weak_grip_escalates():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_tongue_one_side_mouth_leaking_cannot_close_eye_escalates():
+    # Tongue drooping to one side, mouth leaking from one side and
+    # English cannot-close-one-eye filed ROUTINE, although face
+    # drooping and Roman Urdu aankh band nahi escalated.
+    for text in ("my tongue is drooping to one side",
+                 "tongue deviates to one side",
+                 "my tongue hangs to one side",
+                 "my mouth is leaking from one side",
+                 "water leaks from one side of my mouth",
+                 "I cannot close my left eye",
+                 "one eye will not close",
+                 "zuban aik taraf latak gayi hai",
+                 "munh se pani aik taraf se gir raha hai",
+                 "زبان ایک طرف لٹک گئی ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("tongue is not drooping to one side",
+                 "mouth is not leaking from one side",
+                 "I can close my left eye",
+                 "zuban aik taraf latak nahi gayi",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

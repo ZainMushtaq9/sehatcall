@@ -2258,6 +2258,37 @@ RED_FLAGS = {
                    "munh ek taraf latak gaya",
                    "مسکرا نہیں سکتا","مسکرا نہیں سکتی",
                    "چہرہ ایک طرف لٹک گیا","منہ ایک طرف لٹک گیا"],
+    # Tongue drooping/deviating to one side, mouth leaking from one
+    # side, and English cannot-close-one-eye filed ROUTINE with a
+    # normal reading (face drooping and Roman Urdu aankh band nahi
+    # were covered). Escalation only, no diagnosis; negated forms
+    # and closing the eye normally must not fire, so one-side /
+    # inability wording is stated, not bare "tongue"/"eye".
+    "tongue_one_side_mouth_leaking_cannot_close_eye": [
+                   "tongue is drooping to one side",
+                   "tongue droops to one side",
+                   "tongue deviates to one side",
+                   "tongue hangs to one side",
+                   "tongue hanging to one side",
+                   "tongue goes to one side",
+                   "mouth is leaking from one side",
+                   "mouth leaking from one side",
+                   "water leaks from one side of my mouth",
+                   "water leaking from one side of my mouth",
+                   "cannot close my left eye",
+                   "can't close my left eye",
+                   "cannot close my right eye",
+                   "can't close my right eye",
+                   "cannot close one eye",
+                   "can't close one eye",
+                   "one eye will not close",
+                   "eye will not close",
+                   "zuban aik taraf latak gayi",
+                   "zuban ek taraf latak gayi",
+                   "munh se pani aik taraf se gir raha",
+                   "munh se paani aik taraf se gir raha",
+                   "زبان ایک طرف لٹک گئی",
+                   "منہ سے پانی ایک طرف سے گر رہا"],
     # Sudden inability to grip / things dropping from one hand
     # filed ROUTINE with a normal reading (limb cannot-lift was
     # covered, grip loss was not). Escalation only, no diagnosis
