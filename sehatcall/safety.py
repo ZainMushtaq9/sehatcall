@@ -579,7 +579,29 @@ RED_FLAGS = {
                    "khoon ke lothre pakhane mein",
                    "pakhana mein khoon ke lothre",
                    "پیشاب میں خون کے لوتھڑے",
-                   "پاخانے میں خون کے لوتھڑے"],
+                   "پاخانے میں خون کے لوتھڑے",
+                   # Passing/with forms ("blood when I pass
+                   # urine", "peshab ke saath khoon aa raha
+                   # hai", "blood in my pee/poop") filed ROUTINE;
+                   # only "blood in urine/stool" was covered.
+                   # Explicit blood wording only; negated forms
+                   # ("no blood when I pass urine", "peshab ke
+                   # saath khoon nahi hai") must not fire.
+                   "passing blood","blood when i pass urine",
+                   "blood when passing urine",
+                   "blood when i pass stool",
+                   "blood when passing stool",
+                   "blood in my pee","blood in pee",
+                   "blood in my poop","blood in poop",
+                   "blood in the toilet","blood on toilet paper",
+                   "blood from back passage",
+                   "peshab ke saath khoon",
+                   "pakhanay ke saath khoon",
+                   "pakhane ke saath khoon",
+                   "khoon aa raha hai peshab mein",
+                   "khoon aa raha hai pakhanay mein",
+                   "pee mein khoon","poop mein khoon",
+                   "پیشاب کے ساتھ خون","پاخانے کے ساتھ خون"],
     # Severe abdominal pain filed ROUTINE with a normal reading.
     # Escalation only, no diagnosis; negated forms ("no severe
     # stomach pain", "pait mein shadeed dard nahi hai") and a mild

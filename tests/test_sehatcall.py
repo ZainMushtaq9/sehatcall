@@ -4696,3 +4696,32 @@ def test_blood_clots_in_urine_stool_vomit_sputum_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_passing_blood_forms_escalate():
+    # Passing/with forms filed ROUTINE with a normal reading,
+    # although "blood in urine/stool" escalated.
+    for text in ("passing blood", "blood when I pass urine",
+                 "blood when passing urine",
+                 "blood when I pass stool",
+                 "blood when passing stool", "blood in my pee",
+                 "blood in poop", "blood in the toilet",
+                 "blood on toilet paper",
+                 "blood from back passage",
+                 "peshab ke saath khoon aa raha hai",
+                 "pakhanay ke saath khoon",
+                 "khoon aa raha hai peshab mein",
+                 "pee mein khoon", "پیشاب کے ساتھ خون",
+                 "پاخانے کے ساتھ خون"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "blood_in_urine_or_stool" in r["red_flags"], text
+    for text in ("no blood when I pass urine",
+                 "peshab ke saath khoon nahi hai",
+                 "no blood in my pee",
+                 "khoon aa raha hai peshab mein nahi",
+                 "normal urine", "clear stool", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
