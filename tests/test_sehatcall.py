@@ -4935,3 +4935,44 @@ def test_garbled_speech_doura_and_blurry_vision_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_swelling_of_lost_consciousness_and_dharak_spelling_escalate():
+    # "Swelling of lips/tongue" noun forms, lost/not-conscious and
+    # bare "hosh nahi hai", and the "dharak/dharkan" transliteration
+    # filed ROUTINE, although the verb forms, "unconscious" /
+    # "hosh mein nahi" and the "dhadak/dhadkan" spelling escalated.
+    for text, flag in (("swelling of lips and tongue",
+                        "severe_allergic_reaction"),
+                       ("swelling of the tongue",
+                        "severe_allergic_reaction"),
+                       ("swelling of my face",
+                        "severe_allergic_reaction"),
+                       ("swelling of the throat",
+                        "severe_allergic_reaction"),
+                       ("he lost consciousness", "altered_consciousness"),
+                       ("she is not conscious", "altered_consciousness"),
+                       ("hosh nahi hai", "altered_consciousness"),
+                       ("dil tez dharak raha hai",
+                        "palpitations_or_racing_heartbeat"),
+                       ("dil ki dharkan tez hai",
+                        "palpitations_or_racing_heartbeat"),
+                       ("dharkan bohat tez hai",
+                        "palpitations_or_racing_heartbeat"),
+                       ("dil zor zor se dharak raha hai",
+                        "palpitations_or_racing_heartbeat")):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert flag in r["red_flags"], text
+    for text in ("no swelling of lips",
+                 "lips are not swollen",
+                 "did not lose consciousness",
+                 "fully conscious",
+                 "hosh mein hai",
+                 "dil tez dharak nahi raha",
+                 "dharkan tez nahi hai",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

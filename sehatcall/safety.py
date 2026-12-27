@@ -500,6 +500,15 @@ RED_FLAGS = {
                    "tongue is swollen","swollen tongue",
                    "face is swelling","face swelling","face is swollen",
                    "face swollen","swollen face",
+                   # "Swelling of ..." noun forms filed ROUTINE
+                   # ("swelling of lips and tongue", "swelling of the
+                   # tongue") although the verb forms escalated.
+                   "swelling of lips","swelling of the lips",
+                   "swelling of my lips","swelling of tongue",
+                   "swelling of the tongue","swelling of my tongue",
+                   "swelling of face","swelling of the face",
+                   "swelling of my face","swelling of throat",
+                   "swelling of the throat","swelling of my throat",
                    "cannot swallow","can't swallow",
                    "gala sooj","galla sooj","hont sooj","zuban sooj",
                    "zubaan sooj","chehra sooj","gala band ho raha",
@@ -868,6 +877,14 @@ RED_FLAGS = {
                    "not woken up","still not awake",
                    "hosh nahi aa raha","hosh nahi aa rahi",
                    "jagaya nahi ja raha","jagaya nahi ja rahi",
+                   # Lost/not-conscious and bare "hosh nahi hai" forms
+                   # filed ROUTINE although "unconscious" and "hosh
+                   # mein nahi" escalated; "fully conscious", "hosh
+                   # mein hai" and "did not lose consciousness" must
+                   # not fire.
+                   "lost consciousness","lose consciousness",
+                   "losing consciousness","not conscious",
+                   "hosh nahi hai","hosh nahi tha","hosh nahi thi",
                    "ہوش نہیں آ رہا","ہوش نہیں آ رہی",
                    "جگایا نہیں جا رہا"],
     # Sudden hearing loss filed ROUTINE with a normal reading.
@@ -912,6 +929,15 @@ RED_FLAGS = {
                    # little fast after a walk must not fire.
                    "dil zor zor se dhadak","dhadkan zor zor se",
                    "dil bohat tez dhadak","dil bahut tez dhadak",
+                   # The "dharak/dharkan" transliteration filed
+                   # ROUTINE ("dil tez dharak raha hai", "dil ki
+                   # dharkan tez hai") although the "dhadak/dhadkan"
+                   # spelling escalated; negated forms must not fire.
+                   "dil tez dharak","dil ki dharkan tez",
+                   "dharkan tez ho gayi","dharkan bohat tez",
+                   "dil zor se dharak","dil zor zor se dharak",
+                   "dharkan zor zor se","dil bohat tez dharak",
+                   "dil bahut tez dharak",
                    "دل تیز دھڑک","دھڑکن تیز","دل زور زور سے دھڑک"],
     # An irregular / skipping heartbeat filed ROUTINE with a normal
     # reading. Escalation only, no diagnosis; negated forms ("no
