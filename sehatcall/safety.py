@@ -2137,7 +2137,8 @@ RED_FLAGS = {
     # "droopy"/"palak".
     "sudden_drooping_eyelid_or_cannot_close_eye": [
                    "drooping eyelid","eyelid is drooping",
-                   "eyelid drooping","eyelid drooped",
+                   "eyelid drooping","eyelid drooped","eyelid droops",
+                   "one eyelid droops","eyelid is drooped",
                    "eyelid has drooped","eyelid suddenly drooped",
                    "suddenly drooping eyelid",
                    "cannot close my eye","can't close my eye",
@@ -2231,7 +2232,13 @@ RED_FLAGS = {
                    "ہاتھ اٹھا نہیں سکتا","ٹانگ اٹھا نہیں سکتا",
                    "بازو ہلا نہیں سکتا","بازو ہلنا بند ہو گیا",
                    "ہاتھ ہل نہیں رہا","بازو ہل نہیں رہا",
-                   "ٹانگ ہل نہیں رہی"],
+                   "ٹانگ ہل نہیں رہی",
+                   # Arm drift / keeps falling and Urdu-script
+                   # feminine cannot-lift forms filed ROUTINE.
+                   "arm drifts down","arm drifting down",
+                   "arm keeps falling down","arm keeps dropping down",
+                   "left arm keeps falling","right arm keeps falling",
+                   "ٹانگ اٹھا نہیں سکتی","ہاتھ اٹھا نہیں سکتی"],
     # Sudden inability to smile / face or mouth hanging on one side
     # filed ROUTINE with a normal reading (face drooping was covered,
     # "cannot smile on one side" and Roman/Urdu forms were not).
@@ -2259,6 +2266,8 @@ RED_FLAGS = {
     # bare "grip"/"pakad".
     "sudden_cannot_grip_or_dropping_from_hand": [
                    "cannot grip","can't grip","unable to grip",
+                   "grip is weak in one hand","weak grip in one hand",
+                   "grip weak in one hand","one hand grip is weak",
                    "lost my grip","grip suddenly gone",
                    "cannot hold anything","can't hold anything",
                    "unable to hold anything",

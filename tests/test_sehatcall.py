@@ -5389,3 +5389,23 @@ def test_urdu_script_limb_not_moving_escalates():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_arm_drift_eyelid_droops_weak_grip_escalates():
+    # Arm drift/falling, "one eyelid droops", weak grip in one hand
+    # and Urdu-script feminine cannot-lift filed ROUTINE, although
+    # cannot-lift / drooping eyelid / cannot-grip escalated.
+    for text in ("my arm drifts down", "left arm keeps falling down",
+                 "my arm keeps dropping down", "one eyelid droops",
+                 "my eyelid droops", "grip is weak in one hand",
+                 "weak grip in one hand", "ٹانگ اٹھا نہیں سکتی",
+                 "ہاتھ اٹھا نہیں سکتی"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("arm is not drifting down", "eyelid does not droop",
+                 "grip is not weak in one hand",
+                 "ٹانگ اٹھا سکتی ہے", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
