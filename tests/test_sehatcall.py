@@ -4818,3 +4818,36 @@ def test_nose_is_bleeding_word_orders_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_gums_are_bleeding_word_orders_escalate():
+    # "gums are bleeding and ..." / "won't stop bleeding" /
+    # prolonged and khoon-before-bohat orders filed ROUTINE,
+    # although "bleeding from my gums will not stop" escalated.
+    for text in ("my gums are bleeding and won't stop",
+                 "my gums are bleeding and will not stop",
+                 "my gums are bleeding and is not stopping",
+                 "gums won't stop bleeding",
+                 "my gums will not stop bleeding",
+                 "gums have been bleeding for half an hour",
+                 "my gums have been bleeding for 30 minutes",
+                 "gums have been bleeding for twenty minutes",
+                 "gums have been bleeding for an hour",
+                 "masoodon se khoon bohat aa raha hai",
+                 "masoodon se khoon zyada aa raha hai",
+                 "مسوڑوں سے خون بہت آ رہا ہے",
+                 "مسوڑوں سے خون زیادہ آ رہا ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "severe_bleeding" in r["red_flags"], text
+    for text in ("my gums are bleeding a little",
+                 "gums bled but stopped",
+                 "gums stopped bleeding",
+                 "no gum bleeding",
+                 "my gums are not bleeding a lot",
+                 "masoodon se khoon nahi aa raha",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

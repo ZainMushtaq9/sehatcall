@@ -390,7 +390,28 @@ RED_FLAGS = {
                         "khoon masoodon se aa raha hai aur ruk nahi raha",
                         "مسوڑوں سے خون رک نہیں رہا",
                         "مسوڑوں سے بہت خون","مسوڑوں سے زیادہ خون",
-                        "مسوڑوں سے خون آ رہا ہے اور رک نہیں رہا"],
+                        "مسوڑوں سے خون آ رہا ہے اور رک نہیں رہا",
+                        # "gums are bleeding and ..." / "gums won't
+                        # stop bleeding" / prolonged and khoon-before-
+                        # bohat orders filed ROUTINE (same gap fixed
+                        # for nose bleeding). Little/stopped/negated
+                        # gum bleeding must not fire.
+                        "gums are bleeding and won't stop",
+                        "gums are bleeding and will not stop",
+                        "gums are bleeding and is not stopping",
+                        "gums won't stop bleeding",
+                        "gums will not stop bleeding",
+                        "gums have been bleeding for half an hour",
+                        "gums have been bleeding for 30 minutes",
+                        "gums have been bleeding for thirty minutes",
+                        "gums have been bleeding for 20 minutes",
+                        "gums have been bleeding for twenty minutes",
+                        "gums have been bleeding for an hour",
+                        "masoodon se khoon bohat aa raha",
+                        "masoodon se khoon boht aa raha",
+                        "masoodon se khoon zyada aa raha",
+                        "مسوڑوں سے خون بہت آ رہا",
+                        "مسوڑوں سے خون زیادہ آ رہا"],
     # An explicit request for emergency help is itself an escalation:
     # "call an ambulance" at the BP question previously got a BP
     # re-ask (then incomplete/REVIEW), never the urgent script.
