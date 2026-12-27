@@ -198,7 +198,20 @@ RED_FLAGS = {
                         "drooping face","drooping mouth",
                         "zuban larkhara","zuban larkharai",
                         "bolna mushkil","bolna mushkil ho",
-                        "منہ ٹیڑھا","چہرہ ٹیڑھا","زبان لڑکھڑا"],
+                        "منہ ٹیڑھا","چہرہ ٹیڑھا","زبان لڑکھڑا",
+                        # Garbled / wrong-words speech filed ROUTINE
+                        # (only slurred speech and words-not-coming-out
+                        # were covered). Negated forms ("my speech is
+                        # not garbled", "words are coming out fine")
+                        # must not fire.
+                        "garbled speech","speech is garbled",
+                        "speech sounds garbled","words are garbled",
+                        "words coming out wrong",
+                        "words are coming out wrong",
+                        "words coming out garbled",
+                        "words are coming out garbled",
+                        "words coming out mixed up",
+                        "words are coming out mixed up"],
     # Sudden vision-loss wordings filed ROUTINE with a normal reading
     # (only "vision loss" / "cannot see" were covered): "went blind
     # in one eye", "vision went black", "can't see from my left eye".
@@ -243,7 +256,14 @@ RED_FLAGS = {
                         "sudden blurred vision","suddenly blurred vision",
                         "vision blurred suddenly","vision suddenly blurred",
                         "vision lost in one eye","one eye vision lost",
-                        "vision lost"],
+                        "vision lost",
+                        # "Blurry" (not "blurred") sudden-vision forms
+                        # filed ROUTINE; gradual both-eye blur still
+                        # does not fire.
+                        "sudden blurry vision","suddenly blurry vision",
+                        "vision blurry suddenly","vision suddenly blurry",
+                        "vision went blurry suddenly",
+                        "vision went suddenly blurry"],
     # Thunderclap / bursting-head wordings filed ROUTINE with a normal
     # reading (only "severe/worst headache" and shadeed sar dard were
     # covered). Escalation only, no diagnosis; negated forms ("no
@@ -348,7 +368,13 @@ RED_FLAGS = {
                 # well"); negated "fits nahi par rahe" must not fire.
                 "having a fit","having fits","fits par rahe",
                 "fits par gaye","fit par raha","fits aa rahe",
-                "fit aa raha"],
+                "fit aa raha",
+                # "Doura" transliteration of the same word filed
+                # ROUTINE ("doura par gaya tha"); only the dora/daura
+                # spellings were covered. Negated "doura nahi para"
+                # must not fire.
+                "doura para","doura pada","doura par gaya",
+                "doura pad gaya","mirgi ka doura"],
     # Severe / unstoppable bleeding filed ROUTINE with a normal
     # reading. Only heavy or not-stopping bleeding fires; a mild
     # nosebleed that stopped and negated forms ("no heavy bleeding",

@@ -4906,3 +4906,32 @@ def test_limb_lift_side_raise_and_wont_lift_wordings_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_garbled_speech_doura_and_blurry_vision_escalate():
+    # Garbled/wrong-words speech, the "doura" seizure spelling and
+    # "blurry" (not "blurred") sudden-vision forms filed ROUTINE,
+    # although slurred speech, "dora par gaya" and sudden blurred
+    # vision escalated.
+    for text, flag in (("my speech is garbled", "weakness_speech"),
+                       ("garbled speech", "weakness_speech"),
+                       ("words are coming out wrong", "weakness_speech"),
+                       ("my words coming out mixed up", "weakness_speech"),
+                       ("doura par gaya tha", "seizure"),
+                       ("mirgi ka doura para hai", "seizure"),
+                       ("vision went blurry suddenly", "vision_loss"),
+                       ("sudden blurry vision", "vision_loss"),
+                       ("my vision suddenly blurry", "vision_loss")):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert flag in r["red_flags"], text
+    for text in ("my speech is not garbled",
+                 "words are coming out fine",
+                 "doura nahi para",
+                 "mirgi ka doura nahi para",
+                 "vision is a little blurry since yesterday",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
