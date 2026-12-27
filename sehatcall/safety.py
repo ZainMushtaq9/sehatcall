@@ -267,7 +267,25 @@ RED_FLAGS = {
                         "words coming out garbled",
                         "words are coming out garbled",
                         "words coming out mixed up",
-                        "words are coming out mixed up"],
+                        "words are coming out mixed up",
+                        # Limb-weakness word order / spelling variants
+                        # filed ROUTINE (only "arm weak", "arm feels
+                        # weak" and "tang kamzor" were covered): "arm
+                        # is weak", "weak leg", "legs are weak",
+                        # "taang kamzor" (double-a spelling), Urdu
+                        # script limb + kamzor. Limb-specific only, so
+                        # general tiredness ("I feel weak today") does
+                        # not fire; negated forms ("arm is not weak",
+                        # "no weak arm", "taang kamzor nahi hai") must
+                        # not fire.
+                        "arm is weak","leg is weak","hand is weak",
+                        "arms are weak","legs are weak","hands are weak",
+                        "weak arm","weak leg","weak hand",
+                        "arms weak","legs weak","hands weak",
+                        "taang kamzor","pair kamzor","paon kamzor",
+                        "paun kamzor",
+                        "بازو کمزور","ٹانگ کمزور","ہاتھ کمزور",
+                        "پاؤں کمزور"],
     # Sudden vision-loss wordings filed ROUTINE with a normal reading
     # (only "vision loss" / "cannot see" were covered): "went blind
     # in one eye", "vision went black", "can't see from my left eye".

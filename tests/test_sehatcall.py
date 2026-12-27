@@ -5190,3 +5190,25 @@ def test_lip_swelling_swelled_up_and_honth_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_limb_weak_word_order_and_taang_kamzor_escalate():
+    # "arm is weak" / "weak leg" / "taang kamzor" / Urdu-script limb
+    # + kamzor filed ROUTINE, although "arm weak", "arm feels weak"
+    # and "tang kamzor" escalated.
+    for text in ("my arm is weak", "left leg is weak",
+                 "my hand is weak", "weak arm", "weak leg",
+                 "both legs are weak", "arms weak",
+                 "taang kamzor hai", "pair kamzor ho gaya",
+                 "بازو کمزور ہے", "ٹانگ کمزور ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "weakness_speech" in r["red_flags"], text
+    for text in ("arm is not weak", "no weak arm",
+                 "taang kamzor nahi hai", "بازو کمزور نہیں ہے",
+                 "I feel weak today", "feeling weak all over",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
