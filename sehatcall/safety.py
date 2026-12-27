@@ -351,7 +351,22 @@ RED_FLAGS = {
                         "chehre ka aadha hissa kamzor",
                         "munh ka aik hissa kamzor",
                         "چہرے کا ایک حصہ کمزور",
-                        "چہرے کا آدھا حصہ کمزور"],
+                        "چہرے کا آدھا حصہ کمزور",
+                        # Copula/feels face-weakness and crooked-smile
+                        # wordings filed ROUTINE (only "one side of my
+                        # face is weak" / "uneven smile" were covered):
+                        # "one side of face is weak", "face feels weak",
+                        # "chehra kamzor", "smile looks crooked".
+                        # Negated forms ("face is not weak", "chehra
+                        # kamzor nahi hai", "no crooked smile") must
+                        # not fire.
+                        "one side of face is weak",
+                        "face is weak on one side",
+                        "face feels weak","face is weak",
+                        "chehra kamzor","munh kamzor","چہرہ کمزور",
+                        "smile is crooked","smile looks crooked",
+                        "crooked smile","muskarahat tedhi",
+                        "muskurahat tedhi"],
     # Sudden vision-loss wordings filed ROUTINE with a normal reading
     # (only "vision loss" / "cannot see" were covered): "went blind
     # in one eye", "vision went black", "can't see from my left eye".

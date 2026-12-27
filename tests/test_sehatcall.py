@@ -5293,3 +5293,27 @@ def test_half_face_and_one_side_face_weak_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_face_weak_copula_and_crooked_smile_escalate():
+    # Copula/feels face-weakness and crooked-smile wordings filed
+    # ROUTINE, although "one side of my face is weak" and "uneven
+    # smile" escalated.
+    for text in ("one side of face is weak",
+                 "face is weak on one side",
+                 "my face feels weak", "my face is weak",
+                 "chehra kamzor hai", "munh kamzor hai",
+                 "چہرہ کمزور ہے",
+                 "smile is crooked", "my smile looks crooked",
+                 "crooked smile", "muskarahat tedhi hai"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "weakness_speech" in r["red_flags"], text
+    for text in ("face is not weak", "my face does not feel weak",
+                 "chehra kamzor nahi hai", "چہرہ کمزور نہیں ہے",
+                 "no crooked smile", "my smile is not crooked",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
