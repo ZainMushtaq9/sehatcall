@@ -5000,3 +5000,35 @@ def test_cat_monkey_animal_and_kuttay_bite_wordings_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_future_faint_and_bohat_chakkar_escalate():
+    # Future/modal faint and "bohat chakkar" filed ROUTINE, although
+    # about-to-faint and shadeed chakkar escalated.
+    for text, flag in (("I feel like I will faint", "fainting"),
+                       ("I think I will faint", "fainting"),
+                       ("I might faint", "fainting"),
+                       ("feeling like I will pass out", "fainting"),
+                       ("I will collapse", "fainting"),
+                       ("chakkar aa raha hai gir jaunga", "fainting"),
+                       ("gir jaungi", "fainting"),
+                       ("چکر آ رہا ہے گر جاؤں گا", "fainting"),
+                       ("bohat chakkar aa raha hai",
+                        "severe_dizziness_or_cannot_stand"),
+                       ("bahut chakkar aa raha hai",
+                        "severe_dizziness_or_cannot_stand"),
+                       ("chakkar bohat aa raha hai",
+                        "severe_dizziness_or_cannot_stand"),
+                       ("بہت چکر آ رہا ہے",
+                        "severe_dizziness_or_cannot_stand")):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert flag in r["red_flags"], text
+    for text in ("I will not faint", "gir nahi jaunga",
+                 "bohat chakkar nahi hai",
+                 "halka chakkar aa raha hai", "thoda chakkar",
+                 "mild dizziness", "a little dizzy", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

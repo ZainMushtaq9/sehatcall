@@ -292,8 +292,18 @@ RED_FLAGS = {
                  "almost passed out","nearly passed out",
                  "behosh hone wala","behosh hone wali",
                  "girne wala hoon","girne wali hoon",
+                 # Future/modal faint ("I feel like I will faint",
+                 # "I might faint", "gir jaunga") filed ROUTINE;
+                 # only about/going-to forms were covered. Negated
+                 # "will not faint" / "gir nahi jaunga" do not
+                 # contain these phrases and must not fire.
+                 "will faint","might faint","may faint",
+                 "will pass out","might pass out","may pass out",
+                 "will collapse","might collapse","may collapse",
+                 "gir jaunga","gir jaungi",
                  "بے ہوش ہونے والا","بے ہوش ہونے والی",
-                 "گرنے والا ہوں","گرنے والی ہوں"],
+                 "گرنے والا ہوں","گرنے والی ہوں",
+                 "گر جاؤں گا","گر جاؤں گی"],
     # Other plainly-emergency reports filed ROUTINE: vomiting blood
     # and a seizure/fit. Escalation only, no diagnosis; negated forms
     # ("no vomiting blood", "khoon ki ulti nahi hui") must not fire.
@@ -738,7 +748,15 @@ RED_FLAGS = {
                    # still does not fire.
                    "chakkar aa raha hai shadeed",
                    "chakkar aa rahe hain shadeed",
-                   "chakkar bohat shadeed","چکر آ رہا ہے شدید",
+                   "chakkar bohat shadeed",
+                   # "Bohat chakkar" (very dizzy) filed ROUTINE;
+                   # only shadeed chakkar was covered. Mild
+                   # "halka/thoda chakkar" and negated
+                   # "bohat chakkar nahi hai" must not fire.
+                   "bohat chakkar","bahut chakkar","boht chakkar",
+                   "chakkar bohat","chakkar bahut",
+                   "بہت چکر","چکر بہت",
+                   "چکر آ رہا ہے شدید",
                    "شدید چکر","کھڑا نہیں ہو سکتا","کھڑی نہیں ہو سکتی",
                    "بار بار گر","چکر آ رہا ہے گر رہا",
                    "چکر آ رہا ہے گر رہی"],
