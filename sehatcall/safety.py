@@ -71,7 +71,21 @@ RED_FLAGS = {
                    "uneasy feeling in chest","uneasy feeling in my chest",
                    "seene mein bechaini","seenay mein bechaini",
                    "seene me bechaini","seenay me bechaini",
-                   "seena bechain","سینے میں بے چینی"],
+                   "seena bechain","سینے میں بے چینی",
+                   # Heart/dil pain and severity-inserted chest pain
+                   # filed ROUTINE although "chest pain" / "seene mein
+                   # dard" escalated: "heart pain", "dil mein dard",
+                   # "seene mein tez dard" (tez breaks the substring).
+                   # Negated forms ("no heart pain", "dil mein dard
+                   # nahi hai") must not fire; heartburn/acidity alone
+                   # stays ROUTINE.
+                   "heart pain","pain in heart","pain in my heart",
+                   "pain in the heart","heart hurts","heart is hurting",
+                   "dil mein dard","dil me dard","dil dard kar raha",
+                   "dil dukh raha","دل میں درد",
+                   "seene mein tez dard","seenay mein tez dard",
+                   "seene mein shadeed dard","seenay mein shadeed dard",
+                   "سینے میں تیز درد","سینے میں شدید درد"],
     "severe_breathlessness": ["cannot breathe","can't breathe","severe breathless","saans nahi","sans nahi","سانس نہیں","shortness of breath",
                               "difficulty breathing","trouble breathing","hard to breathe",
                               "saans phool","saans lene mein mushkil","saans ruk gaya",

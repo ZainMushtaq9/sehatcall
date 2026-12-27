@@ -5117,3 +5117,26 @@ def test_chest_uneasiness_bechaini_escalates():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_heart_dil_pain_escalates():
+    # "heart pain" / "dil mein dard" / "seene mein tez dard" filed
+    # ROUTINE, although "chest pain" escalated.
+    for text in ("dil mein dard hai", "dil me dard hai",
+                 "dil dard kar raha hai", "dil dukh raha hai",
+                 "heart pain", "pain in my heart",
+                 "pain in the heart", "heart hurts",
+                 "seene mein tez dard hai",
+                 "seenay mein shadeed dard hai",
+                 "دل میں درد ہے", "سینے میں تیز درد ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "chest_pain" in r["red_flags"], text
+    for text in ("no heart pain", "dil mein dard nahi hai",
+                 "seene mein tez dard nahi hai",
+                 "دل میں درد نہیں ہے", "heartburn hai",
+                 "acidity hai", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
