@@ -4725,3 +4725,36 @@ def test_passing_blood_forms_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_unstoppable_nosebleed_word_orders_escalate():
+    # "that" / two-word / blood-from-nose orders filed ROUTINE,
+    # although "nosebleed will not stop" escalated.
+    for text in ("nosebleed that will not stop",
+                 "nosebleed that won't stop",
+                 "nosebleed that is not stopping",
+                 "heavy nose bleed", "nose bleed won't stop",
+                 "nose bleed for an hour",
+                 "bleeding from nose will not stop",
+                 "bleeding from nose for an hour",
+                 "bleeding from my nose for an hour",
+                 "blood from nose not stopping",
+                 "blood from my nose is not stopping",
+                 "blood from the nose won't stop",
+                 "naak se bohat khoon aa raha hai",
+                 "naak se zyada khoon aa raha hai",
+                 "ناک سے بہت خون آ رہا ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "severe_or_unstoppable_nosebleed" in r["red_flags"], text
+    for text in ("nosebleed", "nose bleed", "bleeding from nose",
+                 "blood from nose", "naak se khoon",
+                 "no heavy nose bleed",
+                 "nosebleed that stopped",
+                 "small nosebleed stopped quickly",
+                 "naak se khoon band ho gaya",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
