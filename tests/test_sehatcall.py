@@ -4058,7 +4058,7 @@ def test_upper_lower_and_heartbeat_labels():
     assert s.state == "confirm_bp" and "128 over 84" in out
 
 
-def test_word_order_red_flag_variants_escalate():
+def test_word_order_red_flag_variants_escalate_earlier_set():
     # Roman Urdu / English word-order variants filed ROUTINE with a
     # normal reading: severe dizziness, repeated vomiting, limb
     # weakness ("baazu mein kamzori"), bare "tongue numb", chest
@@ -4399,6 +4399,139 @@ def test_radiating_pain_travelling_wordings_escalate():
                  "dard baazu tak nahi ja raha",
                  "mild jaw ache", "toothache near my jaw",
                  "halka baazu dard hai"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
+
+
+def test_typed_punctuation_variants_of_red_flags_escalate():
+    # Double spaces, tabs, non-breaking spaces, hyphen-joined
+    # compounds and curly apostrophes filed ROUTINE with a normal
+    # reading, while a curly-apostrophe negation falsely escalated.
+    for text in ("chest  pain", "chest\tpain", "chest\npain",
+                 "chest\u00a0pain", "seene\u00a0mein\u00a0dard hai",
+                 "chest-pain hai", "shortness-of-breath",
+                 "saans-nahi aa raha hai", "vomiting—blood",
+                 "I can’t breathe", "can`t breathe",
+                 "no sleep — chest pain",
+                 # Hyphenated phrases still match after normalisation.
+                 "one-sided weakness", "coffee-ground vomit"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("I don’t have chest pain", "no chest-pain",
+                 "chest pain — no", "no shortness-of-breath",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
+
+
+def test_chest_and_breathing_synonym_wordings_escalate():
+    # "seene me dard" (me, not mein), "chest hurts" and
+    # "breathing difficulty" filed ROUTINE with a
+    # normal reading, although their synonyms escalated.
+    cases = (("seene me dard hai", "chest_pain"),
+             ("seenay me dard", "chest_pain"),
+             ("my chest hurts", "chest_pain"),
+             ("chest is hurting", "chest_pain"),
+             ("seena dukh raha hai", "chest_pain"),
+             ("breathing difficulty", "severe_breathlessness"),
+             ("breathing difficulty hai", "severe_breathlessness"))
+    for text, flag in cases:
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert flag in r["red_flags"], text
+    for text in ("seene me dard nahi hai", "no chest hurting",
+                 "chest is not hurting", "no breathing difficulty",
+                 "mild breathlessness after stairs",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
+
+
+def test_roman_urdu_me_spelling_of_mein_phrases_escalates():
+    # Roman Urdu "me" (= mein, in) filed ROUTINE: only the
+    # mein/main spellings were listed, so blood in cough, urine,
+    # vomit, stool and pregnancy bleeding all missed, although
+    # "seene me dard" had been patched phrase by phrase.
+    cases = (("khansi me khoon aa raha hai", "coughing_blood"),
+             ("peshab me khoon aa raha hai",
+              "blood_in_urine_or_stool"),
+             ("ulti me khoon hai", "vomiting_blood"),
+             ("dast me khoon hai", "bloody_diarrhoea"),
+             ("hamal me khoon aa raha hai", "pregnancy_emergency"),
+             ("seene me dard hai", "chest_pain"),
+             # English "me" phrases still match after normalisation.
+             ("lightning hit me", "lightning_strike"))
+    for text, flag in cases:
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert flag in r["red_flags"], (text, r["red_flags"])
+    for text in ("khansi me khoon nahi hai",
+                 "peshab me khoon nahi hai",
+                 "ulti me khoon nahi hai",
+                 "seene me dard nahi hai",
+                 "tell me about chest exercises",
+                 "give me water", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
+
+
+def test_word_order_red_flag_variants_escalate():
+    # Reversed/third-person wordings of existing red flags filed
+    # ROUTINE with a normal reading: "speech slurred", "fits par
+    # rahe hain", "pregnant bleeding".
+    cases = (("speech slurred", "weakness_speech"),
+             ("slurring speech", "weakness_speech"),
+             ("words are slurred", "weakness_speech"),
+             ("fits par rahe hain", "seizure"),
+             ("fits par gaye", "seizure"),
+             ("fit par raha hai", "seizure"),
+             ("having fits", "seizure"),
+             ("having a fit", "seizure"),
+             ("pregnant bleeding", "pregnancy_emergency"),
+             ("bleeding while pregnant", "pregnancy_emergency"),
+             ("pregnant hoon bleeding ho rahi hai",
+              "pregnancy_emergency"),
+             ("woh hamla hai aur khoon aa raha hai",
+              "pregnancy_emergency"))
+    for text, flag in cases:
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert flag in r["red_flags"], (text, r["red_flags"])
+    for text in ("speech is not slurred", "no slurred speech",
+                 "fits nahi par rahe", "no fits",
+                 "shirt fits well", "pregnant, no bleeding",
+                 "hamla hai aur khoon nahi aa raha",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
+
+
+def test_chest_tightness_word_order_variants_escalate():
+    # Chest-tightness word-order variants filed ROUTINE with a
+    # normal reading, although "chest tightness" escalated.
+    cases = ("tight chest", "tightness in chest",
+             "tightness in my chest", "my chest feels tight",
+             "chest is tight", "chest feeling tight",
+             "seena jakra hua hai", "seena jakda hua hai",
+             "seene mein jakrahat hai", "seenay me jakrahat")
+    for text in cases:
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "chest_pain" in r["red_flags"], (text, r["red_flags"])
+    for text in ("no tightness in chest", "chest is not tight",
+                 "not a tight chest", "seena jakra hua nahi hai",
+                 "seene mein jakrahat nahi hai", "mild headache",
+                 "tight shoes", "tight shirt"):
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text

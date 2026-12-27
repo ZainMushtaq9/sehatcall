@@ -16,7 +16,27 @@ RED_FLAGS = {
                    "elephant sitting on my chest","elephant on my chest",
                    "heavy weight on my chest","weight on my chest",
                    "chest feels heavy","seene par bojh","seenay par bojh",
-                   "سینے پر بوجھ"],
+                   "سینے پر بوجھ",
+                   # Spelling / verb synonyms of chest pain filed
+                   # ROUTINE: "seene me dard" (me, not mein),
+                   # "chest hurts", "seena dukh raha hai". Negated
+                   # forms must not fire.
+                   "seene me dard","seenay me dard","chest hurts",
+                   "chest is hurting","chest hurting",
+                   "seena dukh raha","seene mein dukh raha",
+                   # Chest-tightness word-order variants filed ROUTINE
+                   # while "chest tightness" escalated: "tight chest",
+                   # "tightness in my chest", "chest feels tight", and
+                   # Roman Urdu "seena jakra hua" / "seene mein
+                   # jakrahat" (only "seene mein jakdan" was covered).
+                   # Negated forms ("chest is not tight", "seena jakra
+                   # hua nahi hai") must not fire.
+                   "tight chest","tightness in chest",
+                   "tightness in my chest","tightness in the chest",
+                   "chest feels tight","chest is tight",
+                   "chest feeling tight","seena jakra hua",
+                   "seena jakda hua","seene mein jakrahat",
+                   "seenay mein jakrahat"],
     "severe_breathlessness": ["cannot breathe","can't breathe","severe breathless","saans nahi","sans nahi","سانس نہیں","shortness of breath",
                               "difficulty breathing","trouble breathing","hard to breathe",
                               "saans phool","saans lene mein mushkil","saans ruk gaya",
@@ -57,9 +77,20 @@ RED_FLAGS = {
                               "sans band ho raha","sans band ho rahi",
                               "saans rukne laga","saans rukne lagi",
                               "dam band ho raha","dam band ho rahi",
-                              "سانس بند ہو رہا","سانس بند ہو رہی"],
+                              "سانس بند ہو رہا","سانس بند ہو رہی",
+                              # Word-order synonym filed ROUTINE:
+                              # "breathing difficulty" (= difficulty
+                              # breathing). Bare "breathlessness"
+                              # stays excluded: mild breathlessness
+                              # after stairs is routine by design.
+                              "breathing difficulty"],
     "weakness_speech": ["weakness","speech problem","bol nahi","munh tedha","face droop","arm weak","کمزوری",
                         "slurred speech","speech is slurred","one side weak",
+                        # Reversed word order filed ROUTINE: "speech
+                        # slurred" / "slurring speech". Negated "speech
+                        # is not slurred" must not fire.
+                        "speech slurred","slurring speech",
+                        "words are slurred","speech slurring",
                         "one-sided weakness","aik taraf kamzori",
                         "bolne mein mushkil","bolnay mein mushkil",
                         "haath kamzor","baazu kamzor","bazu kamzor","tang kamzor",
@@ -279,7 +310,14 @@ RED_FLAGS = {
                 "dora par gaya","dora pad gaya","daura par gaya",
                 "daura pad gaya","jhatke aa gaye","jhatke lag gaye",
                 "دورہ پڑ گیا","جھٹکے آ گئے",
-                "مرگی کا دورہ","جھٹکے آ رہے"],
+                "مرگی کا دورہ","جھٹکے آ رہے",
+                # "fits" wordings filed ROUTINE (only "had a fit"
+                # was covered): present/completed and Roman Urdu
+                # forms. Bare "fits" is excluded ("shirt fits
+                # well"); negated "fits nahi par rahe" must not fire.
+                "having a fit","having fits","fits par rahe",
+                "fits par gaye","fit par raha","fits aa rahe",
+                "fit aa raha"],
     # Severe / unstoppable bleeding filed ROUTINE with a normal
     # reading. Only heavy or not-stopping bleeding fires; a mild
     # nosebleed that stopped and negated forms ("no heavy bleeding",
@@ -833,7 +871,14 @@ RED_FLAGS = {
                    "haamla hoon khoon","haamla hoon, khoon",
                    "hamla hoon, khoon","pregnant hoon aur bleeding",
                    "bacha harkat nahi","baby ki movement nahi",
-                   "حاملہ ہوں اور خون","بچہ حرکت نہیں"],
+                   "حاملہ ہوں اور خون","بچہ حرکت نہیں",
+                   # Word-order / third-person forms filed ROUTINE:
+                   # "pregnant bleeding", "bleeding while pregnant",
+                   # "woh hamla hai aur khoon aa raha hai". Negated
+                   # "pregnant, no bleeding" must not fire.
+                   "pregnant bleeding","bleeding while pregnant",
+                   "pregnant hoon bleeding","hamla hai aur khoon",
+                   "haamla hai aur khoon"],
     # An explicit stroke / paralysis report filed ROUTINE with a
     # normal reading (only individual stroke signs were covered).
     # Escalation only, no diagnosis; negated forms ("no signs of a
@@ -2428,14 +2473,44 @@ def _numeric_extreme_bp(t):
     return hits
 
 
+def _normalize_symptom_text(text):
+    # Typed / transcribed punctuation variants filed ROUTINE: double
+    # spaces, tabs, newlines and non-breaking spaces inside a phrase
+    # ("chest  pain", "seene mein dard" with NBSPs), hyphen-joined
+    # compounds ("chest-pain", "shortness-of-breath", "saans-nahi")
+    # and curly/backtick apostrophes ("can’t breathe") all missed,
+    # while "I don’t have chest pain" falsely escalated because the
+    # curly "n’t" negation was not recognised. Normalise those forms
+    # before matching; a spaced em/en dash is a clause break, so
+    # "no sleep — chest pain" still flags. Phrases are normalised
+    # the same way, so hyphenated phrases ("one-sided weakness",
+    # "coffee-ground vomit") still match.
+    # Roman Urdu "me" is the same word as "mein" (in): "khansi me
+    # khoon", "peshab me khoon" and "ulti me khoon" filed ROUTINE
+    # because only the mein/main spellings were listed, although
+    # "seene me dard" had been patched phrase by phrase. Normalise
+    # the standalone word on both sides instead, so every mein
+    # phrase gains its me spelling; phrases containing English
+    # "me" ("lightning hit me") normalise the same way and still
+    # match, and a bare English "tell me" creates no phrase.
+    t = str(text or "").lower()
+    t = _re.sub(r"[’‘`´′]", "'", t)
+    t = _re.sub(r"\s+", " ", t)
+    t = _re.sub(r"\s[–—―]\s", ", ", t)
+    t = _re.sub(r"(?<=[^\W_])[-‐-―](?=[^\W_])", " ", t)
+    t = _re.sub(r"\bme\b", "mein", t)
+    return t
+
+
 def detect_red_flags(text):
     """Detect red-flag phrases, ignoring explicitly negated mentions
     (e.g. "no chest pain" must not trigger urgent escalation, and a
     negator in another clause must not hide a real symptom)."""
-    t = str(text or "").lower()
+    t = _normalize_symptom_text(text)
     hits = []
     for name, phrases in RED_FLAGS.items():
         for phrase in phrases:
+            phrase = _normalize_symptom_text(phrase)
             start = 0
             while True:
                 idx = t.find(phrase, start)
