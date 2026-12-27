@@ -41,10 +41,29 @@ def _numbers(text):
     i = 0
     while i < len(tokens):
         tok = tokens[i]
+        if tok == "so":
+            # Bare "so" is the English conjunction ("so my BP is
+            # 128..."); Urdu hundred needs its multiplier ("aik so"),
+            # which the previous token's composition already consumed.
+            i += 1
+            continue
         if tok in WORDS:
             val = WORDS[tok]; j = i + 1
-            if val < 10 and j < len(tokens) and WORDS.get(tokens[j]) == 100:
-                val *= 100; j += 1
+            if (val < 10 and j < len(tokens)
+                    and WORDS.get(tokens[j]) == 100) \
+                    or tok in ("hundred", "sau"):
+                # "one hundred and twenty eight" / bare "hundred and
+                # twenty eight" / "sau atthais": without the optional
+                # connector and bare-hundred forms, 180/110 read as
+                # 100/80. A connector is skipped only before a
+                # tens/ones tail, so "one hundred and over eighty"
+                # style pairs keep 100 as the systolic.
+                if val < 10:
+                    val *= 100; j += 1
+                if j + 1 < len(tokens) and tokens[j] in ("and", "aur") \
+                        and tokens[j + 1] in WORDS \
+                        and WORDS[tokens[j + 1]] < 100:
+                    j += 1
                 if j < len(tokens) and tokens[j] in WORDS and 10 <= WORDS[tokens[j]] < 100:
                     tens = WORDS[tokens[j]]
                     val += tens; j += 1
@@ -61,11 +80,34 @@ def _numbers(text):
                     # shorthand ("aath nabbe" read diastolic 890).
                     val += WORDS[tokens[j]]; j += 1
             elif (val < 10 and j < len(tokens) and tokens[j] in WORDS
-                  and 20 <= WORDS[tokens[j]] < 100 and WORDS[tokens[j]] % 10 == 0):
-                # Spoken shorthand: "one twenty eight" = 128, "one eighty" = 180.
-                val = val * 100 + WORDS[tokens[j]]; j += 1
-                if j < len(tokens) and tokens[j] in WORDS and WORDS[tokens[j]] < 10:
-                    val += WORDS[tokens[j]]; j += 1
+                  and 10 <= WORDS[tokens[j]] < 100
+                  and (WORDS[tokens[j]] < 20 or WORDS[tokens[j]] % 10 == 0)):
+                # Spoken shorthand: "one twenty eight" = 128, "one
+                # eighty" = 180, and the teen tail "one ten" = 110 /
+                # "one fifteen" = 115 (previously dropped, so 115/75
+                # read as a lone 75 and 180/110 lost its diastolic).
+                # A clock/duration form never composes and is consumed
+                # whole (else its round ten leaks as a lone 20): "at
+                # one fifteen, BP 128 over 84", "one twenty baje ..."
+                # and "one fifteen minutes ago ..." keep their real
+                # BP, while "BP is at one twenty eight over eighty
+                # four" still reads 128/84. Ones follow a round ten.
+                tail = WORDS[tokens[j]]
+                end = j + 1
+                if (tail >= 20 and end < len(tokens)
+                        and tokens[end] in WORDS
+                        and WORDS[tokens[end]] < 10):
+                    end += 1
+                following = tokens[end] if end < len(tokens) else None
+                if following in _TIME_UNITS | {"baje", "am", "pm"} or (
+                        i > 0 and tokens[i - 1] == "at"
+                        and following not in ("over", "by")):
+                    val = 0
+                else:
+                    val = val * 100 + tail
+                    if end > j + 1:
+                        val += WORDS[tokens[j + 1]]
+                j = end
             elif (val >= 20 and val % 10 == 0 and j < len(tokens)
                   and tokens[j] in WORDS and WORDS[tokens[j]] < 10):
                 # Round ten + ones only ("eighty four"); a compound
@@ -82,7 +124,7 @@ def _numbers(text):
 # ("is", "hai", "level", ":", "=") in between. "sugar high, 128 over 84"
 # states no sugar value, so 128 is the systolic -- a loose [^\d]{0,12}
 # gap used to steal it (and "pulse is fast, 128..." recorded pulse 128).
-_LABEL_GAP = r"(?:\s*(?:[:=/-]|\b(?:is|was|hai|level|reading|rate)\b)\s*){0,3}\s*"
+_LABEL_GAP = r"(?:\s*(?:[:=/-]|\b(?:is|was|hai|level|reading|rate|wala|wali)\b)\s*){0,3}\s*"
 _NUM = r"(?<![\d.])(\d{2,3})(?!\d)(?!\.\d)"
 
 
@@ -102,9 +144,18 @@ def _labelled_word_value(low, label_pattern):
     pos = m.end()
     while True:
         tm = re.match(r"([a-z]+)(?![a-z])", low[pos:])
-        if not tm or tm.group(1) not in WORDS:
+        if not tm:
             break
-        tokens.append((WORDS[tm.group(1)], pos + tm.end()))
+        if tm.group(1) in ("and", "aur") and tokens \
+                and tokens[-1][0] == 100:
+            # Connector inside "one hundred and twenty eight": kept
+            # as a None marker so composition can skip it and the
+            # stripped span still covers the whole value.
+            tokens.append((None, pos + tm.end()))
+        elif tm.group(1) in WORDS:
+            tokens.append((WORDS[tm.group(1)], pos + tm.end()))
+        else:
+            break
         pos += tm.end()
         sep = re.match(r"[ -]+", low[pos:])
         if not sep:
@@ -114,21 +165,35 @@ def _labelled_word_value(low, label_pattern):
         return None
     vals = [v for v, _ in tokens]
     val, used = vals[0], 1
-    if val < 10 and len(vals) > 1 and vals[1] == 100:
-        val, used = val * 100, 2
-        if len(vals) > 2 and 10 <= vals[2] < 100:
-            tens = vals[2]
-            val, used = val + tens, 3
-            if (tens >= 20 and tens % 10 == 0 and len(vals) > 3
-                    and vals[3] < 10):
-                val, used = val + vals[3], 4
-        elif len(vals) > 2 and vals[2] < 10:
-            val, used = val + vals[2], 3
-    elif val < 10 and len(vals) > 1 and 20 <= vals[1] < 100 \
-            and vals[1] % 10 == 0:
-        # Spoken shorthand: "one eighty" = 180, "one twenty eight" = 128.
-        val, used = val * 100 + vals[1], 2
-        if len(vals) > 2 and vals[2] < 10:
+    if (val < 10 and len(vals) > 1 and vals[1] == 100) or val == 100:
+        # Bare hundred too ("sugar sau assi" / "pulse hundred and
+        # twenty"): previously only the hundred was stripped and
+        # its tail leaked in as the systolic.
+        if val < 10:
+            val, used = val * 100, 2
+        if used + 1 < len(vals) and vals[used] is None \
+                and vals[used + 1] is not None and vals[used + 1] < 100:
+            used += 1  # skip the "and"/"aur" connector
+        if used < len(vals) and vals[used] is not None \
+                and 10 <= vals[used] < 100:
+            tens = vals[used]
+            val, used = val + tens, used + 1
+            if (tens >= 20 and tens % 10 == 0 and used < len(vals)
+                    and vals[used] is not None and vals[used] < 10):
+                val, used = val + vals[used], used + 1
+        elif used < len(vals) and vals[used] is not None \
+                and vals[used] < 10:
+            val, used = val + vals[used], used + 1
+    elif val < 10 and len(vals) > 1 and 10 <= vals[1] < 100 \
+            and (vals[1] < 20 or vals[1] % 10 == 0):
+        # Spoken shorthand: "one eighty" = 180, "one twenty eight"
+        # = 128, teen tail "one ten" = 110 / "one fifteen" = 115
+        # ("upper one fifteen", "pulse one ten" previously recorded
+        # nothing). Ones follow a round ten only.
+        tail = vals[1]
+        val, used = val * 100 + tail, 2
+        if tail >= 20 and len(vals) > 2 and vals[2] is not None \
+                and vals[2] < 10:
             val, used = val + vals[2], 3
     elif val >= 20 and val % 10 == 0 and len(vals) > 1 and vals[1] < 10:
         val, used = val + vals[1], 2
@@ -154,7 +219,15 @@ def _strip_word_unit_amounts(low):
         start = None
         end = m.start()
         for word, t_start, t_end in reversed(tokens):
-            if word not in WORDS or not re.fullmatch(r"[ -]*", low[t_end:end]):
+            # "one hundred and twenty five mg": the connector is part
+            # of the dose only once number words to its right are
+            # already collected, so "...chaurasi and goli" (no dose
+            # number) never strips the diastolic.
+            if word in ("and", "aur") and start is None:
+                break
+            if word not in WORDS and word not in ("and", "aur"):
+                break
+            if not re.fullmatch(r"[ -]*", low[t_end:end]):
                 break
             start, end = t_start, t_start
         if start is None:
@@ -162,6 +235,67 @@ def _strip_word_unit_amounts(low):
             continue
         low = low[:start] + " " + low[m.end():]
         pos = start
+
+
+# Single-digit words for digit-by-digit readings. "sifar" (zero) is
+# only needed here ("aath sifar" = 80), so it stays out of WORDS.
+_DIGIT_WORDS = {w: v for w, v in WORDS.items() if v < 10}
+_DIGIT_WORDS["sifar"] = 0
+# A digit run right before a time unit is a duration, not a reading:
+# "do teen din se bukhar hai" (fever for 2-3 days) must not read 23.
+_TIME_UNITS = {"day", "days", "din", "week", "weeks", "hafta", "hafte",
+               "month", "months", "mahina", "mahine", "year", "years",
+               "saal", "hour", "hours", "ghanta", "ghante", "minute",
+               "minutes", "minat", "second", "seconds"}
+
+
+def _normalize_digit_by_digit(low):
+    """Join digit-by-digit readings into plain numerals.
+
+    "one two eight over eight four", "aik do aath, aath char" and
+    "1 2 8 over 8 4" previously extracted as nothing, so the call
+    re-asked and could end incomplete. Only a run of 2-3 single
+    digits (space/hyphen separated, never a leading zero) is joined,
+    so a phone number or counting ("one two three four") is left
+    alone, and a run before a time unit stays a duration. Joining
+    happens before label stripping, so "pulse seven two" and
+    "sugar one eight zero" are handled by the existing label rules
+    and never read as the systolic.
+    """
+    # Digit characters: "1 2 8", "8-4". The lookarounds keep a longer
+    # spaced run (a phone number) and grouped numerals untouched.
+    def _join_digits(m):
+        if m.group(5) in _TIME_UNITS:
+            return m.group(0)
+        return "".join(g for g in m.groups()[:3] if g) + (m.group(4) or "")
+
+    low = re.sub(r"(?<![\d.])(?<!\d[ -])([1-9])[ -]([0-9])"
+                 r"(?:[ -]([0-9]))?(?![\d])(?![ -]\d)"
+                 r"(\s+([a-z]+))?", _join_digits, low)
+    # Digit words: "one two eight", "aath char".
+    tokens = [(t.group(), t.start(), t.end())
+              for t in re.finditer(r"[a-z]+", low)]
+    out, pos, i = [], 0, 0
+    while i < len(tokens):
+        word, start, end = tokens[i]
+        if word not in _DIGIT_WORDS:
+            i += 1
+            continue
+        j = i
+        while (j + 1 < len(tokens)
+               and tokens[j + 1][0] in _DIGIT_WORDS
+               and re.fullmatch(r"[ -]+", low[tokens[j][2]:tokens[j + 1][1]])):
+            j += 1
+        run = tokens[i:j + 1]
+        following = tokens[j + 1][0] if j + 1 < len(tokens) else None
+        if (2 <= len(run) <= 3 and _DIGIT_WORDS[word] != 0
+                and following not in _TIME_UNITS):
+            out.append(low[pos:start])
+            out.append("".join(str(_DIGIT_WORDS[w]) for w, _, _ in run))
+            pos = run[-1][2]
+        i = j + 1
+    out.append(low[pos:])
+    return "".join(out)
 
 
 def extract_bp(text):
@@ -172,14 +306,14 @@ def extract_bp(text):
     # spoken: "pulse 72, BP 128 over 84" must not read 72 as systolic,
     # and a digit pulse must not hide a word-form BP ("aik so atthais
     # chaurasi, pulse 72").
-    low = str(text).lower().translate(URDU_DIGITS)
+    low = _normalize_digit_by_digit(str(text).lower().translate(URDU_DIGITS))
     pulse = None
-    m = re.search(r"(?:pulse|heart rate|nabz|دھڑکن)" + _LABEL_GAP + _NUM, low)
+    m = re.search(r"(?:pulse|heart\s?rate|heart\s?beat|nabz|دھڑکن)" + _LABEL_GAP + _NUM, low)
     if m:
         pulse = int(m.group(1))
         low = low[:m.start()] + " " + low[m.end():]
     if pulse is None:
-        hit = _labelled_word_value(low, r"\b(?:pulse|heart rate|nabz)\b")
+        hit = _labelled_word_value(low, r"\b(?:pulse|heart\s?rate|heart\s?beat|nabz)\b")
         if hit:
             pulse, start, end = hit
             low = low[:start] + " " + low[end:]
@@ -227,16 +361,114 @@ def extract_bp(text):
     low = re.sub(r"(?<![\d.])\d+(?:\.\d+)?\s*(?:mg|mcg|ml|iu|units?|"
                  r"tablets?|pills?|capsules?|goli|goliyan)\b", " ", low)
     low = re.sub(r"\bdose\b" + _LABEL_GAP + _NUM, " ", low)
+    # A stale, another person's, or target pair spoken before the
+    # caller's own current pair is not the reading: "my wife is
+    # 128/84, mine is 190/120", "yesterday 128/84, today 190/120"
+    # and "target 120/80, mine is 190/120" previously recorded the
+    # first pair with pulse 190, filing a crisis reading as routine.
+    # Clause by clause: a pair clause marked stale/other/target is
+    # dropped when a current or unmarked pair clause remains (either
+    # order, so a trailing stale pair cannot leak in as pulse), and
+    # a lone stale/other/target pair records nothing, so the call
+    # re-asks for today's own reading instead of filing it as such.
+    # "since yesterday my BP is ..." is a current reading, and a
+    # relative who reports the caller's own pair ("my wife told me
+    # my BP is ...") keeps it: an own/current marker in the same
+    # clause wins over the other-person marker, while an explicit
+    # stale-time or target marker wins over a bare own marker
+    # ("mera kal ka BP ...").
+    _stale_time = re.compile(
+        r"\b(?:yesterday|last\s+(?:night|week|month)|pichl[ei]|"
+        r"kal\s+(?:ka|ki|tha|thi|subah|shaam)|"
+        r"kal\b[^,;.]*\b(?:tha|thi)|gu?zishta)\b|کل\s+کا")
+    _target = re.compile(
+        r"\b(?:target|goal|keep\s+(?:it\s+)?below|se\s+kam\s+rakh\w*|"
+        r"hona\s+chahiye)\b")
+    _other_person = re.compile(
+        r"\b(?:wife|husband|biwi|shohar|mother|father|amma|abba|"
+        r"beta|beti|son|daughter|bhai|behen|sister|brother)\b|بیوی|شوہر")
+    _current = re.compile(
+        r"\b(?:today|aaj|now|abhi|current|just\s+checked|"
+        r"iss?\s+waqt)\b|آج")
+    _own = re.compile(
+        r"\b(?:mine|my\s+bp|mera\s+bp|meri\s+(?:reading|bp))\b|میرا")
+    clauses = re.split(
+        r"[,;.]|\b(?:but|lekin|magar)\b|"
+        r"(?<=\d)\s+(?=(?:today|aaj|mine|mera|meri|now|abhi)\b)", low)
+    pair_clauses = []
+    for clause in clauses:
+        if len(_numbers(clause)) < 2:
+            continue
+        stale = bool(_stale_time.search(clause)
+                     or _target.search(clause)) \
+            and not _current.search(clause) \
+            and "since yesterday" not in clause \
+            and "kal se" not in clause
+        if not stale and _other_person.search(clause) \
+                and not (_current.search(clause)
+                         or _own.search(clause)):
+            stale = True
+        pair_clauses.append((clause, stale))
+    if pair_clauses and any(stale for _c, stale in pair_clauses):
+        kept = [c for c, stale in pair_clauses if not stale]
+        low = ", ".join(kept)
+    # A self-correction replaces the first pair, never records it:
+    # "not 128/84, it is 190/120", "128/84 nahi, 190/120 hai" and
+    # "128/84 ghalat hai, 190/120" previously recorded 128/84 with
+    # pulse 190, filing a corrected crisis reading as routine. Only
+    # a correction cue with a full pair on both sides counts, so
+    # "128/84, no chest pain" and "no, BP is 128/84" are untouched;
+    # the kept pair is still read back for confirmation. A labelled
+    # pulse was already extracted above and survives the correction.
+    for _ in range(3):  # repeated corrections keep only the last pair
+        m = re.match(r"\s*(?:my\s+|the\s+)?(?:bp\s+)?(?:is\s+)?"
+                     r"(?:not|no)\b[^,;]*[,;]\s*(.+)$", low, re.S)
+        if m and len(_numbers(low)) >= 4 \
+                and len(_numbers(m.group(1))) >= 2:
+            low = m.group(1)
+            continue
+        for cue in re.finditer(
+                r"\b(nahi|ghalat|galat|wrong|actually|sorry|instead|"
+                r"matlab|no|not)\b", low):
+            right = low[cue.end():]
+            # English "128/84, not 130/85" negates the pair after
+            # "not", so that cue keeps the left pair; Urdu "nahi"
+            # is postposed and negates the pair before it.
+            if cue.group(1) in ("no", "not") and re.match(
+                    r"\s+(?:\d{2,3}\b|"
+                    + "|".join(sorted(WORDS)) + r"\b)", right):
+                # Drop the negated pair too, else its systolic leaks
+                # in as pulse ("128/84, not 130/85" read pulse 130).
+                segment, sep, tail = right.partition(",")
+                if len(_numbers(low[:cue.start()])) >= 2 \
+                        and len(_numbers(segment)) >= 2:
+                    low = low[:cue.start()] + (sep + tail if sep else "")
+                    break
+                continue
+            if len(_numbers(low[:cue.start()])) >= 2 \
+                    and len(_numbers(right)) >= 2:
+                low = right
+                break
+        else:
+            break
     # Explicitly labelled systolic/diastolic win over spoken order:
     # "diastolic 84, systolic 128" is 128/84, never 84/128.
+    # "Upper/lower" and Roman Urdu "upar wala / neeche wala" are how
+    # the pair is commonly stated; spoken lower-first previously
+    # swapped the reading (84/128). A label still owns only the
+    # number right after it, so "upper arm pain, 128 over 84" and
+    # "lower back pain" never capture the systolic.
+    _bp_labels = (("systolic", r"\b(?:systolic|sys|upper|upar|oopar)\b"),
+                  ("diastolic",
+                   r"\b(?:diastolic|dia|lower|neeche|neechay|nichay)\b"))
     labelled = {}
-    for name in ("systolic", "diastolic"):
-        hit = _labelled_word_value(low, r"\b" + name + r"\b")
+    for name, label in _bp_labels:
+        hit = _labelled_word_value(low, label)
         if hit:
             labelled[name], start, end = hit
             low = low[:start] + " " + low[end:]
-    for name, pattern in (("systolic", r"\bsystolic\b" + _LABEL_GAP + _NUM),
-                          ("diastolic", r"\bdiastolic\b" + _LABEL_GAP + _NUM)):
+    for name, label in _bp_labels:
+        pattern = label + _LABEL_GAP + _NUM
         if name in labelled:
             continue
         m = re.search(pattern, low)

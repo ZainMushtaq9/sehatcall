@@ -1669,3 +1669,2736 @@ def test_low_blood_sugar_escalates():
     s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
     s.handle("my blood sugar is low")
     assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_blue_lips_or_fingertips_escalates():
+    # Blue lips/fingertips filed ROUTINE with a normal reading.
+    # Escalate URGENT, never diagnose; negated forms and blue
+    # lipstick/clothing must not fire.
+    for text in ("my lips are turning blue",
+                 "blue lips since morning",
+                 "fingertips turning blue",
+                 "hont neele ho gaye hain",
+                 "ungliyan neeli ho gayi hain",
+                 "ہونٹ نیلے ہو گئے ہیں"):
+        assert "blue_lips_or_fingertips" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no blue lips",
+                 "lips are not blue",
+                 "hont neele nahi hain",
+                 "ہونٹ نیلے نہیں ہیں",
+                 "wearing blue lipstick",
+                 "blue shirt today"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("my lips are turning blue")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_bloody_diarrhoea_escalates():
+    # Bloody diarrhoea filed ROUTINE with a normal reading.
+    # Escalate URGENT, never diagnose; negated forms and mild
+    # diarrhoea must not fire.
+    for text in ("I have bloody diarrhoea",
+                 "blood in my diarrhea since morning",
+                 "khooni dast ho rahe hain",
+                 "dast mein khoon aa raha hai",
+                 "خونی دست ہو رہے ہیں"):
+        assert "bloody_diarrhoea" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no bloody diarrhoea",
+                 "khooni dast nahi hain",
+                 "خونی دست نہیں ہیں",
+                 "mild diarrhoea only",
+                 "dast ho rahe hain"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I have bloody diarrhoea")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_severe_eye_pain_or_chemical_in_eye_escalates():
+    # Severe eye pain / chemical in the eye filed ROUTINE with a
+    # normal reading. Escalate URGENT, never diagnose; negated forms
+    # and mild eye irritation must not fire.
+    for text in ("severe eye pain since morning",
+                 "chemical splashed in my eye",
+                 "acid in my eye",
+                 "aankh mein tezab gir gaya hai",
+                 "آنکھ میں تیزاب گر گیا ہے"):
+        assert "severe_eye_pain_or_chemical_in_eye" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no severe eye pain",
+                 "aankh mein tezab nahi gira",
+                 "آنکھ میں تیزاب نہیں گرا",
+                 "mild eye irritation only",
+                 "eyes are a little dry"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("chemical splashed in my eye")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_loss_of_bladder_or_bowel_control_escalates():
+    # Sudden loss of bladder/bowel control filed ROUTINE with a
+    # normal reading. Escalate URGENT, never diagnose; negated
+    # forms and mild leakage must not fire.
+    for text in ("I have suddenly lost control of my bladder",
+                 "I cannot control my urine",
+                 "I lost control of my bowels",
+                 "peshab par control nahi raha",
+                 "pakhanay par control nahi hai",
+                 "پیشاب پر کنٹرول نہیں رہا"):
+        assert "loss_of_bladder_or_bowel_control" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no loss of bladder control",
+                 "I have not lost control of my bladder",
+                 "I can control my urine normally",
+                 "peshab par control hai",
+                 "پیشاب پر کنٹرول ہے",
+                 "mild leakage when I cough"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I cannot control my urine")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_sudden_testicular_pain_or_swelling_escalates():
+    # Sudden testicular pain/swelling filed ROUTINE with a normal
+    # reading. Escalate URGENT, never diagnose; negated forms and a
+    # mild ache must not fire.
+    for text in ("sudden testicular pain since morning",
+                 "sudden pain in my testicle",
+                 "my testicle suddenly swollen",
+                 "khusiye mein achanak dard hai",
+                 "khusiya achanak sooj gaya hai",
+                 "خصیے میں اچانک درد ہے"):
+        assert "sudden_testicular_pain_or_swelling" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no sudden testicular pain",
+                 "khusiye mein achanak dard nahi hai",
+                 "خصیے میں اچانک درد نہیں ہے",
+                 "mild testicle ache only",
+                 "khusiye mein halka dard hai"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("sudden testicular pain since morning")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+def test_asthma_attack_escalates():
+    # An asthma attack filed ROUTINE with a normal reading.
+    # Escalate URGENT, never diagnose; negated forms and
+    # controlled/mild asthma must not fire.
+    for text in ("I am having an asthma attack",
+                 "severe asthma attack since morning",
+                 "damay ka dora par gaya hai",
+                 "shadeed dama hai",
+                 "دمے کا دورہ ہوا ہے"):
+        assert "asthma_attack" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no asthma attack",
+                 "damay ka dora nahi para",
+                 "دمے کا دورہ نہیں ہوا",
+                 "mild asthma, inhaler used, breathing fine",
+                 "my asthma is controlled"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I am having an asthma attack")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+def test_severe_dehydration_or_cannot_keep_fluids_down_escalates():
+    # Severe dehydration / cannot keep fluids down filed ROUTINE
+    # with a normal reading. Escalate URGENT, never diagnose;
+    # negated forms and mild dehydration must not fire.
+    for text in ("severe dehydration since yesterday",
+                 "I cannot keep fluids down",
+                 "nothing stays down, not even water",
+                 "shadeed paani ki kami hai",
+                 "paani bhi nahi ruk raha",
+                 "شدید پانی کی کمی ہے",
+                 "پانی بھی نہیں رک رہا"):
+        assert "severe_dehydration_or_cannot_keep_fluids_down" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no severe dehydration",
+                 "I can keep fluids down now",
+                 "shadeed paani ki kami nahi hai",
+                 "شدید پانی کی کمی نہیں ہے",
+                 "mild dehydration, drinking water fine"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I cannot keep fluids down")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+def test_about_to_faint_escalates():
+    # About-to-faint / feeling faint filed ROUTINE with a normal
+    # reading (only a completed faint was covered). Escalate URGENT,
+    # never diagnose; negated forms and mild light-headedness must
+    # not fire.
+    for text in ("I feel like I am about to faint",
+                 "I am about to pass out",
+                 "feeling faint since morning",
+                 "I almost fainted just now",
+                 "behosh hone wala hoon",
+                 "chakkar aa raha hai, girne wala hoon",
+                 "بے ہوش ہونے والا ہوں"):
+        assert "fainting" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("I am not feeling faint",
+                 "not about to faint, just tired",
+                 "behosh hone wala nahi hoon",
+                 "بے ہوش ہونے والا نہیں ہوں",
+                 "a little lightheaded after standing, fine now",
+                 "halka sa chakkar tha, ab theek hoon"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I am about to faint")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+def test_sudden_confusion_variants_escalate():
+    # Confusion word-order/severity variants and not-recognising
+    # people filed ROUTINE with a normal reading. Escalate URGENT,
+    # never diagnose; negated forms and medicine-timing confusion
+    # must not fire.
+    for text in ("I am very confused suddenly",
+                 "severe confusion since morning",
+                 "he doesn't know where he is",
+                 "achanak uljhan ho gayi hai",
+                 "woh kisi ko pehchan nahi raha",
+                 "اچانک الجھن ہو گئی ہے",
+                 "وہ پہچان نہیں رہا"):
+        assert "weakness_speech" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no severe confusion",
+                 "not confused suddenly, just tired",
+                 "achanak uljhan nahi hai",
+                 "اچانک الجھن نہیں ہے",
+                 "a little confused about the medicine timing",
+                 "confused about which tablet to take"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I am very confused suddenly")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+def test_not_breathing_or_no_pulse_escalates():
+    # Not breathing / no pulse / cardiac arrest filed ROUTINE with a
+    # normal reading. Escalate URGENT, never diagnose; negated forms
+    # and breathing normally must not fire.
+    for text in ("he has stopped breathing",
+                 "she is not breathing",
+                 "there is no pulse",
+                 "his heart stopped",
+                 "cardiac arrest, please help",
+                 "saans band ho gaya hai",
+                 "nabz nahi chal rahi",
+                 "سانس بند ہو گیا ہے",
+                 "نبض نہیں چل رہی"):
+        assert "not_breathing_or_no_pulse" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("he has not stopped breathing",
+                 "no cardiac arrest, breathing normally",
+                 "saans band nahi hai",
+                 "سانس بند نہیں ہے",
+                 "breathing normally, pulse is fine"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("he has stopped breathing")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+def test_unconscious_or_cannot_be_woken_escalates():
+    # Unconscious / cannot-be-woken reports filed ROUTINE with a
+    # normal reading (only unresponsive / not responding were
+    # covered). Escalate URGENT, never diagnose; negated forms,
+    # ordinary sleep and "unconscious bias" must not fire.
+    for text in ("he is unconscious",
+                 "found her unconscious on the floor",
+                 "she is not waking up",
+                 "he won't wake up",
+                 "I cannot wake him up",
+                 "she hasn't woken up since morning",
+                 "usko hosh nahi aa raha",
+                 "اسے ہوش نہیں آ رہا"):
+        assert "altered_consciousness" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("he is not unconscious, just sleeping",
+                 "no longer unconscious, he is awake now",
+                 "he is waking up now",
+                 "hosh aa gaya hai, ab theek hai",
+                 "ہوش آ گیا ہے",
+                 "sleeping deeply but wakes when called",
+                 "unconscious bias training at work"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("he is unconscious")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+def test_sudden_limb_weakness_or_numbness_variants_escalate():
+    # Sudden limb-weakness / numbness wordings filed ROUTINE with a
+    # normal reading (only "weakness", "arm weak" and "is numb" were
+    # covered). Escalate URGENT, never diagnose; negated forms and
+    # ordinary tiredness must not fire.
+    for text in ("my arm is suddenly weak",
+                 "my leg suddenly became weak",
+                 "one side is weak since morning",
+                 "my face feels numb",
+                 "my lips are numb",
+                 "I cannot feel my arm",
+                 "no feeling in my left hand",
+                 "mera haath achanak kamzor ho gaya hai",
+                 "chehra sunn ho gaya hai",
+                 "میرا بازو اچانک کمزور ہو گیا ہے",
+                 "چہرہ سن ہو گیا ہے"):
+        assert "weakness_speech" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("my arm is not weak",
+                 "not suddenly weak, just tired",
+                 "my face does not feel numb",
+                 "lips are not numb",
+                 "I can feel my arm fine",
+                 "haath achanak kamzor nahi hai",
+                 "اچانک کمزور نہیں ہے",
+                 "feeling weak and tired today",
+                 "arms feel fine after rest"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("my arm is suddenly weak")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+def test_sudden_vision_loss_variants_escalate():
+    # Sudden vision-loss wordings filed ROUTINE with a normal reading
+    # (only "vision loss" / "cannot see" were covered). Escalate
+    # URGENT, never diagnose; negated forms, mild blurriness and
+    # long-standing blindness must not fire.
+    for text in ("I suddenly lost vision in one eye",
+                 "I went blind in one eye this morning",
+                 "I can't see from my left eye",
+                 "my vision went black for a minute",
+                 "sudden blindness in the right eye",
+                 "aankh se achanak dikhai band ho gaya hai",
+                 "اچانک نظر بند ہو گئی ہے",
+                 "دکھائی بند ہو گئی ہے"):
+        assert "vision_loss" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no sudden vision loss",
+                 "I have not lost my vision",
+                 "vision is not gone, just a little blurry",
+                 "dikhai band nahi hua, nazar theek hai",
+                 "اچانک نظر بند نہیں ہوئی",
+                 "vision is a little blurry today",
+                 "blind in one eye since childhood, no change",
+                 "I can see fine with my glasses"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I suddenly lost vision in one eye")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+def test_convulsion_wordings_escalate():
+    # Convulsion wordings filed ROUTINE with a normal reading (only
+    # "seizure" / "had a fit" / "dora para" were covered). Escalate
+    # URGENT, never diagnose; negated forms, epilepsy-medicine history
+    # and mild shivering/trembling must not fire.
+    for text in ("he is convulsing",
+                 "she had convulsions this morning",
+                 "body is shaking uncontrollably",
+                 "usko mirgi ka dora hai",
+                 "usko jhatke aa rahe hain",
+                 "مرگی کا دورہ پڑا ہے",
+                 "جھٹکے آ رہے ہیں"):
+        assert "seizure" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no convulsions today",
+                 "he is not convulsing",
+                 "not shaking uncontrollably, just cold",
+                 "mirgi ka dora nahi para",
+                 "مرگی کا دورہ نہیں پڑا",
+                 "mirgi ki dawai leta hoon, aaj theek hoon",
+                 "mild shivering in the cold",
+                 "haath kaanp raha hai thand se"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("he is convulsing")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+def test_blood_in_vomit_wordings_escalate():
+    # "blood in my vomit" / coffee-ground vomit filed ROUTINE with a
+    # normal reading (only "vomiting blood" was covered). Escalate
+    # URGENT, never diagnose; negated forms and mild nausea / drinking
+    # coffee must not fire.
+    for text in ("there is blood in my vomit",
+                 "bloody vomit this morning",
+                 "I threw up blood",
+                 "vomit looks like coffee grounds",
+                 "coffee ground vomit",
+                 "ulti mein khoon aa raha hai",
+                 "الٹی میں خون آ رہا ہے"):
+        assert "vomiting_blood" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no blood in my vomit",
+                 "no bloody vomit today",
+                 "no coffee ground vomit",
+                 "ulti mein khoon nahi hai",
+                 "الٹی میں خون نہیں ہے",
+                 "mild nausea, no vomiting",
+                 "I drank coffee and feel fine"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("there is blood in my vomit")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+def test_cannot_walk_or_dislocated_joint_escalates():
+    # Sudden inability to walk / bear weight and dislocated-joint
+    # reports filed ROUTINE with a normal reading. Escalate URGENT,
+    # never diagnose; negated forms and mild difficulty walking
+    # must not fire.
+    for text in ("I suddenly cannot walk",
+                 "sudden inability to walk since morning",
+                 "I cannot walk at all",
+                 "I cannot bear weight on my leg",
+                 "I can't put weight on my foot",
+                 "my shoulder is dislocated",
+                 "dislocated knee",
+                 "main chal nahi sakta bilkul",
+                 "kandha utar gaya hai",
+                 "چل نہیں سکتا بالکل",
+                 "کندھا اتر گیا ہے"):
+        assert "cannot_walk_or_dislocated_joint" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no dislocated shoulder",
+                 "not unable to walk, just slow",
+                 "I cannot walk fast today",
+                 "mild difficulty walking after lunch",
+                 "I can walk fine",
+                 "kandha utar nahi gaya, dard hai",
+                 "کندھا اتر نہیں گیا"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I suddenly cannot walk")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+def test_locked_jaw_or_cannot_open_mouth_escalates():
+    # Locked jaw / inability to open the mouth filed ROUTINE with a
+    # normal reading. Escalate URGENT, never diagnose; negated forms
+    # and a mild jaw ache / clicking jaw must not fire.
+    for text in ("my jaw is locked",
+                 "I have lockjaw since morning",
+                 "I cannot open my mouth at all",
+                 "unable to open my mouth",
+                 "my mouth will not open",
+                 "munh khul nahi raha hai",
+                 "jabda band ho gaya hai",
+                 "منہ کھل نہیں رہا ہے",
+                 "جبڑا بند ہو گیا ہے"):
+        assert "locked_jaw_or_cannot_open_mouth" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no locked jaw, mouth opens fine",
+                 "my jaw is not locked",
+                 "not unable to open my mouth, just sore",
+                 "mild jaw ache when chewing",
+                 "jaw clicks sometimes but opens fine",
+                 "jabda band nahi hua, munh khul raha hai",
+                 "جبڑا بند نہیں ہوا"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I cannot open my mouth at all")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+def test_painful_stuck_hernia_bulge_escalates():
+    # A painful hernia bulge that cannot be pushed back filed ROUTINE
+    # with a normal reading. Escalate URGENT, never diagnose; negated
+    # forms and a painless bulge that goes back in must not fire.
+    for text in ("my hernia bulge is painful and cannot be pushed back",
+                 "painful hernia bulge since morning",
+                 "I cannot push the hernia back in",
+                 "the hernia will not go back in",
+                 "hernia ka ubhar wapas nahi ja raha hai",
+                 "hernia phans gaya hai",
+                 "ہرنیا کا ابھار واپس نہیں جا رہا ہے",
+                 "ہرنیا پھنس گیا ہے"):
+        assert "painful_stuck_hernia_bulge" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no painful hernia bulge, it goes back in",
+                 "hernia bulge is not painful and goes back in",
+                 "not a strangulated hernia, just checked",
+                 "small painless hernia, doctor aware",
+                 "hernia phans nahi gaya, wapas chala gaya",
+                 "ہرنیا پھنس نہیں گیا"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I cannot push the hernia back in")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_prolonged_painful_erection_escalates():
+    # A prolonged painful erection filed ROUTINE with a normal
+    # reading. Escalate URGENT, never diagnose; negated forms and a
+    # mild/occasional erection problem must not fire.
+    for text in ("painful erection for five hours",
+                 "my erection will not go down",
+                 "prolonged erection since morning",
+                 "I have priapism",
+                 "dard wala erection hai",
+                 "erection khatam nahi ho raha hai",
+                 "دردناک سختی ہے",
+                 "سختی ختم نہیں ہو رہی ہے"):
+        assert "prolonged_painful_erection" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no painful erection",
+                 "erection is not painful",
+                 "not a prolonged erection, doctor checked",
+                 "mild erection problem sometimes",
+                 "dard wala erection nahi hai",
+                 "دردناک سختی نہیں ہے"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("painful erection for five hours")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_swallowed_battery_magnet_or_sharp_object_escalates():
+    # A swallowed button battery, magnet or sharp object filed
+    # ROUTINE with a normal reading. Escalate URGENT, never
+    # diagnose; negated forms and a missing-but-not-swallowed
+    # battery must not fire.
+    for text in ("my child swallowed a button battery",
+                 "he swallowed a magnet",
+                 "she swallowed a sharp object",
+                 "bachay ne battery nigal li hai",
+                 "bachay ne magnet nigal liya hai",
+                 "بچے نے بیٹری نگل لی ہے",
+                 "بچے نے مقناطیس نگل لیا ہے"):
+        assert "swallowed_battery_magnet_or_sharp_object" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("he did not swallow a button battery",
+                 "no button battery swallowed, we found it",
+                 "the battery is missing but not swallowed",
+                 "bachay ne battery nahi nigali",
+                 "بچے نے بیٹری نہیں نگلی"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("my child swallowed a button battery")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_amputated_or_crushed_limb_escalates():
+    # An amputated/severed finger or limb, or a crush injury, filed
+    # ROUTINE with a normal reading. Escalate URGENT, never
+    # diagnose; negated forms and a small cut must not fire.
+    for text in ("my finger was cut off",
+                 "his thumb is amputated",
+                 "severed finger",
+                 "crush injury to my leg",
+                 "my hand was crushed",
+                 "ungli kat gayi hai",
+                 "haath kuchla gaya hai",
+                 "انگلی کٹ گئی ہے"):
+        assert "amputated_or_crushed_limb" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no severed finger",
+                 "finger was not cut off",
+                 "small cut on my finger",
+                 "ungli kat nahi gayi",
+                 "انگلی کٹ نہیں گئی"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("my finger was cut off")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_rectal_bleeding_escalates():
+    # Rectal bleeding filed ROUTINE with a normal reading (blood in
+    # stool was covered, bleeding from the rectum/back passage was
+    # not). Escalate URGENT, never diagnose; negated forms and sore
+    # piles with no bleeding stated must not fire.
+    for text in ("rectal bleeding since morning",
+                 "bleeding from my rectum",
+                 "bleeding from my back passage",
+                 "pakhane ke raste khoon aa raha hai",
+                 "bawaseer se khoon aa raha hai",
+                 "مقعد سے خون آ رہا ہے",
+                 "بواسیر سے خون آ رہا ہے"):
+        assert "rectal_bleeding" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no rectal bleeding",
+                 "rectal bleeding nahi hai",
+                 "bawaseer se khoon nahi aa raha",
+                 "piles are a little sore, no bleeding",
+                 "مقعد سے خون نہیں آ رہا"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("rectal bleeding since morning")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_bone_through_skin_escalates():
+    # Bone poking/protruding through the skin (open-fracture wording
+    # without "fracture"/"sticking out") filed ROUTINE with a normal
+    # reading. Escalate URGENT, never diagnose; negated forms and a
+    # small scratch must not fire.
+    for text in ("my bone is poking through the skin",
+                 "bone protruding from my leg",
+                 "bone through my skin",
+                 "haddi bahir nikal aayi hai",
+                 "haddi bahar aa gayi hai",
+                 "ہڈی باہر نکل آئی ہے"):
+        assert "suspected_fracture" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no bone poking through the skin",
+                 "haddi bahir nahi nikli",
+                 "small scratch on my leg",
+                 "ہڈی باہر نہیں نکلی ہے"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("my bone is poking through the skin")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_bleeding_or_fluid_from_ear_escalates():
+    # Bleeding or clear fluid from the ear filed ROUTINE with a
+    # normal reading. Escalate URGENT, never diagnose; negated
+    # forms and mild ear pain / wax must not fire.
+    for text in ("blood is coming from my ear",
+                 "bleeding from my ear",
+                 "my ear is bleeding",
+                 "clear fluid leaking from my ear",
+                 "kaan se khoon aa raha hai",
+                 "کان سے خون آ رہا ہے"):
+        assert "bleeding_or_fluid_from_ear" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no blood from my ear",
+                 "my ear is not bleeding",
+                 "mild ear pain and wax",
+                 "kaan se khoon nahi aa raha",
+                 "کان سے خون نہیں آ رہا"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("blood is coming from my ear")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_purple_or_non_blanching_rash_escalates():
+    # A purple / non-blanching rash filed ROUTINE with a normal
+    # reading. Escalate URGENT, never diagnose; negated forms and
+    # a mild or fading rash must not fire.
+    for text in ("I have a purple rash",
+                 "non-blanching rash on my legs",
+                 "a rash that does not fade when pressed",
+                 "petechial rash",
+                 "jild par jamni daanay hain",
+                 "جامنی دانے نکل آئے ہیں"):
+        assert "purple_or_non_blanching_rash" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no purple rash",
+                 "mild rash on my arm",
+                 "the rash fades when pressed",
+                 "jamni daanay nahi hain",
+                 "جامنی دانے نہیں ہیں"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I have a purple rash")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_severe_or_sudden_pelvic_pain_escalates():
+    # Severe/sudden pelvic pain filed ROUTINE with a normal reading.
+    # Escalate URGENT, never diagnose; negated forms and a mild
+    # pelvic ache must not fire.
+    for text in ("severe pelvic pain",
+                 "sudden pelvic pain since morning",
+                 "severe pain in my pelvis",
+                 "zair-e-naaf mein shadeed dard hai",
+                 "naaf ke neeche shadeed dard hai",
+                 "زیر ناف شدید درد ہے"):
+        assert "severe_or_sudden_pelvic_pain" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no severe pelvic pain",
+                 "mild pelvic ache",
+                 "zair-e-naaf mein shadeed dard nahi hai",
+                 "زیر ناف شدید درد نہیں ہے"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("severe pelvic pain")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_heavy_vaginal_bleeding_escalates():
+    # Heavy vaginal / period bleeding filed ROUTINE with a normal
+    # reading. Escalate URGENT, never diagnose; negated forms and
+    # light period bleeding must not fire.
+    for text in ("heavy vaginal bleeding",
+                 "severe vaginal bleeding since morning",
+                 "heavy period bleeding",
+                 "soaking a pad every hour",
+                 "mahwari mein shadeed khoon aa raha hai",
+                 "شدید ماہواری کا خون آ رہا ہے"):
+        assert "heavy_vaginal_bleeding" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no heavy vaginal bleeding",
+                 "light period bleeding",
+                 "mahwari mein shadeed khoon nahi aa raha",
+                 "شدید ماہواری کا خون نہیں آ رہا"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("heavy vaginal bleeding")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_gas_leak_or_carbon_monoxide_escalates():
+    # A household gas leak / carbon-monoxide exposure filed ROUTINE
+    # with a normal reading. Escalate URGENT, never diagnose;
+    # negated forms and stomach gas must not fire.
+    for text in ("I think there is a gas leak in the house",
+                 "there is a strong gas smell in the kitchen",
+                 "carbon monoxide poisoning",
+                 "geyser se gas leak ho rahi hai",
+                 "gas ki boo aa rahi hai",
+                 "گیس لیک ہو رہی ہے"):
+        assert "gas_leak_or_carbon_monoxide" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no gas leak",
+                 "mild gas in stomach",
+                 "gas leak nahi hai",
+                 "گیس لیک نہیں ہے"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("there is a gas leak in the house")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+def test_chemical_or_acid_burn_escalates():
+    # A chemical/acid burn on the skin filed ROUTINE with a normal
+    # reading. Escalate URGENT, never diagnose; negated forms and a
+    # mild splash with no burn must not fire.
+    for text in ("I have a chemical burn on my hand",
+                 "acid fell on my skin",
+                 "burned by acid on my arm",
+                 "mere haath par tezab gir gaya hai",
+                 "tezab se jal gaya hai",
+                 "تیزاب گر گیا ہے"):
+        assert "chemical_or_acid_burn" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no chemical burn",
+                 "mild chemical splash, no burn",
+                 "tezab nahi gira",
+                 "تیزاب نہیں گرا"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I have a chemical burn on my hand")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_lightning_strike_escalates():
+    # A lightning strike filed ROUTINE with a normal reading.
+    # Escalate URGENT, never diagnose; negated forms and weather
+    # with no strike must not fire.
+    for text in ("I was struck by lightning",
+                 "lightning struck me in the field",
+                 "mujh par bijli giri hai",
+                 "aasmaani bijli giri hai",
+                 "مجھ پر آسمانی بجلی گری ہے"):
+        assert "lightning_strike" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no lightning strike",
+                 "thunder and lightning outside",
+                 "bijli nahi giri",
+                 "آسمانی بجلی نہیں گری"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I was struck by lightning")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_trapped_under_rubble_escalates():
+    # A person trapped under rubble filed ROUTINE with a normal
+    # reading. Escalate URGENT, never diagnose; negated forms and
+    # feeling stuck in traffic must not fire.
+    for text in ("I am trapped under rubble",
+                 "he is pinned under the collapsed wall",
+                 "the roof collapsed on him",
+                 "malbe ke neeche phans gaya hoon",
+                 "ملبے کے نیچے پھنس گیا ہوں"):
+        assert "trapped_under_rubble_or_structure" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("I am not trapped under rubble",
+                 "stuck in traffic, feeling trapped",
+                 "malbe ke neeche phans nahi gaya",
+                 "ملبے کے نیچے نہیں پھنسا"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I am trapped under rubble")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_severe_burn_separated_severity_escalates():
+    # Severity separated from the verb filed ROUTINE: "burned my hand
+    # badly" / "jal gaya hai shadeed" (contiguous forms already fired).
+    # Escalate URGENT, never diagnose; negated and mild forms must not.
+    for text in ("I burned my hand badly",
+                 "he burnt his arm badly",
+                 "I burned myself badly on the stove",
+                 "the burn is severe",
+                 "haath jal gaya hai shadeed"):
+        assert "severe_burn" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("I have not burned my hand badly",
+                 "burned my hand a little",
+                 "mild burn from hot tea",
+                 "haath halka sa jala hai"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I burned my hand badly")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_hypothermia_or_frostbite_escalates():
+    # Hypothermia / frostbite filed ROUTINE with a normal reading.
+    # Escalate URGENT, never diagnose; negated forms and merely
+    # feeling cold must not fire.
+    for text in ("I have hypothermia",
+                 "frostbite on my fingers",
+                 "my toes are frostbitten",
+                 "shadeed thand se jism jam gaya hai",
+                 "sardi se haath jam gaye hain",
+                 "شدید سردی سے جسم جم گیا ہے"):
+        assert "hypothermia_or_frostbite" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no hypothermia",
+                 "feeling cold today",
+                 "thand lag rahi hai",
+                 "jism jam nahi gaya",
+                 "سردی سے نہیں جما"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I have hypothermia")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_severe_or_unstoppable_nosebleed_escalates():
+    # A severe / unstoppable nosebleed filed ROUTINE with a normal
+    # reading. Escalate URGENT, never diagnose; negated forms and a
+    # small stopped nosebleed must not fire.
+    for text in ("severe nosebleed that will not stop",
+                 "my nosebleed won't stop",
+                 "bleeding from my nose is not stopping",
+                 "nosebleed for thirty minutes",
+                 "naak se khoon band nahi ho raha",
+                 "ناک سے خون بند نہیں ہو رہا"):
+        assert "severe_or_unstoppable_nosebleed" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no severe nosebleed",
+                 "small nosebleed stopped quickly",
+                 "mild nosebleed earlier",
+                 "naak se khoon band ho gaya hai",
+                 "ناک سے خون بند ہو گیا ہے"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("my nosebleed won't stop")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_pale_blue_or_cold_limb_escalates():
+    # A suddenly pale/blue/cold limb filed ROUTINE with a normal
+    # reading. Escalate URGENT, never diagnose; negated forms and
+    # merely cold hands/feet must not fire.
+    for text in ("my foot turned blue",
+                 "my leg turned pale and cold",
+                 "my hand is pale and cold",
+                 "paon neela ho gaya hai",
+                 "haath safed aur thanda ho gaya hai",
+                 "پاؤں نیلا ہو گیا ہے"):
+        assert "pale_blue_or_cold_limb" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("my foot is not blue",
+                 "cold feet in winter",
+                 "my hands are cold",
+                 "paon neela nahi hai",
+                 "ہاتھ نیلا نہیں ہوا"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("my foot turned blue")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_sudden_staggering_or_loss_of_coordination_escalates():
+    # Sudden staggering / loss of coordination filed ROUTINE with a
+    # normal reading. Escalate URGENT, never diagnose; negated forms
+    # and a plain trip/stumble must not fire.
+    for text in ("I am suddenly staggering and veering to one side",
+                 "I cannot walk straight since this morning",
+                 "sudden loss of coordination",
+                 "achanak ladkhada raha hoon",
+                 "seedha chal nahi sakta",
+                 "اچانک لڑکھڑا رہا ہوں"):
+        assert "sudden_staggering_or_loss_of_coordination" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("I am not suddenly staggering",
+                 "no loss of coordination",
+                 "I tripped on the step earlier",
+                 "ladkhada nahi raha hoon",
+                 "لڑکھڑا نہیں رہا ہوں"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I am suddenly staggering")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_sudden_double_vision_escalates():
+    # Sudden double vision filed ROUTINE with a normal reading
+    # unless exact "sudden double vision" wording was used.
+    # Escalate URGENT, never diagnose; negated forms and merely
+    # blurry glasses must not fire.
+    for text in ("I suddenly see double",
+                 "I am suddenly seeing double since morning",
+                 "I started seeing double today",
+                 "achanak do nazar aa raha hai",
+                 "har cheez do nazar aa rahi hai",
+                 "اچانک دو نظر آ رہا ہے"):
+        assert "sudden_double_vision" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("I am not suddenly seeing double",
+                 "no sudden double vision",
+                 "my glasses are blurry today",
+                 "do nazar nahi aa raha hai",
+                 "دو نظر نہیں آ رہا ہے"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I suddenly see double")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_sudden_drooping_eyelid_or_cannot_close_eye_escalates():
+    # A suddenly drooping eyelid / inability to close one eye filed
+    # ROUTINE with a normal reading. Escalate URGENT, never diagnose;
+    # negated forms and sleepy/long-standing droopy eyelids must not fire.
+    for text in ("I suddenly have a drooping eyelid",
+                 "my eyelid suddenly drooped this morning",
+                 "I cannot close my eye properly",
+                 "achanak meri palak gir gayi hai",
+                 "meri aankh band nahi ho rahi hai",
+                 "اچانک میری پلک گر گئی ہے"):
+        assert "sudden_drooping_eyelid_or_cannot_close_eye" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no drooping eyelid",
+                 "my eyelids feel heavy and sleepy",
+                 "droopy eyelids since childhood",
+                 "palak giri nahi hai",
+                 "پلک نہیں گری ہے"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I suddenly have a drooping eyelid")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_sudden_limb_cannot_lift_or_stopped_moving_escalates():
+    # Sudden inability to lift a limb / a limb that stopped moving
+    # filed ROUTINE with a normal reading. Escalate URGENT, never
+    # diagnose; negated forms and not lifting heavy weights must
+    # not fire.
+    for text in ("I suddenly cannot lift my arm",
+                 "my arm suddenly stopped moving",
+                 "my hand suddenly stopped working",
+                 "baazu utha nahi sakta hoon",
+                 "mera baazu hilna band ho gaya hai",
+                 "بازو اٹھا نہیں سکتا ہوں"):
+        assert "sudden_limb_cannot_lift_or_stopped_moving" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("I am not suddenly unable to lift my arm",
+                 "I cannot lift heavy weights",
+                 "my arm has not stopped moving",
+                 "baazu uthana mushkil nahi hai",
+                 "بازو اٹھا سکتا ہوں"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I suddenly cannot lift my arm")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_sudden_cannot_smile_or_face_hangs_one_side_escalates():
+    # Sudden inability to smile / face hanging on one side filed
+    # ROUTINE with a normal reading. Escalate URGENT, never diagnose;
+    # being able to smile normally must not fire.
+    for text in ("I suddenly cannot smile",
+                 "I cannot smile on one side",
+                 "my smile is uneven since this morning",
+                 "my mouth hangs on one side",
+                 "achanak muskura nahi sakta hoon",
+                 "mera munh aik taraf latak gaya hai",
+                 "اچانک مسکرا نہیں سکتا ہوں"):
+        assert "sudden_cannot_smile_or_face_hangs_one_side" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("I am not suddenly unable to smile",
+                 "I can smile normally",
+                 "muskura sakta hoon",
+                 "مسکرا سکتا ہوں"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I suddenly cannot smile")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_sudden_cannot_grip_or_dropping_from_hand_escalates():
+    # Sudden inability to grip / things dropping from one hand
+    # filed ROUTINE with a normal reading. Escalate URGENT, never
+    # diagnose; being able to grip normally must not fire.
+    for text in ("I suddenly cannot grip anything with my right hand",
+                 "things keep dropping from my hand since morning",
+                 "I lost my grip suddenly",
+                 "meri pakad achanak khatam ho gayi hai",
+                 "mere haath se cheezein gir rahi hain",
+                 "اچانک ہاتھ سے چیزیں گر رہی ہیں"):
+        assert "sudden_cannot_grip_or_dropping_from_hand" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("I am not suddenly unable to grip",
+                 "I can grip normally",
+                 "meri pakad theek hai",
+                 "ہاتھ سے چیزیں نہیں گر رہیں"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I suddenly cannot grip anything")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_sudden_leg_dragging_or_foot_drop_escalates():
+    # Sudden leg/foot dragging or foot drop filed ROUTINE with a
+    # normal reading. Escalate URGENT, never diagnose; negated
+    # forms, shoes dragging, and long-standing foot drop must
+    # not fire.
+    for text in ("my leg is dragging since this morning",
+                 "my foot is dragging when I walk",
+                 "I am dragging my leg suddenly",
+                 "I suddenly have a sudden foot drop",
+                 "mera paon ghaseet raha hai chalte hue",
+                 "tang ghaseet kar chal raha hoon achanak",
+                 "اچانک میرا پاؤں گھسیٹ رہا ہے"):
+        assert "sudden_leg_dragging_or_foot_drop" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("my leg is not dragging",
+                 "I am not dragging my leg",
+                 "my shoes drag on the floor",
+                 "foot drop since childhood",
+                 "paon ghaseet nahi raha hai",
+                 "پاؤں نہیں گھسیٹ رہا ہے"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("my leg is dragging since this morning")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_sudden_cannot_understand_speech_escalates():
+    # Sudden difficulty understanding speech / words making no
+    # sense filed ROUTINE with a normal reading. Escalate URGENT,
+    # never diagnose; understanding normally and not understanding
+    # a foreign language must not fire.
+    for text in ("I suddenly cannot understand speech",
+                 "I cannot understand what people are saying",
+                 "my words make no sense suddenly",
+                 "I am speaking gibberish since this morning",
+                 "achanak baat samajh nahi aa rahi hai",
+                 "logon ki baat samajh nahi aa rahi hai",
+                 "اچانک بات سمجھ نہیں آ رہی ہے"):
+        assert "sudden_cannot_understand_speech_or_words_no_sense" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("I can understand speech normally",
+                 "I cannot understand English",
+                 "baat samajh aa rahi hai",
+                 "بات سمجھ آ رہی ہے"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I suddenly cannot understand speech")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_unequal_pupils_escalates():
+    # Unequal pupils filed ROUTINE with a normal reading. Escalate
+    # URGENT, never diagnose; equal pupils and negated forms must
+    # not fire.
+    for text in ("one pupil is bigger than the other",
+                 "my pupils are unequal since this morning",
+                 "pupils are different sizes suddenly",
+                 "aik aankh ki putli bari hai doosri se",
+                 "putliyan barabar nahi hain",
+                 "ایک آنکھ کی پتلی بڑی ہے"):
+        assert "unequal_pupils" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("pupils are equal",
+                 "no unequal pupils",
+                 "putliyan barabar hain",
+                 "پتلیاں برابر ہیں"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("one pupil is bigger than the other")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_curtain_or_shadow_over_vision_escalates():
+    # Curtain/shadow over vision, sudden shower of floaters or
+    # flashes of light in an eye filed ROUTINE with a normal
+    # reading. Escalate URGENT, never diagnose; negated forms,
+    # room curtains and long-standing mild floaters must not fire.
+    for text in ("a curtain is coming down over my vision",
+                 "there is a shadow over my vision in one eye",
+                 "sudden shower of floaters in my right eye",
+                 "sudden flashes of light in my left eye",
+                 "aankh ke samne parda aa gaya hai",
+                 "آنکھ کے سامنے پردہ آ گیا ہے"):
+        assert "curtain_or_shadow_over_vision_or_sudden_floaters_flashes" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no curtain over my vision",
+                 "the curtains in my room are closed",
+                 "mild floaters for years",
+                 "aankh ke samne parda nahi hai",
+                 "آنکھ کے سامنے پردہ نہیں ہے"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("a curtain is coming down over my vision")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_deep_cut_or_wound_escalates():
+    # A deep/gaping cut or wound filed ROUTINE with a normal
+    # reading. Escalate URGENT, never diagnose; negated forms, a
+    # small cut, and a price "deep cut" must not fire.
+    for text in ("I have a deep cut on my hand",
+                 "there is a deep wound on my leg",
+                 "the cut is deep and gaping wound on my arm",
+                 "gehra zakham lag gaya hai haath par",
+                 "گہرا زخم لگ گیا ہے"):
+        assert "deep_cut_or_wound" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no deep cut",
+                 "a small cut on my finger",
+                 "a deep cut in medicine prices",
+                 "gehra zakham nahi hai",
+                 "گہرا زخم نہیں ہے"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I have a deep cut on my hand")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_fall_from_height_escalates():
+    # A fall from a height filed ROUTINE with a normal reading.
+    # Escalate URGENT, never diagnose; negated forms, a recovered
+    # fall, and a near-fall must not fire.
+    for text in ("I fell from the roof this morning",
+                 "he fell off a ladder at work",
+                 "she has fallen from a height",
+                 "chat se gir gaya hoon aaj",
+                 "oonchai se gir gayi hai woh",
+                 "چھت سے گر گیا ہے"):
+        assert "fall_from_height" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("I have not fallen from a height",
+                 "I fell on the floor but got up fine",
+                 "chat se gir nahi gaya, bach gaya",
+                 "chat se girne wala tha lekin bach gaya",
+                 "چھت سے گر نہیں گیا"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I fell from the roof this morning")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_swollen_face_lips_tongue_throat_escalates():
+    # Swollen adjective forms filed ROUTINE with a normal reading
+    # while the swelling verb forms escalated. Escalate URGENT,
+    # never diagnose; negated forms and a mild rash must not fire.
+    for text in ("my face is swollen since morning",
+                 "my lips are swollen",
+                 "my tongue is swollen",
+                 "my throat is swollen",
+                 "I have a swollen face",
+                 "swollen lips and itching"):
+        assert "severe_allergic_reaction" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("my face is not swollen",
+                 "no swollen lips",
+                 "my tongue is not swollen",
+                 "a mild rash on my arm"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("my face is swollen since morning")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_named_poison_or_pill_type_escalates():
+    # Named substances / pill types filed ROUTINE with a normal
+    # reading because the modifier broke the contiguous phrases
+    # ("ate rat poison", "too many sleeping pills"). Escalate
+    # URGENT, never give treatment advice; negated forms, a
+    # prescribed sleeping pill, and cleaning with bleach must
+    # not fire.
+    for text in ("my child ate rat poison",
+                 "he swallowed bleach",
+                 "she drank kerosene",
+                 "my child swallowed detergent",
+                 "I took too many sleeping pills",
+                 "she took too many painkillers",
+                 "bachay ne bleach pi liya hai",
+                 "us ne choohay maar dawa kha li hai",
+                 "بچے نے بلیچ پی لیا ہے"):
+        assert "poisoning_or_overdose" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("my child did not swallow bleach",
+                 "I did not take too many sleeping pills",
+                 "I have not taken rat poison",
+                 "I took my sleeping pill as prescribed",
+                 "I am cleaning the floor with bleach",
+                 "rat poison is in the cupboard",
+                 "bachay ne bleach nahi piya",
+                 "food poisoning hai"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("my child ate rat poison")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_no_urine_output_escalates():
+    # No-urine-output forms filed ROUTINE with a normal reading
+    # while "cannot pass urine" escalated. Escalate URGENT, never
+    # diagnose; passing urine normally must not fire.
+    for text in ("I have not passed urine since yesterday",
+                 "she hasn't passed urine all day",
+                 "no urine since yesterday",
+                 "no urine for two days",
+                 "I have stopped passing urine",
+                 "my urine has stopped",
+                 "I have not urinated since morning",
+                 "peshab band ho gaya hai",
+                 "kal se peshab nahi kiya",
+                 "پیشاب بند ہو گیا ہے"):
+        assert "cannot_urinate" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("I passed urine normally this morning",
+                 "no problem passing urine",
+                 "urine is normal",
+                 "peshab band nahi hua, theek aa raha hai"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I have not passed urine since yesterday")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_bowel_obstruction_signs_escalate():
+    # Bowel-obstruction signs filed ROUTINE with a normal reading.
+    # Escalate URGENT, never diagnose; mild constipation, passing
+    # stool normally and mild stomach gas must not fire.
+    for text in ("I cannot pass stool since yesterday",
+                 "he has not passed stool for three days",
+                 "she is vomiting faeces",
+                 "my abdomen is rigid",
+                 "my stomach is swollen and hard",
+                 "pakhana band ho gaya hai",
+                 "pait phool gaya aur pakhana nahi ho raha",
+                 "پاخانہ بند ہو گیا ہے"):
+        assert "bowel_obstruction_signs" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("mild constipation today",
+                 "I passed stool normally this morning",
+                 "no difficulty passing stool",
+                 "mild gas in stomach",
+                 "pakhana band nahi hua, theek ho raha hai",
+                 "my abdomen is not rigid"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("I cannot pass stool since yesterday")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_black_tarry_stool_and_cola_urine_escalate():
+    # Word-order, tarry-stool and cola/dark-brown urine forms filed
+    # ROUTINE with a normal reading while "black stool" escalated;
+    # coffee-ground vomit material forms likewise. Escalation only,
+    # no diagnosis; normal brown stool / light-yellow urine and
+    # negated forms must not fire.
+    for text in ("my stool is black and tarry",
+                 "I passed a tarry stool",
+                 "black tarry stools since yesterday",
+                 "my stool turned black",
+                 "my urine is cola coloured",
+                 "dark brown urine since morning",
+                 "pakhana kala ho gaya hai",
+                 "peshab ka rang gehra bhura ho gaya hai",
+                 "پاخانہ کالا ہو گیا ہے"):
+        assert "blood_in_urine_or_stool" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("I vomited coffee ground material",
+                 "ulti mein coffee jaisa kala material aaya hai"):
+        assert "vomiting_blood" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("stool is normal brown",
+                 "my stool is dark brown",
+                 "urine is light yellow",
+                 "peshab halka peela hai",
+                 "no tarry stool",
+                 "my stool is not black",
+                 "pakhana kala nahi hai",
+                 "peshab gehra bhura nahi hai",
+                 "I drank coffee this morning"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("my stool is black and tarry")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_fruity_breath_or_deep_rapid_breathing_escalates():
+    # Fruity/acetone breath or deep rapid breathing filed ROUTINE
+    # with a normal reading. Escalate URGENT, never diagnose;
+    # negated forms, eating fruit, a deep-breathing exercise and
+    # breathing fast after a walk must not fire.
+    for text in ("my breath smells fruity",
+                 "fruity smelling breath since morning",
+                 "acetone breath",
+                 "breath smells like nail polish remover",
+                 "deep rapid breathing",
+                 "breathing deep and fast",
+                 "saans gehra aur tez chal raha hai",
+                 "munh se meethi boo aa rahi hai",
+                 "سانس گہرا اور تیز چل رہا ہے"):
+        assert "fruity_breath_or_deep_rapid_breathing" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no fruity breath",
+                 "my breath does not smell fruity",
+                 "I ate fruit this morning",
+                 "deep breathing exercise for relaxation",
+                 "breathing fast after walking",
+                 "saans gehra aur tez nahi hai",
+                 "munh se meethi boo nahi aa rahi"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("my breath smells fruity")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_throat_closing_or_cannot_swallow_saliva_escalates():
+    # Throat-closing / cannot-swallow-saliva forms filed ROUTINE
+    # with a normal reading. Escalate URGENT, never diagnose;
+    # negated forms and mild/occasional difficulty must not fire.
+    for text in ("severe difficulty swallowing since morning",
+                 "sudden difficulty swallowing",
+                 "difficulty swallowing saliva",
+                 "my throat feels like it is closing",
+                 "it feels like my throat is closing",
+                 "drooling and unable to swallow",
+                 "gala band ho gaya hai",
+                 "laar nigal nahi pa raha hoon",
+                 "thook nigal nahi pa rahi"):
+        assert "throat_closing_or_cannot_swallow_saliva" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no severe difficulty swallowing",
+                 "mild difficulty swallowing tablets sometimes",
+                 "my throat does not feel like it is closing",
+                 "gala band nahi hua",
+                 "laar nigal sakta hoon",
+                 "mild sore throat"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("gala band ho gaya hai")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_deformed_limb_escalates():
+    # A deformed limb / limb bent at an odd angle filed ROUTINE
+    # with a normal reading. Escalate URGENT, never diagnose;
+    # negated forms and normal bending must not fire.
+    for text in ("my arm is bent at an odd angle after the fall",
+                 "her leg is bent at a strange angle",
+                 "my wrist looks deformed",
+                 "his ankle is deformed",
+                 "my finger is bent the wrong way",
+                 "haddi tedhi ho gayi hai",
+                 "bazu tedha ho gaya hai",
+                 "ٹانگ ٹیڑھی ہو گئی ہے"):
+        assert "suspected_fracture" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("my arm is not deformed",
+                 "no limb is deformed",
+                 "haddi tedhi nahi hui",
+                 "I bent my arm to lift the bag",
+                 "my leg is straight and normal",
+                 "mild finger stiffness, finger is straight"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("my arm is bent at an odd angle after the fall")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_very_high_blood_sugar_escalates():
+    # A very-high-blood-sugar report filed ROUTINE with a normal
+    # reading. Escalate URGENT, never diagnose; negated forms and
+    # a mildly raised sugar must not fire.
+    for text in ("my blood sugar is very high",
+                 "very high blood sugar since morning",
+                 "blood sugar is dangerously high",
+                 "sugar is very high today",
+                 "sugar bohat zyada hai",
+                 "hyperglycemia",
+                 "شوگر بہت زیادہ ہے"):
+        assert "very_high_blood_sugar" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("blood sugar is not very high",
+                 "no very high blood sugar",
+                 "sugar bohat zyada nahi hai",
+                 "blood sugar is a bit high",
+                 "sugar slightly high today",
+                 "blood sugar is high but normal for me"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("sugar bohat zyada hai")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_eye_swollen_shut_escalates():
+    # Eye swollen shut / severe eye swelling filed ROUTINE with a
+    # normal reading. Escalate URGENT, never diagnose; negated
+    # forms and mild puffiness must not fire.
+    for text in ("my eye is swollen shut since morning",
+                 "both eyes are swollen shut",
+                 "my eyelid is swollen shut",
+                 "severe eye swelling",
+                 "severe swelling around my eye",
+                 "aankh sooj kar band ho gayi hai",
+                 "آنکھ سوج کر بند ہو گئی ہے"):
+        assert "severe_eye_pain_or_chemical_in_eye" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("my eye is not swollen shut",
+                 "no severe eye swelling",
+                 "aankh sooj kar band nahi hui",
+                 "slight eye swelling after crying",
+                 "mild puffy eyelid in the morning",
+                 "aankh halki sooji hui hai"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("my eye is swollen shut since morning")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_wrong_medicine_or_accidental_double_dose_escalates():
+    # Wrong-medicine / accidental double-dose forms filed ROUTINE
+    # with a normal reading. Escalate URGENT, never advise on dose;
+    # negated forms and two tablets as prescribed must not fire.
+    for text in ("I took the wrong medicine this morning",
+                 "I accidentally took two tablets",
+                 "took two pills by mistake",
+                 "ghalat dawa le li hai",
+                 "maine dawa double le li hai",
+                 "ghalti se do goliyan le li hain",
+                 "غلط دوائی لے لی ہے"):
+        assert "poisoning_or_overdose" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("I did not take the wrong medicine",
+                 "ghalat dawa nahi li",
+                 "dawa double nahi li",
+                 "I took two tablets as prescribed",
+                 "doctor ne do goliyan di hain",
+                 "I took my medicine on time"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("ghalat dawa le li hai")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_swallowed_coin_escalates():
+    # A swallowed coin filed ROUTINE with a normal reading.
+    # Escalate URGENT, never diagnose; negated forms and a
+    # missing-but-not-swallowed coin must not fire.
+    for text in ("my child swallowed a coin",
+                 "he swallowed coin at school",
+                 "a coin swallowed by my daughter",
+                 "bachay ne sikka nigal liya hai",
+                 "بچے نے سکہ نگل لیا ہے"):
+        assert "swallowed_battery_magnet_or_sharp_object" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("my child did not swallow a coin",
+                 "no coin swallowed, we found it on the floor",
+                 "the coin is missing but not swallowed",
+                 "bachay ne sikka nahi nigala",
+                 "my child is playing with coins"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("bachay ne sikka nigal liya hai")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_sudden_memory_loss_escalates():
+    # Sudden memory loss filed ROUTINE with a normal reading.
+    # Escalate URGENT, never diagnose; negated forms and ordinary
+    # forgetfulness must not fire.
+    for text in ("sudden memory loss since this morning",
+                 "I suddenly cannot remember anything",
+                 "he suddenly lost his memory",
+                 "she suddenly doesn't remember anything",
+                 "achanak kuch yaad nahi aa raha",
+                 "achanak sab bhool gaya hai",
+                 "اچانک کچھ یاد نہیں آ رہا"):
+        assert "sudden_memory_loss" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no sudden memory loss",
+                 "mild forgetfulness sometimes",
+                 "I forgot my medicine yesterday",
+                 "I sometimes forget names",
+                 "yaad nahi aa raha dawa li thi ya nahi"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("achanak kuch yaad nahi aa raha")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_infant_not_feeding_escalates():
+    # A newborn/infant not feeding or lethargic filed ROUTINE with a
+    # normal reading. Escalate URGENT, never diagnose; a baby feeding
+    # well and negated forms must not fire.
+    for text in ("my newborn baby is not feeding at all",
+                 "the baby has stopped feeding since morning",
+                 "infant is lethargic and not feeding",
+                 "bacha doodh nahi pee raha aur sust hai",
+                 "بچہ دودھ نہیں پی رہا"):
+        assert "infant_not_feeding_or_lethargic" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("baby fed well and is sleeping normally",
+                 "no problem feeding the baby",
+                 "baby is not refusing to feed",
+                 "baby is feeding well today"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("bacha doodh nahi pee raha hai")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_uncontrolled_shaking_escalates():
+    # Uncontrolled / whole-body shaking filed ROUTINE with a normal
+    # reading. Escalate URGENT, never diagnose; slight tremor,
+    # shivering from cold and negated forms must not fire.
+    for text in ("uncontrolled shaking since an hour",
+                 "I cannot stop shaking",
+                 "my whole body is shaking",
+                 "he is trembling uncontrollably",
+                 "shadeed kapkapi ho rahi hai",
+                 "kaanpna ruk nahi raha",
+                 "جسم کانپ رہا ہے رک نہیں رہا"):
+        assert "uncontrolled_shaking" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no uncontrolled shaking",
+                 "slight shaking in my hands sometimes",
+                 "shivering a little from the cold",
+                 "my hands shake when I am nervous",
+                 "kapkapi nahi hai, bas thand lag rahi hai"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("kaanpna ruk nahi raha")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_eye_foreign_body_or_struck_eye_escalates():
+    # A stuck eye foreign body / eye struck by an object filed ROUTINE
+    # with a normal reading. Escalate URGENT, never diagnose; ordinary
+    # dust that clears and negated forms must not fire.
+    for text in ("something is stuck in my eye and I cannot remove it",
+                 "there is a foreign body in my eye",
+                 "metal in my eye since the grinding work",
+                 "my eye was hit by a metal object",
+                 "something hit my eye hard",
+                 "aankh mein kuch phans gaya hai",
+                 "آنکھ میں کچھ پھنس گیا ہے"):
+        assert "severe_eye_pain_or_chemical_in_eye" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("a little dust in my eye, it cleared after blinking",
+                 "nothing is stuck in my eye now",
+                 "my eye is a bit dry today",
+                 "aankh mein kuch nahi phansa, bas khushki hai"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("aankh mein kuch phans gaya hai")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_crush_injury_escalates():
+    # A crush injury to a hand/foot/limb filed ROUTINE with a normal
+    # reading. Escalate URGENT, never diagnose; negated forms,
+    # feeling emotionally crushed and crushed ice must not fire.
+    for text in ("my hand is crushed in the machine",
+                 "he crushed his foot under the wheel",
+                 "crush injury to the leg",
+                 "haath kuchla gaya hai machine mein",
+                 "tang kuchli gayi hai",
+                 "ہاتھ کچلا گیا ہے"):
+        assert "crush_injury" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no crush injury, just a small bruise",
+                 "my hand is not crushed, only sore",
+                 "I feel crushed by the bad news",
+                 "crushed ice in my drink",
+                 "haath kuchla nahi gaya, bas chot lagi hai"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("haath kuchla gaya hai")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_limb_trapped_in_machine_escalates():
+    # A limb trapped/caught in a machine filed ROUTINE with a normal
+    # reading. Escalate URGENT, never diagnose; feeling trapped,
+    # trapped in traffic and negated forms must not fire.
+    for text in ("my arm is trapped in the machine",
+                 "his hand caught in the machine at work",
+                 "I cannot free my hand from the machine",
+                 "her finger trapped in the machine",
+                 "haath machine mein phans gaya hai",
+                 "ungli machine mein phans gayi hai",
+                 "ہاتھ مشین میں پھنس گیا ہے"):
+        assert "limb_trapped_in_machine" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("I feel trapped in this job",
+                 "we were trapped in traffic for an hour",
+                 "my hand is not trapped in the machine, it is free now",
+                 "haath machine mein nahi phansa, bas chot lagi hai"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("haath machine mein phans gaya hai")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_knocked_out_tooth_escalates():
+    # A tooth knocked out by trauma filed ROUTINE with a normal
+    # reading. Escalate URGENT, never diagnose; mild toothache, a
+    # child's loose tooth, a lost filling and negated forms must
+    # not fire.
+    for text in ("my tooth was knocked out in the fall",
+                 "he knocked his tooth out playing cricket",
+                 "two teeth knocked out in the accident",
+                 "girne se daant nikal gaya hai",
+                 "chot se daant nikal gaya hai",
+                 "چوٹ سے دانت نکل گیا ہے"):
+        assert "knocked_out_tooth" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("mild toothache since yesterday",
+                 "my child's loose tooth is wobbly",
+                 "a filling came out of my tooth",
+                 "my tooth was not knocked out, just sore",
+                 "daant nahi nikla, bas dard hai"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("girne se daant nikal gaya hai")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_suspected_spinal_injury_escalates():
+    # A suspected spinal injury filed ROUTINE with a normal reading.
+    # Escalate URGENT, never diagnose; a sore back, mild neck pain
+    # and negated forms must not fire.
+    for text in ("my neck is broken after the fall",
+                 "he has a spinal injury from the accident",
+                 "she cannot feel her legs after falling",
+                 "gardan toot gayi hai girne se",
+                 "reedh ki haddi toot gayi hai",
+                 "گردن ٹوٹ گئی ہے"):
+        assert "suspected_spinal_injury" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("my back is sore from work",
+                 "mild neck pain since yesterday",
+                 "no broken neck, just a bruise",
+                 "gardan tooti nahi hai, bas dard hai"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("gardan toot gayi hai girne se")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_smoke_inhalation_or_trapped_in_fire_escalates():
+    # Smoke inhalation / trapped in a fire filed ROUTINE with a
+    # normal reading. Escalate URGENT, never diagnose; cooking
+    # smoke, a smoke smell and negated forms must not fire.
+    for text in ("he is trapped in a burning house",
+                 "I inhaled a lot of smoke from the fire",
+                 "she breathed in smoke in the house fire",
+                 "dhuwan saans mein chala gaya hai aag se",
+                 "ghar mein aag lag gayi hai",
+                 "دھواں سانس میں چلا گیا ہے"):
+        assert "smoke_inhalation_or_trapped_in_fire" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("I smell smoke from cooking",
+                 "a little smoke from the stove",
+                 "no smoke inhalation, just cooking",
+                 "I did not inhale smoke",
+                 "dhuwan saans mein nahi gaya"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("dhuwan saans mein chala gaya hai aag se")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_trapped_or_swept_away_by_flood_escalates():
+    # Trapped in / swept away by flood water filed ROUTINE with a
+    # normal reading. Escalate URGENT, never diagnose; flood water
+    # in the street and negated forms must not fire.
+    for text in ("she is trapped in flood water",
+                 "he was swept away by flood water",
+                 "we are trapped in rising water",
+                 "selaab mein phans gaya hai",
+                 "selaab ke paani mein phans gaye hain",
+                 "سیلاب میں پھنس گیا ہے"):
+        assert "trapped_or_swept_away_by_flood" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("flood water is standing in the street",
+                 "paani gali mein khara hai",
+                 "he is not trapped in flood water",
+                 "selaab mein nahi phansa, ghar par hai"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("selaab mein phans gaya hai")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_buried_under_rubble_or_trapped_in_burning_building_escalates():
+    # "Buried under rubble" / "trapped in burning building" (no
+    # article) filed ROUTINE with a normal reading, although
+    # "trapped under" and "trapped in a burning" were covered.
+    # Escalate URGENT, never diagnose; negated forms and escaping
+    # safely must not fire.
+    for text, flag in (
+            ("he is buried under rubble", "trapped_under_rubble_or_structure"),
+            ("she is trapped in a collapsed building",
+             "trapped_under_rubble_or_structure"),
+            ("malbay talay phans gaya hai",
+             "trapped_under_rubble_or_structure"),
+            ("ملبے تلے پھنس گیا ہے", "trapped_under_rubble_or_structure"),
+            ("trapped in burning building",
+             "smoke_inhalation_or_trapped_in_fire"),
+            ("he is stuck in fire", "smoke_inhalation_or_trapped_in_fire")):
+        assert flag in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("he is not buried under rubble",
+                 "no one is trapped in fire",
+                 "he escaped the burning house safely",
+                 "malbe ke neeche nahi phansa, bahar hai"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("he is buried under rubble")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_hit_or_run_over_by_vehicle_escalates():
+    # Hit / run over / crushed by a vehicle filed ROUTINE with a
+    # normal reading. Escalate URGENT, never diagnose; a dented
+    # car, a minor parking bump and negated forms must not fire.
+    for text in ("he was run over by a car",
+                 "she was hit by a motorcycle",
+                 "he is crushed under a tractor",
+                 "gaari ne takkar maar di hai",
+                 "gaari ke neeche aa gaya hai",
+                 "گاڑی نے ٹکر مار دی ہے"):
+        assert "hit_or_run_over_by_vehicle" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("my car got dented in the parking lot",
+                 "a minor parking bump, no one was hurt",
+                 "he was not hit by a car",
+                 "gaari ne takkar nahi mari, woh theek hai"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("he was run over by a car")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_crushing_or_heavy_chest_phrasing_escalates():
+    # Crushing / heavy-weight chest phrasings filed ROUTINE with a
+    # normal reading, although "chest pressure/heaviness" was covered.
+    # Escalate URGENT, never diagnose; negated forms and lifting a
+    # weight at the gym must not fire.
+    for text in ("my chest feels crushed",
+                 "it feels like an elephant sitting on my chest",
+                 "there is a heavy weight on my chest",
+                 "my chest feels heavy",
+                 "seene par bojh hai",
+                 "سینے پر بوجھ ہے"):
+        assert "chest_pain" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("no weight on my chest",
+                 "seene par bojh nahi hai",
+                 "I lifted a heavy weight at the gym"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("my chest feels crushed")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_spurting_or_spraying_bleeding_escalates():
+    # Spurting/spraying/gushing bleeding filed ROUTINE with a normal
+    # reading, although heavy/not-stopping bleeding was covered.
+    # Escalate URGENT, never diagnose; spraying water and negated
+    # forms must not fire.
+    for text in ("my wound is spurting blood",
+                 "blood is spraying from the cut",
+                 "arterial bleeding from his leg",
+                 "blood is gushing out of the wound",
+                 "khoon phawware ki tarah nikal raha hai",
+                 "خون فوارے کی طرح نکل رہا ہے"):
+        assert "severe_bleeding" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("water is spraying from the pipe",
+                 "no spurting blood, just a small cut",
+                 "khoon phawware ki tarah nahi nikal raha"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("blood is spraying from the cut")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_severed_limb_and_impaled_object_escalate():
+    # Reversed severed limb ("her hand was severed") and an impaled /
+    # stuck object filed ROUTINE with a normal reading, although
+    # "severed hand" and stab/gunshot wounds were covered.
+    # Escalate URGENT, never diagnose; a nail in a tyre, a splinter
+    # or thorn, and negated forms must not fire.
+    for text, flag in (("her hand was severed",
+                        "amputated_or_crushed_limb"),
+                       ("his leg was severed in the machine",
+                        "amputated_or_crushed_limb"),
+                       ("a metal rod is impaled in his leg",
+                        "penetrating_wound"),
+                       ("a knife is stuck in his chest",
+                        "penetrating_wound"),
+                       ("glass is stuck in my foot",
+                        "penetrating_wound"),
+                       ("sariya ghus gaya hai tang mein",
+                        "penetrating_wound"),
+                       ("چاقو گھس گیا ہے", "penetrating_wound")):
+        assert flag in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("his hand was not severed, just a small cut",
+                 "a nail is stuck in the tyre",
+                 "a splinter is stuck in my finger",
+                 "a thorn is stuck in my foot",
+                 "no knife stuck in his leg",
+                 "sariya nahi ghusa, sirf kharash hai"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("a knife is stuck in his chest")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_zeher_daura_transliteration_variants_escalate():
+    # Common Roman Urdu transliterations filed ROUTINE with a normal
+    # reading: "zeher" (poison, only "zehar" was covered) and "daura"
+    # (seizure fit, only "dora" was covered). Escalation only, no
+    # diagnosis; negated forms and bare/metaphorical uses must not fire.
+    for text, flag in (("zeher kha liya hai", "poisoning_or_overdose"),
+                       ("us ne zeher khaya hai", "poisoning_or_overdose"),
+                       ("zeher pi liya hai", "poisoning_or_overdose"),
+                       ("mirgi ka daura para hai", "seizure"),
+                       ("daura para hai", "seizure"),
+                       ("mirgi ka daura aa gaya", "seizure")):
+        assert flag in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("zeher nahi khaya, theek hai",
+                 "ye khana zeher lag raha hai",
+                 "mirgi ka daura nahi para",
+                 "daura nahi para, sirf kamzori hai"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("zeher kha liya hai")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_roman_urdu_emergency_variants_escalate():
+    # Common Roman Urdu emergency wordings filed ROUTINE with a normal
+    # reading: lakwa (paralysis), khudkashi / apni jaan lena (self-harm),
+    # gala/dam ghut raha (suffocating), nabz nahi mil rahi / dharkan ruk
+    # gayi (no pulse), achanak andha (sudden blindness), and clothes/body
+    # on fire. Escalation only, no diagnosis; negated forms, burnt food
+    # and blindness since childhood must not fire.
+    for text, flag in (("lakwa mar gaya hai", "stroke_or_paralysis"),
+                       ("khudkashi karna chahta hai", "self_harm_risk"),
+                       ("apni jaan lena chahta hoon", "self_harm_risk"),
+                       ("gala ghut raha hai", "choking"),
+                       ("dam ghut raha hai", "choking"),
+                       ("nabz nahi mil rahi", "not_breathing_or_no_pulse"),
+                       ("dil ki dharkan ruk gayi hai",
+                        "not_breathing_or_no_pulse"),
+                       ("achanak andha ho gaya hai", "vision_loss"),
+                       ("jism par aag lag gayi hai", "severe_burn"),
+                       ("kapron mein aag lag gayi hai", "severe_burn"),
+                       ("اچانک اندھا ہو گیا ہے", "vision_loss"),
+                       ("گلا گھٹ رہا ہے", "choking")):
+        assert flag in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("lakwa nahi hua, theek hai",
+                 "apni jaan nahi lena chahta",
+                 "khudkashi nahi karna chahta",
+                 "gala ghut nahi raha",
+                 "nabz mil rahi hai",
+                 "dharkan nahi ruki, chal rahi hai",
+                 "achanak andha nahi hua",
+                 "jism par aag nahi lagi",
+                 "khana jal gaya hai",
+                 "bachpan se andha hai"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("gala ghut raha hai")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_numeric_high_fever_escalates():
+    # A numeric high temperature filed ROUTINE with a normal reading
+    # (only "high fever" / "tez bukhar" words were covered).
+    # Escalation only, no diagnosis; a mild fever, a room temperature
+    # and negated forms must not fire.
+    for text in ("fever 105 degrees", "temperature 104",
+                 "bukhar 104 hai", "fever is 103.5",
+                 "temperature 39.5 celsius", "39.5 degree bukhar hai",
+                 "104 degree fever hai", "بخار 104 ہے"):
+        assert "high_fever" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("fever 100", "temperature 98.6", "fever 102 hai",
+                 "temperature 38 celsius", "room temperature is 104",
+                 "fever is not 104, it is 100",
+                 "bukhar 104 nahi hai, 100 hai",
+                 "no fever, temperature 98"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("temperature 104 hai")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_numeric_low_oxygen_escalates():
+    # A numeric low oxygen saturation filed ROUTINE with a normal
+    # reading (no oxygen wording was covered). Escalation only, no
+    # diagnosis; a normal saturation, an oxygen flow rate and negated
+    # forms must not fire.
+    for text in ("oxygen 88", "oxygen level is 85 percent",
+                 "SpO2 89", "spo2 is 82%", "saturation 88 hai",
+                 "oxygen saturation 87 hai",
+                 "آکسیجن 88 ہے"):
+        assert "low_oxygen_saturation" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("oxygen 98", "SpO2 95 percent", "saturation 92 hai",
+                 "oxygen 2 litres per minute",
+                 "oxygen is not 88, it is 98",
+                 "oxygen 88 nahi hai, 98 hai",
+                 "no oxygen problem, saturation 97"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("oxygen 88 hai")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_numeric_extreme_blood_sugar_escalates():
+    # A numeric extreme blood sugar filed ROUTINE with a normal
+    # reading (only low/very-high wording was covered). Escalation
+    # only, no diagnosis; a normal/raised reading, table sugar and
+    # negated forms must not fire.
+    for text, flag in (("sugar 40", "low_blood_sugar"),
+                       ("glucose is 45 mg/dl", "low_blood_sugar"),
+                       ("blood sugar 65 hai", "low_blood_sugar"),
+                       ("40 sugar hai", "low_blood_sugar"),
+                       ("glucose 3.5 mmol/l", "low_blood_sugar"),
+                       ("شوگر 40 ہے", "low_blood_sugar"),
+                       ("sugar 450 hai", "very_high_blood_sugar"),
+                       ("blood sugar 500", "very_high_blood_sugar"),
+                       ("glucose 25 mmol/l", "very_high_blood_sugar")):
+        assert flag in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("sugar 120", "sugar 180 hai", "blood sugar 250",
+                 "glucose 5.5 mmol/l", "sugar 2 spoons in tea",
+                 "sugar 500 grams", "sugar is not 40, it is 120",
+                 "sugar 40 nahi hai, 120 hai",
+                 "no sugar problem, sugar 110"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("sugar 40 hai")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_numeric_extreme_pulse_escalates():
+    # A numeric extreme pulse stated as a symptom filed ROUTINE with
+    # a normal reading (only racing/irregular wording was covered).
+    # Escalation only, no diagnosis; a normal/raised reading, an
+    # exercise target and negated forms must not fire.
+    for text, flag in (("pulse 180", "extreme_fast_pulse"),
+                       ("heart rate is 170", "extreme_fast_pulse"),
+                       ("nabz 160 hai", "extreme_fast_pulse"),
+                       ("180 pulse hai", "extreme_fast_pulse"),
+                       ("نبض 165 ہے", "extreme_fast_pulse"),
+                       ("heart rate 35", "extreme_slow_pulse"),
+                       ("pulse is 38 bpm", "extreme_slow_pulse"),
+                       ("nabz 40 hai", "extreme_slow_pulse")):
+        assert flag in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("pulse 72", "heart rate 80", "pulse 130",
+                 "heart rate 45", "target heart rate 160",
+                 "pulse is not 180, it is 72",
+                 "pulse 180 nahi hai, 72 hai",
+                 "pulse normal hai, pulse 76"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("nabz 160 hai")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_numeric_extreme_respiratory_rate_escalates():
+    # A numeric extreme respiratory rate stated as a symptom filed
+    # ROUTINE with a normal reading (only difficulty-breathing
+    # wording was covered). Escalation only, no diagnosis; a
+    # normal/raised reading, an exercise target and negated forms
+    # must not fire.
+    for text, flag in (("respiratory rate 35", "extreme_fast_breathing_rate"),
+                       ("breathing rate is 32", "extreme_fast_breathing_rate"),
+                       ("35 breaths per minute", "extreme_fast_breathing_rate"),
+                       ("breathing 34 times a minute", "extreme_fast_breathing_rate"),
+                       ("saans 36 per minute hai", "extreme_fast_breathing_rate"),
+                       ("سانس کی رفتار 35 ہے", "extreme_fast_breathing_rate"),
+                       ("respiratory rate 8", "extreme_slow_breathing_rate"),
+                       ("breathing rate is 6", "extreme_slow_breathing_rate"),
+                       ("saans 7 per minute hai", "extreme_slow_breathing_rate")):
+        assert flag in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("respiratory rate 16", "breathing rate 24",
+                 "20 breaths per minute", "saans 16 per minute hai",
+                 "target respiratory rate 35",
+                 "respiratory rate is not 35, it is 16",
+                 "respiratory rate 35 nahi hai, 16 hai",
+                 "breathing normal hai, respiratory rate 15"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("saans 36 per minute hai")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_numeric_low_body_temperature_escalates():
+    # A numeric low body temperature filed ROUTINE with a normal
+    # reading (only the numeric high-fever rule existed). Escalation
+    # only, no diagnosis; a normal reading, a room/weather
+    # temperature and negated forms must not fire.
+    for text in ("body temperature is 34.5", "temperature 93 degrees",
+                 "my temperature is 94.5", "darja hararat 34 hai",
+                 "jism ka temperature 33.8 hai",
+                 "34 degree temperature hai",
+                 "درجہ حرارت 34 ہے"):
+        assert "low_body_temperature" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("body temperature 36.5", "temperature 98.6",
+                 "temperature 35.5 hai", "room temperature is 34",
+                 "weather temperature 93 degrees",
+                 "temperature is not 34, it is 37",
+                 "temperature 34 nahi hai, 37 hai",
+                 "no temperature problem, temperature 37"):
+        assert detect_red_flags(text) == [], text
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("body temperature 34.5 hai")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_numeric_extreme_bp_in_symptoms_escalates():
+    # A numeric extreme BP stated as a symptom filed ROUTINE with a
+    # normal confirmed reading (the extracted-reading rules never
+    # see a second reading mentioned only as a symptom).
+    # Escalation only, no diagnosis; a normal/raised reading, a
+    # stated target and negated forms must not fire.
+    for text, flag in (("bp 220/130 hai", "very_high_bp_reading"),
+                       ("blood pressure is 190 over 110",
+                        "very_high_bp_reading"),
+                       ("my bp was 185/95", "very_high_bp_reading"),
+                       ("170/125 bp hai", "very_high_bp_reading"),
+                       ("bp 195 hai", "very_high_bp_reading"),
+                       ("diastolic 125 hai", "very_high_bp_reading"),
+                       ("بلڈ پریشر 200/110 ہے", "very_high_bp_reading"),
+                       ("bp 75/45 hai", "very_low_bp_reading"),
+                       ("blood pressure is 80 over 55",
+                        "very_low_bp_reading"),
+                       ("bp 78 hai", "very_low_bp_reading")):
+        assert flag in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("bp 128/84 hai", "blood pressure 150/95",
+                 "bp 165/100 hai", "bp 90/60 hai", "bp 120 hai",
+                 "target bp 180/120 se kam rakhen",
+                 "bp is not 220/130, it is 128/84",
+                 "bp 220/130 nahi hai, 128/84 hai",
+                 "no bp problem, bp 128/84",
+                 "score 220/130 tha"):
+        assert detect_red_flags(text) == [], text
+    # In flow, a stated pair is re-confirmed first (existing late-
+    # correction design), then the confirmed value escalates; a
+    # single extreme value escalates at once.
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("bp 220/130 hai")
+    assert s.state == "confirm_bp"
+    s.handle("yes")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+    s = CallSession(); s.start()
+    s.handle("128 over 84"); s.handle("yes"); s.handle("yes taken")
+    s.handle("bp 195 hai")
+    assert s.state == "urgent" and s.summary()["level"] == "URGENT", s.summary()
+
+
+def test_roman_urdu_spelling_variants_and_decimal_sugar_escalate():
+    # Common Roman Urdu spelling / word-order variants of existing red
+    # flags filed ROUTINE ("taang"/"pasina" spellings, adjective-first
+    # "neelay hont", "nazar chali gayi", "urine nahi ho raha"), and a
+    # decimal blood sugar ("sugar 2.5") read as no flag while "sugar
+    # 28.5" misread as a low mg/dL value. Escalation only, no
+    # diagnosis; negated and normal forms must not fire.
+    for text, flag in (("nazar chali gayi hai", "vision_loss"),
+                       ("nazar khatam ho gayi", "vision_loss"),
+                       ("urine nahi ho raha", "cannot_urinate"),
+                       ("urine ruk gaya hai", "cannot_urinate"),
+                       ("aik taang sooj gayi hai",
+                        "severe_leg_pain_or_swelling"),
+                       ("taang mein shadeed dard hai",
+                        "severe_leg_pain_or_swelling"),
+                       ("thanda pasina aa raha hai",
+                        "cold_sweat_or_clammy_skin"),
+                       ("neelay hont ho gaye hain",
+                        "blue_lips_or_fingertips"),
+                       ("blood sugar 2.5 hai", "low_blood_sugar"),
+                       ("sugar 28.5 hai", "very_high_blood_sugar")):
+        assert flag in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("nazar theek hai", "urine normal ho raha hai",
+                 "taang mein halka dard hai",
+                 "pasina garmi se aa raha hai", "hont gulabi hain",
+                 "sugar 5.5 hai", "sugar 120 hai",
+                 "sugar 2.5 spoons li",
+                 "thanda pasina nahi aa raha",
+                 "neelay hont nahi hain"):
+        assert detect_red_flags(text) == [], text
+
+
+def test_thunderclap_or_bursting_headache_escalates():
+    # Thunderclap / bursting-head wordings filed ROUTINE with a normal
+    # reading (only "severe/worst headache" and shadeed sar dard were
+    # covered). Escalation only, no diagnosis; negated forms and a
+    # mild headache must not fire.
+    for text in ("thunderclap headache hai",
+                 "headache like a thunderclap came on",
+                 "sudden explosive headache",
+                 "my head feels like it is bursting",
+                 "sar phat raha hai",
+                 "sar phatne wala hai",
+                 "سر پھٹ رہا ہے"):
+        assert "severe_headache" in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("mild headache hai", "sar mein halka dard hai",
+                 "no thunderclap headache", "sar phat nahi raha",
+                 "headache theek ho gaya hai", "no headache"):
+        assert detect_red_flags(text) == [], text
+
+
+def test_stroke_sign_spelling_variants_escalate():
+    # Spelling / word-order variants of existing stroke signs filed
+    # ROUTINE with a normal reading: single-n "sun" numbness ("haath
+    # sun ho gaya"; only "sunn" was covered), "terha" twisted face
+    # (only "tedha"), adjective-first "drooping face", slurred speech
+    # as "zuban larkhara rahi hai" / "bolna mushkil ho raha hai", and
+    # one-eye blurred vision. Escalation only, no diagnosis; negated
+    # forms, mild both-eye blurriness and ordinary tiredness must not
+    # fire.
+    for text, flag in (("haath sun ho gaya hai", "weakness_speech"),
+                       ("pair sun ho gaya hai", "weakness_speech"),
+                       ("munh terha ho gaya hai", "weakness_speech"),
+                       ("chehra terha ho gaya", "weakness_speech"),
+                       ("drooping face", "weakness_speech"),
+                       ("zuban larkhara rahi hai", "weakness_speech"),
+                       ("bolna mushkil ho raha hai", "weakness_speech"),
+                       ("منہ ٹیڑھا ہو گیا ہے", "weakness_speech"),
+                       ("one eye vision blurry", "vision_loss"),
+                       ("vision is blurry in one eye", "vision_loss"),
+                       ("aik aankh se nazar dhundli hai", "vision_loss"),
+                       ("aik aankh se dhundla dikh raha hai",
+                        "vision_loss")):
+        assert flag in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("haath sun nahi hai", "munh terha nahi hua",
+                 "no drooping face", "zuban larkhara nahi rahi",
+                 "bolna mushkil nahi hai",
+                 "aik aankh se dhundla nahi dikh raha",
+                 "vision slightly blurry in both eyes",
+                 "feeling weak today", "mild headache hai"):
+        assert detect_red_flags(text) == [], text
+
+
+def test_roman_urdu_word_order_variants_escalate():
+    # Roman Urdu word-order / intensified variants of existing red
+    # flags filed ROUTINE with a normal reading: blood-first
+    # "khoon peshab mein aa raha hai" (only peshab-first covered),
+    # "dil zor zor se dhadak raha hai" (only "dil zor se dhadak"),
+    # and dizzy-and-falling "chakkar aa raha hai gir raha hoon"
+    # (only shadeed chakkar / baar baar gir). Escalation only, no
+    # diagnosis; negated forms, mild dizziness and a normally
+    # beating heart must not fire.
+    for text, flag in (("khoon peshab mein aa raha hai",
+                        "blood_in_urine_or_stool"),
+                       ("khoon pakhanay mein aa raha hai",
+                        "blood_in_urine_or_stool"),
+                       ("خون پیشاب میں آ رہا ہے",
+                        "blood_in_urine_or_stool"),
+                       ("dil zor zor se dhadak raha hai",
+                        "palpitations_or_racing_heartbeat"),
+                       ("dil bohat tez dhadak raha hai",
+                        "palpitations_or_racing_heartbeat"),
+                       ("دل زور زور سے دھڑک رہا ہے",
+                        "palpitations_or_racing_heartbeat"),
+                       ("chakkar aa raha hai gir raha hoon",
+                        "severe_dizziness_or_cannot_stand"),
+                       ("chakkar aa rahe hain gir rahi hoon",
+                        "severe_dizziness_or_cannot_stand"),
+                       ("چکر آ رہا ہے گر رہا ہوں",
+                        "severe_dizziness_or_cannot_stand")):
+        assert flag in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == "URGENT", text
+    for text in ("khoon peshab mein nahi aa raha",
+                 "peshab saaf hai khoon nahi hai",
+                 "dil zor zor se dhadak nahi raha",
+                 "dil aaram se dhadak raha hai",
+                 "halka chakkar hai",
+                 "chakkar aa raha hai gir nahi raha",
+                 "shadeed chakkar nahi hai"):
+        assert detect_red_flags(text) == [], text
+
+
+def test_limb_not_moving_variants_escalate():
+    # Present-tense limb-not-moving wordings filed ROUTINE with a
+    # normal reading: "left arm is not moving", "my arm won't move"
+    # and Roman Urdu "haath/baazu hil nahi raha" (only cannot-lift /
+    # stopped-moving were covered). Escalation only, no diagnosis;
+    # a limb moving normally must not fire.
+    for text in ("left arm is not moving", "my arm won't move",
+                 "leg is not moving", "hand will not move",
+                 "haath hil nahi raha", "baazu hil nahi raha hai",
+                 "tang hil nahi rahi", "pair hil nahi raha",
+                 "ہاتھ ہل نہیں رہا", "ٹانگ ہل نہیں رہی"):
+        assert "sudden_limb_cannot_lift_or_stopped_moving" in \
+            detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == \
+            "URGENT", text
+    for text in ("arm is moving normally", "haath hil raha hai",
+                 "tang theek hil rahi hai", "no weakness in my arm",
+                 "mild headache hai"):
+        assert detect_red_flags(text) == [], text
+
+
+def test_gasping_and_blue_face_variants_escalate():
+    # Gasping / cannot-catch-breath / severe-wheezing / suffocating
+    # breath and blue-face Roman Urdu filed ROUTINE with a normal
+    # reading (only cannot-breathe / blue lips were covered).
+    # Escalation only, no diagnosis; negated forms and mild
+    # wheezing must not fire.
+    for text, flag in (("gasping for air", "severe_breathlessness"),
+                       ("gasping for breath", "severe_breathlessness"),
+                       ("cannot catch my breath",
+                        "severe_breathlessness"),
+                       ("can't catch my breath",
+                        "severe_breathlessness"),
+                       ("severe wheezing", "severe_breathlessness"),
+                       ("wheezing badly", "severe_breathlessness"),
+                       ("saans ghut raha hai",
+                        "severe_breathlessness"),
+                       ("سانس گھٹ رہا ہے", "severe_breathlessness"),
+                       ("chehra neela ho gaya hai",
+                        "blue_lips_or_fingertips"),
+                       ("چہرہ نیلا ہو گیا ہے",
+                        "blue_lips_or_fingertips")):
+        assert flag in detect_red_flags(text), text
+        assert evaluate(128, 84, symptoms_text=text)["level"] == \
+            "URGENT", text
+    for text in ("not gasping for air", "no severe wheezing",
+                 "saans ghut nahi raha", "chehra neela nahi hai",
+                 "mild wheezing hai", "breathing normally",
+                 "saans theek aa raha hai"):
+        assert detect_red_flags(text) == [], text
+
+
+def test_digit_by_digit_bp_extraction():
+    # Digit-by-digit readings extracted as nothing, so the call
+    # re-asked and could end incomplete: "one two eight over eight
+    # four", Roman Urdu "aik do aath, aath char", spaced digits
+    # "1 2 8 over 8 4". Labelled digit-by-digit pulse/sugar/age must
+    # still be stripped by the label rules, never read as systolic;
+    # a phone number, counting, a leading-zero run and a duration
+    # ("do teen din") must not become a reading.
+    for text, expected in (
+            ("BP one two eight over eight four", (128, 84, None)),
+            ("one-two-eight over eight-four", (128, 84, None)),
+            ("nine eight over six four", (98, 64, None)),
+            ("aik do aath, aath char", (128, 84, None)),
+            ("aik do aath, aath sifar", (128, 80, None)),
+            ("one three zero over nine zero", (130, 90, None)),
+            ("128 over eight four", (128, 84, None)),
+            ("one two eight over 84", (128, 84, None)),
+            ("pulse seven two, BP one two eight over eight four",
+             (128, 84, 72)),
+            ("sugar one eight zero, BP 128 over 84", (128, 84, None)),
+            ("age six five, BP 128 over 84", (128, 84, None)),
+            ("1 2 8 over 8 4", (128, 84, None)),
+            ("pulse 7 2, BP 1 2 8 over 8 4", (128, 84, 72)),
+            ("sugar 1 8 0, BP 128 over 84", (128, 84, None)),
+            ("do teen din se bukhar hai, BP 128 over 84",
+             (128, 84, None)),
+            ("fever for 2 3 days, BP 128 over 84", (128, 84, None)),
+            ("one two tablets li hain, BP 128 over 84",
+             (128, 84, None)),
+            ("5 0 0 mg tablet, BP 128 over 84", (128, 84, None))):
+        r = extract_bp(text)
+        assert (r["systolic"], r["diastolic"], r["pulse"]) == \
+            expected, text
+    for text in ("one two three four", "0 3 0 6 9 7 5 0 9 3 6"):
+        r = extract_bp(text)
+        assert r["systolic"] is None and r["diastolic"] is None, text
+    # Leading zero is never joined into a guessed pair.
+    r = extract_bp("zero nine eight over six four")
+    assert (r["systolic"], r["diastolic"]) != (98, 64)
+    assert r["diastolic"] is None
+    s = CallSession(); s.start()
+    out = s.handle("one two eight over eight four")
+    assert s.state == "confirm_bp" and "128 over 84" in out
+
+
+def test_upper_lower_and_heartbeat_labels():
+    # "Upper/lower" and Roman Urdu "upar wala / neeche wala" stated
+    # lower-first swapped the reading (84/128), and a labelled
+    # "heartbeat 72" read as systolic. Labels own only the number
+    # right after them, so upper-arm / lower-back pain never
+    # captures the systolic.
+    for text, expected in (
+            ("lower 84 upper 128", (128, 84, None)),
+            ("upper 128 lower 84", (128, 84, None)),
+            ("neeche wala 84 upar wala 128", (128, 84, None)),
+            ("upar wala aik so atthais, neeche wala chaurasi",
+             (128, 84, None)),
+            ("lower eighty four upper one twenty eight",
+             (128, 84, None)),
+            ("dia 84 sys 128", (128, 84, None)),
+            ("heartbeat 72, BP 128 over 84", (128, 84, 72)),
+            ("heart beat seventy two, BP 128 over 84", (128, 84, 72)),
+            ("upper arm pain hai, BP 128 over 84", (128, 84, None)),
+            ("lower back pain, BP 128 over 84", (128, 84, None))):
+        r = extract_bp(text)
+        assert (r["systolic"], r["diastolic"], r["pulse"]) == \
+            expected, text
+    s = CallSession(); s.start()
+    out = s.handle("neeche wala 84 upar wala 128")
+    assert s.state == "confirm_bp" and "128 over 84" in out
+
+
+def test_word_order_red_flag_variants_escalate():
+    # Roman Urdu / English word-order variants filed ROUTINE with a
+    # normal reading: severe dizziness, repeated vomiting, limb
+    # weakness ("baazu mein kamzori"), bare "tongue numb", chest
+    # tightness (jakdan), sudden confusion, sudden blurred vision
+    # and vision lost in one eye. Escalation only, no diagnosis.
+    for text, flag in (
+            ("chakkar aa raha hai shadeed",
+             "severe_dizziness_or_cannot_stand"),
+            ("ulti aa rahi hai bar bar",
+             "severe_or_persistent_vomiting"),
+            ("baazu mein kamzori hai", "weakness_speech"),
+            ("tongue numb", "weakness_speech"),
+            ("confused ho gaya achanak", "weakness_speech"),
+            ("seene mein jakdan hai", "chest_pain"),
+            ("vision blurred suddenly", "vision_loss"),
+            ("one eye vision lost", "vision_loss")):
+        r = evaluate(128, 84, symptoms_text=text)
+        assert r["level"] == "URGENT" and flag in r["red_flags"], text
+    # Negated and mild forms must not fire.
+    for text in ("chakkar aa raha hai shadeed nahi hai",
+                 "halka chakkar aa raha hai",
+                 "ulti sirf aik baar hui hai",
+                 "baazu mein kamzori nahi hai",
+                 "tongue numb nahi hai",
+                 "seene mein jakdan nahi hai",
+                 "confused hoon dawaai ke baare mein",
+                 "vision gradually blurred in both eyes"):
+        r = evaluate(128, 84, symptoms_text=text)
+        assert r["level"] == "ROUTINE", (text, r)
+
+
+def test_hundred_and_composition_and_bare_so():
+    # "One hundred and ..." is the standard spoken form, but "and"
+    # broke composition: 180/110 read as 100/80 (a crisis reading
+    # filed routine) and 128/84 as 100/28 with pulse 84. Bare
+    # "hundred"/"sau" likewise split, labelled sugar/pulse values
+    # with "and" leaked their tail as systolic, and bare English
+    # "so" (Urdu hundred only after aik/do) read as systolic 100.
+    for text, expected in (
+            ("one hundred and twenty eight over eighty four",
+             (128, 84, None)),
+            ("one hundred and eighty over one hundred and ten",
+             (180, 110, None)),
+            ("one hundred and five over seventy", (105, 70, None)),
+            ("two hundred and ten over one hundred and twenty",
+             (210, 120, None)),
+            ("hundred and twenty eight over eighty four",
+             (128, 84, None)),
+            ("sau atthais chaurasi", (128, 84, None)),
+            ("aik so aur atthais chaurasi", (128, 84, None)),
+            ("sugar one hundred and eighty, BP 128 over 84",
+             (128, 84, None)),
+            ("pulse one hundred and twenty, BP 128 over 84",
+             (128, 84, 120)),
+            ("systolic one hundred and twenty eight diastolic "
+             "eighty four", (128, 84, None)),
+            ("one hundred and twenty five mg tablet, BP 128 over 84",
+             (128, 84, None)),
+            ("so my BP is 128 over 84", (128, 84, None)),
+            ("BP is so high, 128 over 84", (128, 84, None)),
+            ("one hundred over eighty", (100, 80, None))):
+        r = extract_bp(text)
+        assert (r["systolic"], r["diastolic"], r["pulse"]) == \
+            expected, text
+    s = CallSession(); s.start()
+    out = s.handle("one hundred and twenty eight over eighty four")
+    assert s.state == "confirm_bp" and "128 over 84" in out
+
+
+def test_teen_tail_shorthand_and_word_clock_guard():
+    # Spoken shorthand with a teen tail ("one ten" = 110, "one
+    # fifteen" = 115) was dropped: 115/75 read as a lone 75 and the
+    # crisis pair 180/110 lost its diastolic. Labelled forms
+    # ("upper one fifteen", "pulse one ten") recorded nothing.
+    # Clock/duration word forms must never compose instead: "at one
+    # twenty, BP 128 over 84" read 120/128 with pulse 84.
+    for text, expected in (
+            ("one eighty over one ten", (180, 110, None)),
+            ("one fifteen over seventy five", (115, 75, None)),
+            ("one ten over seventy", (110, 70, None)),
+            ("one nineteen over eighty", (119, 80, None)),
+            ("aik das over sattar", (110, 70, None)),
+            ("upper one fifteen lower seventy five", (115, 75, None)),
+            ("lower one ten upper one eighty", (180, 110, None)),
+            ("pulse one ten, BP 128 over 84", (128, 84, 110)),
+            ("sugar one fifteen, BP 128 over 84", (128, 84, None)),
+            ("at one fifteen, BP 128 over 84", (128, 84, None)),
+            ("at one twenty, BP 128 over 84", (128, 84, None)),
+            ("at one twenty eight, BP 140 over 90", (140, 90, None)),
+            ("one twenty baje BP 128 over 84", (128, 84, None)),
+            ("one twenty eight baje BP 128 over 84", (128, 84, None)),
+            ("one fifteen minutes ago BP 128 over 84", (128, 84, None)),
+            ("one twenty minutes ago BP 128 over 84", (128, 84, None)),
+            ("BP is at one fifteen over seventy five", (115, 75, None)),
+            ("BP is at one twenty eight over eighty four",
+             (128, 84, None))):
+        r = extract_bp(text)
+        assert (r["systolic"], r["diastolic"], r["pulse"]) == \
+            expected, text
+    s = CallSession(); s.start()
+    out = s.handle("one eighty over one ten")
+    assert s.state == "confirm_bp" and "180 over 110" in out
+
+
+def test_cannot_breathe_spellings_and_breath_stopping():
+    # "cant breathe" (no apostrophe), "can not / couldn't / unable /
+    # not able / struggling to breathe" and present-tense breath
+    # stopping ("saans band ho raha hai") filed ROUTINE with a normal
+    # reading; only "can't/cannot breathe" and past-tense
+    # "saans band ho gaya" escalated.
+    for text in ("cant breathe", "can not breathe",
+                 "couldn't breathe", "couldnt breathe",
+                 "unable to breathe", "not able to breathe",
+                 "struggling to breathe",
+                 "saans band ho raha hai", "saans band ho rahi hai",
+                 "sans band ho raha", "saans rukne laga hai",
+                 "dam band ho raha hai", "سانس بند ہو رہا ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "severe_breathlessness" in r["red_flags"], text
+    for text in ("no, I can breathe fine",
+                 "I am not struggling to breathe",
+                 "saans band nahi ho raha",
+                 "breathing normally", "saans theek aa raha hai",
+                 "mild breathlessness after stairs"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
+
+
+def test_bp_self_correction_replaces_first_pair():
+    # A self-correction recorded the first, wrong pair and read the
+    # corrected systolic as pulse: "not 128/84, it is 190/120" filed
+    # 128/84 pulse 190, so a corrected crisis reading read routine.
+    for text, expected in (
+            ("not 128/84, it is 190/120", (190, 120, None)),
+            ("128/84 nahi, 190/120 hai", (190, 120, None)),
+            ("128/84? no, 190/120", (190, 120, None)),
+            ("128/84 ghalat hai, 190/120 hai", (190, 120, None)),
+            ("sorry 128/84, actually 190/120", (190, 120, None)),
+            ("one twenty eight over eighty four nahi, "
+             "one ninety over one twenty", (190, 120, None)),
+            ("not one twenty eight over eighty four, "
+             "one ninety over one twenty", (190, 120, None)),
+            ("128/84 nahi 130/85 nahi 140/90 hai", (140, 90, None)),
+            ("pulse 72, 128/84 nahi 130/85 hai", (130, 85, 72)),
+            # No correction: a lone pair and its context are untouched,
+            # and English "not <pair>" negates that pair, not the first.
+            ("128/84, no chest pain", (128, 84, None)),
+            ("no, BP is 128/84", (128, 84, None)),
+            ("not sure, BP 128/84", (128, 84, None)),
+            ("128/84, medicine not taken", (128, 84, None)),
+            ("128/84, not 130/85", (128, 84, None))):
+        r = extract_bp(text)
+        assert (r["systolic"], r["diastolic"], r["pulse"]) == \
+            expected, text
+    s = CallSession(); s.start()
+    out = s.handle("128/84 nahi, 190/120 hai")
+    assert s.state == "confirm_bp" and "190 over 120" in out
+
+
+def test_seizure_completed_episode_forms():
+    # Completed-episode wordings filed ROUTINE with a normal reading:
+    # "dora par gaya hai" / "jhatke aa gaye" (only "dora para/pada"
+    # and present-tense "jhatke aa rahe" escalated).
+    for text in ("dora par gaya hai", "dora pad gaya",
+                 "daura par gaya", "daura pad gaya hai",
+                 "jhatke aa gaye", "jhatke lag gaye hain",
+                 "دورہ پڑ گیا", "جھٹکے آ گئے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "seizure" in r["red_flags"], text
+    for text in ("dora nahi para", "mirgi ka dora nahi para",
+                 "jhatke nahi aaye", "no seizure today",
+                 "halki kaanp hai", "mild shivering"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
+
+
+def test_self_harm_thinking_forms_escalate():
+    # Thinking-of / wanting-to forms and the English loanword in
+    # Roman Urdu filed ROUTINE: only "khudkushi karna / ka khayal"
+    # escalated. Escalation only, no counselling or diagnosis.
+    for text in ("khudkushi ka soch raha hoon",
+                 "khudkushi karne ka dil kar raha hai",
+                 "suicide karna chahta hoon",
+                 "suicide ka khayal aa raha hai",
+                 "khud ko khatam karna chahta hoon",
+                 "zindagi khatam karna chahta hoon",
+                 "khud ko maar dalna chahta hoon",
+                 "jeene ka dil nahi karta",
+                 "zinda nahi rehna chahta",
+                 "خودکشی کا سوچ رہا ہوں",
+                 "خود کو ختم کرنا چاہتا ہوں"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "self_harm_risk" in r["red_flags"], text
+    for text in ("khudkushi nahi karna",
+                 "suicide ka khayal nahi hai",
+                 "khud ko khatam nahi karna",
+                 "khudkushi karne ka dil nahi hai",
+                 "zindagi khatam nahi karna",
+                 "jeene ka dil karta hai"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
+
+
+def test_stale_other_or_target_pair_never_replaces_current_own():
+    # A stale, another person's, or target pair spoken before the
+    # caller's own current pair recorded the first pair with the
+    # crisis systolic as pulse: "my wife is 128/84, mine is 190/120"
+    # filed 128/84, so a crisis reading read routine.
+    for text, expected in (
+            ("my wife is 128 over 84, mine is 190 over 120",
+             (190, 120, None)),
+            ("yesterday 128 over 84, today 190 over 120",
+             (190, 120, None)),
+            ("doctor said target 120 over 80, mine is 190 over 120",
+             (190, 120, None)),
+            ("doctor said keep below 130 over 80, mine is 190 over 120",
+             (190, 120, None)),
+            ("kal 128 over 84 tha, aaj 190 over 120 hai",
+             (190, 120, None)),
+            ("mera kal ka BP 128 over 84 tha, aaj 190 over 120 hai",
+             (190, 120, None)),
+            ("biwi ka 128 over 84 hai, mera 190 over 120 hai",
+             (190, 120, None)),
+            # Either order: a trailing stale/other pair must not
+            # leak in as pulse either.
+            ("today 190 over 120, yesterday 128 over 84",
+             (190, 120, None)),
+            ("aaj 190 over 120 hai, kal 128 over 84 tha",
+             (190, 120, None)),
+            ("mine is 190 over 120, my wife is 128 over 84",
+             (190, 120, None)),
+            ("yesterday upper 128 lower 84, "
+             "today upper 190 lower 120", (190, 120, None)),
+            # A lone stale/other/target pair records nothing, so
+            # the call re-asks for today's own reading.
+            ("yesterday 128 over 84", (None, None, None)),
+            ("my wife is 128 over 84", (None, None, None)),
+            ("target 120 over 80", (None, None, None)),
+            # Current readings mentioning yesterday/a relative
+            # are untouched.
+            ("since yesterday my BP is 190 over 120",
+             (190, 120, None)),
+            ("kal se BP 190 over 120 hai", (190, 120, None)),
+            ("my wife told me my BP is 190 over 120",
+             (190, 120, None)),
+            ("128 over 84, pulse 72", (128, 84, 72))):
+        r = extract_bp(text)
+        assert (r["systolic"], r["diastolic"], r["pulse"]) == \
+            expected, text
+    s = CallSession(); s.start()
+    out = s.handle("my wife is 128 over 84, mine is 190 over 120")
+    assert s.state == "confirm_bp" and "190 over 120" in out
+    s = CallSession(); s.start()
+    s.handle("yesterday 128 over 84")
+    assert s.state == "bp"  # re-asked, never filed as today's
+
+
+def test_pregnancy_first_person_roman_urdu_forms_escalate():
+    # "haamla hoon aur khoon aa raha hai" / "bacha harkat nahi kar
+    # raha" filed ROUTINE with a normal reading; only "hamal mein
+    # khoon" and "bachay ki harkat nahi" were covered.
+    for text in ("haamla hoon aur khoon aa raha hai",
+                 "hamla hoon aur khoon aa raha hai",
+                 "haamla hoon, khoon aa raha hai",
+                 "pregnant hoon aur bleeding ho rahi hai",
+                 "bacha harkat nahi kar raha",
+                 "pet mein bacha harkat nahi kar raha",
+                 "baby ki movement nahi ho rahi",
+                 "حاملہ ہوں اور خون آ رہا ہے",
+                 "بچہ حرکت نہیں کر رہا"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "pregnancy_emergency" in r["red_flags"], text
+    for text in ("haamla hoon aur khoon nahi aa raha",
+                 "haamla hoon, khoon nahi aa raha",
+                 "bacha harkat kar raha hai",
+                 "baby ki movement ho rahi hai",
+                 "haamla nahi hoon"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
+
+
+def test_roman_urdu_bleeding_limb_abdominal_variants_escalate():
+    # "khoon band nahi ho raha", "haath nahi hil raha" and
+    # "pet mein tez dard" filed ROUTINE with a normal reading.
+    cases = (("khoon band nahi ho raha", "severe_bleeding"),
+             ("khoon nahi ruk raha", "severe_bleeding"),
+             ("khoon nahi band ho raha", "severe_bleeding"),
+             ("haath nahi hil raha", None),
+             ("bazu nahi hil raha", None),
+             ("tang nahi hil rahi", None),
+             ("pet mein tez dard hai", "severe_abdominal_pain"),
+             ("pait mein tez dard", "severe_abdominal_pain"),
+             ("tez pet dard hai", "severe_abdominal_pain"))
+    for text, flag in cases:
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        if flag:
+            assert flag in r["red_flags"], text
+    for text in ("khoon band ho gaya hai", "khoon ruk gaya hai",
+                 "haath hil raha hai theek", "tang hil rahi hai",
+                 "pet mein halka dard hai",
+                 "pet mein tez dard nahi hai"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
+
+
+def test_radiating_pain_travelling_wordings_escalate():
+    # "pain going to my left arm", "dard baazu tak ja raha hai" and
+    # jaw pain with sweating filed ROUTINE with a normal reading;
+    # only "radiating/spreading" wordings were covered.
+    for text in ("pain going to my left arm",
+                 "pain travelling to my jaw",
+                 "pain shooting to my arm",
+                 "jaw pain and sweating",
+                 "dard baazu tak ja raha hai",
+                 "seene ka dard jabde tak ja raha hai",
+                 "درد بازو تک جا رہا ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "radiating_arm_or_jaw_pain" in r["red_flags"], text
+    for text in ("pain is not going to my left arm",
+                 "no pain going to my arm",
+                 "dard baazu tak nahi ja raha",
+                 "mild jaw ache", "toothache near my jaw",
+                 "halka baazu dard hai"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

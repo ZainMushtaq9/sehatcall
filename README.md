@@ -59,11 +59,12 @@ Patient phone -> Twilio number -> Gather webhook / Conversation Relay
   -> deterministic safety rules -> clinician dashboard + audit summary
 ```
 
-## Evaluation (synthetic, 24 Dec 2026)
+## Evaluation (synthetic, refreshed 27 Dec 2026)
 `python3 eval/run_eval.py`: extraction 12/12, red-flag recall 10/10,
 false urgent on negated symptoms 0/6, dialogue completion 8/8.
-`python3 run_tests.py`: 83 passed, 0 failed, 0 skipped in a Flask 3.1.3
-environment verified on 25 Dec 2026. Negated symptoms ("no chest pain") do not escalate;
+`python3 run_tests.py`: 184 passed, 0 failed, 1 skipped in an environment
+without Flask on 27 Dec 2026; the suite contains 185 tests including the
+Flask endpoint test. Negated symptoms ("no chest pain") do not escalate;
 implausible readings are re-asked; Urdu compound numbers supported.
 
 ## Deploy the synthetic demo
@@ -86,15 +87,18 @@ ephemeral. It must not be used with real patient data.
 ## Status
 MVP: extraction, safety engine, dialogue, interactive browser demo,
 clinician dashboard, Twilio Gather webhook, tests and evaluation harness.
-The selected 2-minute-9-second synthetic demo screen recording is public
-at https://youtu.be/ngzqQ47_Xfk on Zyn Malik @ZynMalikDev; it is not a
-live Twilio call recording. Live synthetic dashboard: https://zainmushtaq5439.pythonanywhere.com/
-(free PythonAnywhere, extended to 25 Jan 2027; live smoke tests pass).
-Next: connect the deployed webhook to the Twilio trial number,
-verify a carefully limited live synthetic call,
-enable Conversation Relay after the promo code, tune Urdu speech and
-record a live-call demo segment. Deadline 25 Jan 2027, 5 PM Pacific.
-Synthetic data only; no clinical validation claimed.
+The synthetic demo is live at https://zainmushtaq5439.pythonanywhere.com/
+and the existing Twilio trial number's voice webhook is connected to it.
+The project was submitted early to Devpost on 26 Dec 2026:
+https://devpost.com/software/sehatcall. The selected 2-minute-9-second
+synthetic demo screen recording is public at https://youtu.be/ngzqQ47_Xfk
+on Zyn Malik @ZynMalikDev; it is not a live Twilio call recording.
+Remaining before the 25 Jan 2027, 5 PM Pacific deadline: push/redeploy the
+latest local safety changes, enable an eligible Twilio transport
+(Conversation Relay, Agent Connect, Media Streams or Elastic SIP
+Trunking), verify one carefully limited synthetic live call, update the
+demo/submission with live-call proof, and keep the project available
+through judging. Synthetic data only; no clinical validation claimed.
 
 ## Licence
 MIT. See LICENSE.

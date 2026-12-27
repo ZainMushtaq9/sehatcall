@@ -184,6 +184,16 @@ class CallSession:
         self.data["diastolic"] = bp["diastolic"]
         if bp["pulse"] is not None:
             self.data["pulse"] = bp["pulse"]
+        if resume == "finish":
+            # The pair now lives in the reading being re-confirmed;
+            # leaving it in the recorded symptoms would re-fire the
+            # numeric-BP red flag at finish even if the caller
+            # rejects the correction and restates a normal reading.
+            # The transcript keeps the caller's exact words.
+            self.data["symptoms"] = re.sub(
+                r"[,;]?\s*(?:blood\s+pressure|bp)\b[^,;.!?]{0,20}?"
+                r"\d{2,3}\s*(?:/|over|by)\s*\d{2,3}",
+                "", self.data["symptoms"], flags=re.I).strip(" ,;")
         self._resume_after_confirm = resume
         self._advance("confirm_bp")
         return self._say(f"I heard {bp['systolic']} over {bp['diastolic']}. "
@@ -198,8 +208,23 @@ class CallSession:
     def handle(self, user_text):
         text = str(user_text or "").strip()
         self.transcript.append({"speaker":"patient","text":text})
-        # Red flag at any point stops routine flow immediately
-        if detect_red_flags(text):
+        # Red flag at any point stops routine flow immediately --
+        # except a lone numeric extreme BP pair stated while the
+        # call is still in flow: that is a (possibly corrected)
+        # reading, so the normal flow re-confirms it first and
+        # finish/evaluate escalates on the confirmed value. A
+        # single extreme value, any other red flag, or a pair
+        # reported after completion escalates at once.
+        flags = detect_red_flags(text)
+        if flags and set(flags) <= {"very_high_bp_reading",
+                                     "very_low_bp_reading"} \
+                and self.state in ("bp", "confirm_bp", "medicine",
+                                   "symptoms"):
+            bp = extract_bp(text)
+            if bp["systolic"] and bp["diastolic"] and plausible_bp(
+                    bp["systolic"], bp["diastolic"])[0]:
+                flags = []
+        if flags:
             # Join as a new sentence: an earlier "none" must not negate a
             # red flag reported after a routine completion ("none now I
             # have chest pain" evaluated ROUTINE with no urgent script).
