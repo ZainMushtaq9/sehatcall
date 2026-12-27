@@ -4877,3 +4877,32 @@ def test_chest_discomfort_and_ghutan_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_limb_lift_side_raise_and_wont_lift_wordings_escalate():
+    # Side-qualified, "raise" and won't-lift wordings filed ROUTINE,
+    # although the unqualified "cannot lift my arm" escalated.
+    for text in ("I cannot lift my right arm",
+                 "can't lift my left leg",
+                 "unable to lift my right hand",
+                 "cannot raise my left arm",
+                 "I can't raise my arm",
+                 "unable to raise my right leg",
+                 "my arm won't lift",
+                 "my right leg will not lift",
+                 "hand won't lift"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "sudden_limb_cannot_lift_or_stopped_moving" in \
+            r["red_flags"], text
+    for text in ("I can lift my arm fine",
+                 "no trouble lifting my arm",
+                 "I cannot lift heavy weights",
+                 "cannot lift this box",
+                 "not unable to lift my right arm",
+                 "I am not unable to raise my arm",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

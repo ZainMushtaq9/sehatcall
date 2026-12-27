@@ -1832,6 +1832,43 @@ RED_FLAGS = {
                    "can't lift my leg","unable to lift my leg",
                    "cannot lift my hand","can't lift my hand",
                    "unable to lift my hand",
+                   # Side-qualified, "raise" and won't-lift wordings
+                   # filed ROUTINE ("cannot lift my right arm",
+                   # "can't raise my arm", "my leg won't lift");
+                   # only the unqualified cannot-lift forms above
+                   # were covered. A named limb is still stated, so
+                   # not lifting weights/a box does not fire, and
+                   # negated forms ("not unable to lift my right
+                   # arm", "I can lift my arm fine") must not fire.
+                   "cannot lift my right arm","can't lift my right arm",
+                   "unable to lift my right arm",
+                   "cannot lift my left arm","can't lift my left arm",
+                   "unable to lift my left arm",
+                   "cannot lift my right leg","can't lift my right leg",
+                   "unable to lift my right leg",
+                   "cannot lift my left leg","can't lift my left leg",
+                   "unable to lift my left leg",
+                   "cannot lift my right hand","can't lift my right hand",
+                   "unable to lift my right hand",
+                   "cannot lift my left hand","can't lift my left hand",
+                   "unable to lift my left hand",
+                   "cannot raise my arm","can't raise my arm",
+                   "unable to raise my arm",
+                   "cannot raise my right arm","can't raise my right arm",
+                   "unable to raise my right arm",
+                   "cannot raise my left arm","can't raise my left arm",
+                   "unable to raise my left arm",
+                   "cannot raise my leg","can't raise my leg",
+                   "unable to raise my leg",
+                   "cannot raise my right leg","can't raise my right leg",
+                   "unable to raise my right leg",
+                   "cannot raise my left leg","can't raise my left leg",
+                   "unable to raise my left leg",
+                   "cannot raise my hand","can't raise my hand",
+                   "unable to raise my hand",
+                   "arm won't lift","leg won't lift","hand won't lift",
+                   "arm will not lift","leg will not lift",
+                   "hand will not lift",
                    "arm suddenly stopped moving",
                    "leg suddenly stopped moving",
                    "hand suddenly stopped moving",
