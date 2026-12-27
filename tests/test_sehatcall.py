@@ -4851,3 +4851,29 @@ def test_gums_are_bleeding_word_orders_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_chest_discomfort_and_ghutan_escalate():
+    # Chest-discomfort / heavy-or-tight-feeling and ghutan wordings
+    # filed ROUTINE, although chest pain/pressure/tightness escalated.
+    for text in ("chest discomfort",
+                 "discomfort in my chest",
+                 "I am sweating and feel sick with chest discomfort",
+                 "heavy feeling in my chest",
+                 "tight feeling in my chest",
+                 "seene mein ghutan hai",
+                 "seenay me ghutan hai",
+                 "seena ghut raha hai",
+                 "سینے میں گھٹن ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "chest_pain" in r["red_flags"], text
+    for text in ("no chest discomfort",
+                 "no discomfort in my chest",
+                 "seene mein ghutan nahi hai",
+                 "سینے میں گھٹن نہیں ہے",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

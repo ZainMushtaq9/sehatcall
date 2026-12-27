@@ -36,7 +36,19 @@ RED_FLAGS = {
                    "chest feels tight","chest is tight",
                    "chest feeling tight","seena jakra hua",
                    "seena jakda hua","seene mein jakrahat",
-                   "seenay mein jakrahat"],
+                   "seenay mein jakrahat",
+                   # Chest-discomfort / heavy-or-tight-feeling and
+                   # Roman Urdu/Urdu-script ghutan (constriction)
+                   # wordings filed ROUTINE, although chest pain,
+                   # pressure, heaviness and tightness escalated.
+                   # Negated forms must not fire.
+                   "chest discomfort","discomfort in chest",
+                   "discomfort in my chest","discomfort in the chest",
+                   "heavy feeling in chest","heavy feeling in my chest",
+                   "tight feeling in chest","tight feeling in my chest",
+                   "seene mein ghutan","seenay mein ghutan",
+                   "seene me ghutan","seenay me ghutan",
+                   "seena ghut raha","سینے میں گھٹن"],
     "severe_breathlessness": ["cannot breathe","can't breathe","severe breathless","saans nahi","sans nahi","سانس نہیں","shortness of breath",
                               "difficulty breathing","trouble breathing","hard to breathe",
                               "saans phool","saans lene mein mushkil","saans ruk gaya",
