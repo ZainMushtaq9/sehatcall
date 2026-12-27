@@ -5317,3 +5317,28 @@ def test_face_weak_copula_and_crooked_smile_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_mouth_droops_and_face_tilted_one_side_escalate():
+    # Mouth/smile droops and Roman Urdu / Urdu-script face-or-mouth
+    # tilted to one side filed ROUTINE, although "face droops"
+    # escalated.
+    for text in ("mouth droops on one side", "mouth droops",
+                 "smile droops on one side",
+                 "chehra aik taraf jhuk gaya hai",
+                 "chehra ek taraf jhuk gaya hai",
+                 "munh aik taraf jhuk gaya hai",
+                 "munh ek taraf jhuk gaya hai",
+                 "چہرہ ایک طرف جھک گیا ہے",
+                 "منہ ایک طرف جھک گیا ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+        assert "weakness_speech" in r["red_flags"], text
+    for text in ("mouth does not droop", "no mouth droops",
+                 "chehra aik taraf jhuk nahi gaya",
+                 "چہرہ ایک طرف نہیں جھکا",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

@@ -366,7 +366,21 @@ RED_FLAGS = {
                         "chehra kamzor","munh kamzor","چہرہ کمزور",
                         "smile is crooked","smile looks crooked",
                         "crooked smile","muskarahat tedhi",
-                        "muskurahat tedhi"],
+                        "muskurahat tedhi",
+                        # Mouth/smile droops and face/mouth tilted
+                        # to one side (Roman Urdu / Urdu script)
+                        # filed ROUTINE, although "face droops"
+                        # escalated: "mouth droops on one side",
+                        # "chehra aik taraf jhuk gaya". Negated
+                        # forms ("mouth does not droop", "chehra
+                        # aik taraf jhuk nahi gaya") must not fire.
+                        "mouth droops","smile droops",
+                        "chehra aik taraf jhuk gaya",
+                        "chehra ek taraf jhuk gaya",
+                        "munh aik taraf jhuk gaya",
+                        "munh ek taraf jhuk gaya",
+                        "چہرہ ایک طرف جھک گیا",
+                        "منہ ایک طرف جھک گیا"],
     # Sudden vision-loss wordings filed ROUTINE with a normal reading
     # (only "vision loss" / "cannot see" were covered): "went blind
     # in one eye", "vision went black", "can't see from my left eye".
