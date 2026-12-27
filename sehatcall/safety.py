@@ -2311,7 +2311,27 @@ RED_FLAGS = {
                    "cheezein haath se gir rahi",
                    "اچانک پکڑ ختم","پکڑ ختم ہو گئی",
                    "ہاتھ سے چیزیں گر رہی",
-                   "چیزیں ہاتھ سے گر رہی"],
+                   "چیزیں ہاتھ سے گر رہی",
+                   # Hand-function loss filed ROUTINE although
+                   # cannot-grip / dropping-from-my-hand escalated:
+                   # fingers not moving, dropping from a named
+                   # left/right hand, clumsy hand, cannot button /
+                   # hold a cup / open hand / make a fist, grip
+                   # gone in one hand, Urdu/Roman Urdu fingers not
+                   # moving. Normal movement / can-do forms and
+                   # negated dropping must not fire.
+                   "fingers are not moving","fingers not moving",
+                   "one hand keeps dropping things",
+                   "dropping things from my left hand",
+                   "dropping things from my right hand",
+                   "hand is clumsy","cannot button my shirt",
+                   "can't button my shirt","cannot hold a cup",
+                   "can't hold a cup","grip is gone in one hand",
+                   "hand will not open","cannot open my left hand",
+                   "cannot open my right hand",
+                   "cannot make a fist","can't make a fist",
+                   "ungliyan nahi hil rahi","ungliyan nahi hil rahin",
+                   "انگلیاں نہیں ہل رہیں"],
     # Sudden leg/foot dragging or foot drop filed ROUTINE with a
     # normal reading (cannot-lift and cannot-walk-straight were
     # covered, dragging was not). Escalation only, no diagnosis or

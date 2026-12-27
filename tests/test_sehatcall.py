@@ -5436,3 +5436,37 @@ def test_tongue_one_side_mouth_leaking_cannot_close_eye_escalates():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_hand_function_loss_escalates():
+    # Fingers not moving, dropping things from a named hand, clumsy
+    # hand and cannot button/hold/open/make-a-fist filed ROUTINE,
+    # although cannot-grip and dropping-from-my-hand escalated.
+    for text in ("my fingers are not moving",
+                 "one hand keeps dropping things",
+                 "dropping things from my left hand",
+                 "dropping things from my right hand",
+                 "my left hand is clumsy",
+                 "I cannot button my shirt",
+                 "I cannot hold a cup in my right hand",
+                 "grip is gone in one hand",
+                 "my hand will not open",
+                 "I cannot open my left hand",
+                 "I cannot make a fist with my right hand",
+                 "ungliyan nahi hil rahi hain",
+                 "انگلیاں نہیں ہل رہیں"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("my fingers are moving normally",
+                 "not dropping things from my left hand",
+                 "my left hand is not clumsy",
+                 "I can button my shirt",
+                 "I can hold a cup in my right hand",
+                 "my hand will open",
+                 "I can make a fist with my right hand",
+                 "ungliyan hil rahi hain",
+                 "انگلیاں ہل رہی ہیں", "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
