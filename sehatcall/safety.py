@@ -811,8 +811,74 @@ RED_FLAGS = {
                    "cannot swallow","can't swallow",
                    "gala sooj","galla sooj","hont sooj","zuban sooj",
                    "zubaan sooj","chehra sooj","gala band ho raha",
+                   # "zabaan/zaban" spellings and the "jeebh" synonym
+                   # for tongue filed ROUTINE although "zuban sooj"
+                   # escalated; negated forms must not fire.
+                   "zabaan sooj","zaban sooj","jeebh sooj",
+                   # Mouth/cheek swelling filed ROUTINE although
+                   # lip/tongue/face swelling escalated; negated
+                   # forms ("mouth is not swollen", "munh sooja
+                   # nahi hai") must not fire.
+                   "mouth swelling","mouth is swelling",
+                   "mouth swollen","mouth is swollen",
+                   "swollen mouth","swelling of mouth",
+                   "swelling of the mouth","swelling of my mouth",
+                   "cheek swelling","cheeks swelling",
+                   "cheek is swelling","cheeks are swelling",
+                   "cheek swollen","cheeks swollen",
+                   "cheek is swollen","cheeks are swollen",
+                   "swollen cheek","swollen cheeks",
+                   "swelling of cheeks","swelling of the cheeks",
+                   "munh sooj","mooh sooj","gaal sooj",
+                   # Neck/jaw swelling and "has/have swollen" forms
+                   # for the sites above filed ROUTINE although the
+                   # present-tense forms escalated; negated forms
+                   # ("neck is not swollen", "gardan sooji nahi
+                   # hai") must not fire.
+                   "neck swelling","neck is swelling",
+                   "neck swollen","neck is swollen","swollen neck",
+                   "neck has swollen","swelling of neck",
+                   "swelling of the neck","swelling of my neck",
+                   "swelling in neck","swelling in my neck",
+                   "jaw swelling","jaw is swelling",
+                   "jaw swollen","jaw is swollen","swollen jaw",
+                   "jaw has swollen","swelling of jaw",
+                   "swelling of the jaw","swelling of my jaw",
+                   "throat has swollen","lips have swollen",
+                   "lip has swollen","tongue has swollen",
+                   "face has swollen","mouth has swollen",
+                   "cheek has swollen","cheeks have swollen",
+                   "gardan sooj","jabda sooj","jabra sooj",
+                   # "Swelling in/around my ..." and Roman Urdu
+                   # "X mein soojan" (swelling in X) filed ROUTINE
+                   # although "swelling of my ..." escalated; negated
+                   # forms ("no swelling in my lips", "munh mein
+                   # soojan nahi hai") must not fire.
+                   "swelling in my lips","swelling in my lip",
+                   "swelling in my tongue","swelling in my face",
+                   "swelling in my throat","swelling in my mouth",
+                   "swelling in my cheek","swelling in my cheeks",
+                   "swelling in my jaw",
+                   "swelling around my lips","swelling around my lip",
+                   "swelling around my tongue",
+                   "swelling around my face",
+                   "swelling around my throat",
+                   "swelling around my mouth",
+                   "swelling around my cheek",
+                   "swelling around my cheeks",
+                   "swelling around my jaw",
+                   "munh mein soojan","mooh mein soojan",
+                   "gaal mein soojan","hont mein soojan",
+                   "honth mein soojan","gardan mein soojan",
+                   "zuban mein soojan","zabaan mein soojan",
+                   "chehra mein soojan","gala mein soojan",
+                   "jabda mein soojan","jeebh mein soojan",
+                   "منہ میں سوجن","گال میں سوجن","ہونٹ میں سوجن",
+                   "گردن میں سوجن","زبان میں سوجن","چہرے میں سوجن",
+                   "گلہ میں سوجن","جبڑے میں سوجن",
                    "nigal nahi sakta","nigal nahi sakti",
-                   "گلہ سوج","ہونٹ سوج","زبان سوج","چہرہ سوج","گلہ بند"],
+                   "گلہ سوج","ہونٹ سوج","زبان سوج","چہرہ سوج","گلہ بند",
+                   "جیبھ سوج","منہ سوج","گال سوج","گردن سوج","جبڑا سوج"],
     # Poisoning / medicine overdose filed ROUTINE with a normal
     # reading. Escalation only, no treatment advice; negated forms
     # ("did not take too many tablets", "zehar nahi khaya") and food
@@ -2412,7 +2478,45 @@ RED_FLAGS = {
                    "taang hil nahi rahi","taangein hil nahi rahi",
                    "taangein hil nahi raheen",
                    "taang hil nahi sakti","taangein hil nahi sakti",
-                   "ٹانگیں ہل نہیں رہی","ٹانگیں ہل نہیں رہیں"],
+                   "ٹانگیں ہل نہیں رہی","ٹانگیں ہل نہیں رہیں",
+                   # "nahi pa raha/rahi" (not able to) forms filed
+                   # ROUTINE although "utha nahi sakta" and "hil nahi
+                   # raha" escalated. A named limb is still stated, so
+                   # not lifting a weight/box does not fire, and the
+                   # able forms ("haath utha pa raha hoon") must not.
+                   "haath utha nahi pa raha","haath utha nahi pa rahi",
+                   "baazu utha nahi pa raha","baazu utha nahi pa rahi",
+                   "bazu utha nahi pa raha","bazu utha nahi pa rahi",
+                   "tang utha nahi pa raha","tang utha nahi pa rahi",
+                   "taang utha nahi pa raha","taang utha nahi pa rahi",
+                   "taangein utha nahi pa rahi",
+                   "taangein utha nahi pa raheen",
+                   "pair utha nahi pa raha","pair utha nahi pa rahi",
+                   "haath hil nahi pa raha","haath hil nahi pa rahi",
+                   "baazu hil nahi pa raha","baazu hil nahi pa rahi",
+                   "bazu hil nahi pa raha","bazu hil nahi pa rahi",
+                   "tang hil nahi pa raha","tang hil nahi pa rahi",
+                   "taang hil nahi pa raha","taang hil nahi pa rahi",
+                   "taangein hil nahi pa rahi",
+                   "taangein hil nahi pa raheen",
+                   "pair hil nahi pa raha","pair hil nahi pa rahi",
+                   "haath hila nahi pa raha","haath hila nahi pa rahi",
+                   "baazu hila nahi pa raha","baazu hila nahi pa rahi",
+                   "bazu hila nahi pa raha","bazu hila nahi pa rahi",
+                   "tang hila nahi pa raha","tang hila nahi pa rahi",
+                   "taang hila nahi pa raha","taang hila nahi pa rahi",
+                   "taangein hila nahi pa rahi",
+                   "taangein hila nahi pa raheen",
+                   "pair hila nahi pa raha","pair hila nahi pa rahi",
+                   "ہاتھ اٹھا نہیں پا رہا","ہاتھ اٹھا نہیں پا رہی",
+                   "بازو اٹھا نہیں پا رہا","بازو اٹھا نہیں پا رہی",
+                   "ٹانگ اٹھا نہیں پا رہا","ٹانگ اٹھا نہیں پا رہی",
+                   "ٹانگیں اٹھا نہیں پا رہیں","پاؤں اٹھا نہیں پا رہا",
+                   "ہاتھ ہل نہیں پا رہا","ہاتھ ہل نہیں پا رہی",
+                   "بازو ہل نہیں پا رہا","ٹانگ ہل نہیں پا رہی",
+                   "ٹانگیں ہل نہیں پا رہیں",
+                   "ہاتھ ہلا نہیں پا رہا","بازو ہلا نہیں پا رہا",
+                   "ٹانگ ہلا نہیں پا رہی"],
     # Sudden inability to smile / face or mouth hanging on one side
     # filed ROUTINE with a normal reading (face drooping was covered,
     # "cannot smile on one side" and Roman/Urdu forms were not).
@@ -2759,7 +2863,26 @@ RED_FLAGS = {
                    "bachi doodh nahi pee rahi",
                    "nawzaida doodh nahi pee raha",
                    "bacha doodh peena band kar diya",
-                   "بچہ دودھ نہیں پی رہا","نوزائیدہ دودھ نہیں پی رہا"],
+                   "بچہ دودھ نہیں پی رہا","نوزائیدہ دودھ نہیں پی رہا",
+                   # "pi" spelling, stopped/refusing and has-not-fed
+                   # forms filed ROUTINE although the "pee" spelling
+                   # and "baby is not feeding" escalated. Feeding
+                   # normally must not fire.
+                   "bacha doodh nahi pi raha",
+                   "bachi doodh nahi pi rahi",
+                   "nawzaida bacha doodh nahi pi raha",
+                   "nawzaida bachi doodh nahi pi rahi",
+                   "bachay ne doodh peena band kar diya",
+                   "bachi ne doodh peena band kar diya",
+                   "bacha doodh peene se inkaar kar raha",
+                   "bachi doodh peene se inkaar kar rahi",
+                   "baby has not fed","newborn has not fed",
+                   "infant has not fed","baby has not been feeding",
+                   "newborn has not been feeding",
+                   "baby is too sleepy to feed",
+                   "newborn is too sleepy to feed",
+                   "بچی دودھ نہیں پی رہی",
+                   "نوزائیدہ بچی دودھ نہیں پی رہی"],
     # Uncontrolled / whole-body shaking filed ROUTINE with a normal
     # reading. Escalation only, no diagnosis; slight hand tremor,
     # shivering a little from cold and negated forms must not fire,

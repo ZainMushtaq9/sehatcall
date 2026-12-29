@@ -5804,3 +5804,204 @@ def test_pregnancy_mixed_language_and_movement_stopped_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_limb_nahi_pa_raha_forms_escalate():
+    # "nahi pa raha/rahi" (not able to) limb forms filed ROUTINE with
+    # a normal reading, although "utha nahi sakta" and "hil nahi raha"
+    # escalated. Able forms and not lifting a weight must not fire.
+    for text in ("haath utha nahi pa raha hai",
+                 "haath utha nahi pa rahi",
+                 "baazu utha nahi pa raha hoon",
+                 "bazu hila nahi pa raha",
+                 "tang utha nahi pa rahi",
+                 "taang hil nahi pa rahi hai",
+                 "taangein utha nahi pa raheen",
+                 "pair hila nahi pa raha",
+                 "haath hil nahi pa raha",
+                 "baazu hil nahi pa rahi",
+                 "ہاتھ اٹھا نہیں پا رہا",
+                 "بازو اٹھا نہیں پا رہی",
+                 "ٹانگ ہل نہیں پا رہی",
+                 "ٹانگیں اٹھا نہیں پا رہیں",
+                 "ہاتھ ہلا نہیں پا رہا"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("haath utha pa raha hoon",
+                 "baazu theek utha raha hoon",
+                 "taang hil rahi hai",
+                 "haath hila pa raha hoon",
+                 "wazan utha nahi pa raha",
+                 "box utha nahi pa raha",
+                 "ہاتھ اٹھا پا رہا ہوں",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
+
+
+def test_infant_not_feeding_pi_and_has_not_fed_forms_escalate():
+    # "pi" spelling, stopped/refusing and has-not-fed forms filed
+    # ROUTINE with a normal reading, although the "pee" spelling and
+    # "baby is not feeding" escalated. Feeding normally must not fire.
+    for text in ("bacha doodh nahi pi raha hai",
+                 "bachi doodh nahi pi rahi",
+                 "nawzaida bacha doodh nahi pi raha",
+                 "nawzaida bachi doodh nahi pi rahi hai",
+                 "bachay ne doodh peena band kar diya hai",
+                 "bachi ne doodh peena band kar diya",
+                 "bacha doodh peene se inkaar kar raha hai",
+                 "bachi doodh peene se inkaar kar rahi hai",
+                 "baby has not fed since morning",
+                 "newborn has not fed all day",
+                 "infant has not fed since last night",
+                 "baby has not been feeding today",
+                 "baby is too sleepy to feed",
+                 "newborn is too sleepy to feed",
+                 "بچی دودھ نہیں پی رہی",
+                 "نوزائیدہ بچی دودھ نہیں پی رہی ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("bacha doodh pi raha hai",
+                 "bachi doodh pee rahi hai",
+                 "baby fed well this morning",
+                 "newborn is feeding normally",
+                 "baby is awake and feeding",
+                 "بچہ دودھ پی رہا ہے",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
+
+
+def test_tongue_swelling_zabaan_jeebh_forms_escalate():
+    # "zabaan/zaban" spellings and the "jeebh" synonym for tongue
+    # filed ROUTINE with a normal reading, although "zuban sooj"
+    # escalated. Negated forms must not fire.
+    for text in ("zabaan sooj gayi hai",
+                 "zabaan sooji hui hai",
+                 "zaban sooj gayi",
+                 "jeebh sooj gayi hai",
+                 "jeebh sooji hui hai",
+                 "جیبھ سوج گئی ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("zabaan sooji nahi hai",
+                 "jeebh sooji nahi hai",
+                 "zabaan theek hai",
+                 "mild rash",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
+
+
+def test_mouth_cheek_swelling_forms_escalate():
+    # Mouth/cheek swelling filed ROUTINE with a normal reading,
+    # although lip/tongue/face swelling escalated. Negated forms
+    # and a mild rash must not fire.
+    for text in ("mouth swelling",
+                 "mouth is swelling",
+                 "mouth is swollen",
+                 "swollen mouth",
+                 "swelling of the mouth",
+                 "cheeks swelling",
+                 "cheeks are swollen",
+                 "swollen cheeks",
+                 "munh sooj gaya hai",
+                 "munh sooja hua hai",
+                 "mooh sooj gaya",
+                 "gaal sooj gaya hai",
+                 "gaal sooje hue hain",
+                 "منہ سوج گیا ہے",
+                 "گال سوج گیا ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("mouth is not swollen",
+                 "no mouth swelling",
+                 "munh sooja nahi hai",
+                 "gaal sooje nahi hain",
+                 "mild rash",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
+
+
+def test_neck_jaw_and_has_swollen_forms_escalate():
+    # Neck/jaw swelling and "has/have swollen" forms filed ROUTINE
+    # with a normal reading, although face/mouth swelling escalated.
+    # Negated forms and a mild rash must not fire.
+    for text in ("neck swelling",
+                 "neck is swollen",
+                 "swollen neck",
+                 "neck has swollen",
+                 "swelling in my neck",
+                 "jaw swelling",
+                 "jaw is swollen",
+                 "swollen jaw",
+                 "jaw has swollen",
+                 "lips have swollen",
+                 "tongue has swollen",
+                 "face has swollen",
+                 "mouth has swollen",
+                 "cheeks have swollen",
+                 "throat has swollen",
+                 "gardan sooj gayi hai",
+                 "gardan sooji hui hai",
+                 "jabda sooj gaya hai",
+                 "گردن سوج گئی ہے",
+                 "جبڑا سوج گیا ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("neck is not swollen",
+                 "no neck swelling",
+                 "jaw is not swollen",
+                 "gardan sooji nahi hai",
+                 "jabda sooja nahi hai",
+                 "mild rash",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
+
+
+def test_swelling_in_around_and_mein_soojan_forms_escalate():
+    # "Swelling in/around my ..." and Roman Urdu "X mein soojan"
+    # filed ROUTINE with a normal reading, although "swelling of
+    # my ..." escalated. Negated forms and a mild rash must not fire.
+    for text in ("swelling in my lips",
+                 "swelling in my tongue",
+                 "swelling in my face",
+                 "swelling in my throat",
+                 "swelling in my mouth",
+                 "swelling in my cheeks",
+                 "swelling in my jaw",
+                 "swelling around my lips",
+                 "swelling around my mouth",
+                 "swelling around my face",
+                 "swelling around my throat",
+                 "munh mein soojan hai",
+                 "gaal mein soojan hai",
+                 "hont mein soojan hai",
+                 "gardan mein soojan hai",
+                 "zuban mein soojan hai",
+                 "منہ میں سوجن ہے",
+                 "گردن میں سوجن ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("no swelling in my lips",
+                 "no swelling around my mouth",
+                 "munh mein soojan nahi hai",
+                 "gardan mein soojan nahi hai",
+                 "mild rash",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
