@@ -876,6 +876,37 @@ RED_FLAGS = {
                    "منہ میں سوجن","گال میں سوجن","ہونٹ میں سوجن",
                    "گردن میں سوجن","زبان میں سوجن","چہرے میں سوجن",
                    "گلہ میں سوجن","جبڑے میں سوجن",
+                   # Swelling that has started / is getting worse
+                   # and Roman Urdu "X par soojan aa gayi" /
+                   # "soojan badh rahi" filed ROUTINE although the
+                   # present-tense forms escalated; negated forms
+                   # ("lips have not started swelling", "honton par
+                   # soojan nahi aayi") must not fire.
+                   "lips have started swelling",
+                   "lip has started swelling",
+                   "tongue has started swelling",
+                   "face has started swelling",
+                   "throat has started swelling",
+                   "mouth has started swelling",
+                   "cheeks have started swelling",
+                   "neck has started swelling",
+                   "jaw has started swelling",
+                   "swelling has started in my lips",
+                   "swelling has started in my tongue",
+                   "swelling has started in my face",
+                   "swelling has started in my throat",
+                   "swelling has started in my mouth",
+                   "swelling is getting worse in my lips",
+                   "swelling is getting worse in my throat",
+                   "swelling is increasing in my lips",
+                   "swelling is increasing in my throat",
+                   "honton par soojan aa","hont par soojan aa",
+                   "chehre par soojan aa","munh par soojan aa",
+                   "gaal par soojan aa","gardan par soojan aa",
+                   "gale mein soojan badh","munh mein soojan badh",
+                   "chehre par soojan badh","honton par soojan badh",
+                   "ہونٹوں پر سوجن آ","چہرے پر سوجن آ",
+                   "منہ پر سوجن آ","گلہ میں سوجن بڑھ",
                    "nigal nahi sakta","nigal nahi sakti",
                    "گلہ سوج","ہونٹ سوج","زبان سوج","چہرہ سوج","گلہ بند",
                    "جیبھ سوج","منہ سوج","گال سوج","گردن سوج","جبڑا سوج"],

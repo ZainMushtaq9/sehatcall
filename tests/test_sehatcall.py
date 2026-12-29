@@ -6005,3 +6005,36 @@ def test_swelling_in_around_and_mein_soojan_forms_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_swelling_started_getting_worse_forms_escalate():
+    # Swelling that has started / is getting worse and Roman Urdu
+    # "X par soojan aa gayi" / "soojan badh rahi" filed ROUTINE with
+    # a normal reading, although the present-tense forms escalated.
+    # Negated forms and a mild rash must not fire.
+    for text in ("my lips have started swelling",
+                 "my tongue has started swelling",
+                 "my face has started swelling",
+                 "my throat has started swelling",
+                 "swelling has started in my lips",
+                 "swelling has started in my throat",
+                 "swelling is getting worse in my lips",
+                 "swelling is increasing in my throat",
+                 "honton par soojan aa gayi hai",
+                 "chehre par soojan aa gayi hai",
+                 "munh par soojan aa gayi hai",
+                 "gale mein soojan badh rahi hai",
+                 "ہونٹوں پر سوجن آ گئی ہے",
+                 "چہرے پر سوجن آ گئی ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("my lips have not started swelling",
+                 "no swelling has started in my lips",
+                 "honton par soojan nahi aayi",
+                 "gale mein soojan nahi badh rahi",
+                 "mild rash",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
