@@ -921,6 +921,29 @@ RED_FLAGS = {
                    "throat feels tight","throat tightness",
                    "tight throat","gala tang","gale mein tangi",
                    "گلہ تنگ","گلہ میں تنگی",
+                   # "Puffy / puffing up" and Roman Urdu "X phool
+                   # gaya" (site has swollen up) filed ROUTINE
+                   # although "X is swollen" escalated; negated
+                   # forms ("lips are not puffy", "chehra phool
+                   # nahi gaya") and a non-airway site ("ankle is
+                   # puffy") must not fire. Site-specific only.
+                   "lips are puffy","lip is puffy","puffy lips",
+                   "puffy lip","face is puffy","puffy face",
+                   "tongue is puffy","puffy tongue",
+                   "cheeks are puffy","cheek is puffy",
+                   "puffy cheeks","puffy cheek","mouth is puffy",
+                   "puffy mouth","throat is puffy","puffy throat",
+                   "neck is puffy","jaw is puffy",
+                   "face is puffing up","lips are puffing up",
+                   "cheeks are puffing up","tongue is puffing up",
+                   "lips puffed up","lip puffed up",
+                   "face puffed up","tongue puffed up",
+                   "cheeks puffed up","mouth puffed up",
+                   "chehra phool","hont phool","honth phool",
+                   "munh phool","gaal phool","zuban phool",
+                   "gala phool","gardan phool",
+                   "چہرہ پھول","ہونٹ پھول","منہ پھول","گال پھول",
+                   "زبان پھول","گلہ پھول",
                    "nigal nahi sakta","nigal nahi sakti",
                    "گلہ سوج","ہونٹ سوج","زبان سوج","چہرہ سوج","گلہ بند",
                    "جیبھ سوج","منہ سوج","گال سوج","گردن سوج","جبڑا سوج"],

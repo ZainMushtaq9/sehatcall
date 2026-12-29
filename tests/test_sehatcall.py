@@ -6069,3 +6069,38 @@ def test_feels_swollen_and_throat_tightness_forms_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_puffy_and_phool_swelling_forms_escalate():
+    # "Puffy / puffing up" and Roman Urdu "X phool gaya" filed
+    # ROUTINE with a normal reading, although "X is swollen"
+    # escalated. Negated forms, a mild rash, and a non-airway
+    # site must not fire.
+    for text in ("my lips are puffy",
+                 "my face is puffy",
+                 "puffy lips",
+                 "puffy face",
+                 "my tongue is puffy",
+                 "my cheeks are puffy",
+                 "my face is puffing up",
+                 "lips puffed up",
+                 "face puffed up",
+                 "chehra phool gaya hai",
+                 "hont phool gaye hain",
+                 "munh phool gaya hai",
+                 "gaal phool gaye hain",
+                 "چہرہ پھول گیا ہے",
+                 "ہونٹ پھول گئے ہیں"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("my lips are not puffy",
+                 "no puffy lips",
+                 "chehra phool nahi gaya",
+                 "hont phool nahi gaye",
+                 "my ankle is puffy",
+                 "mild rash",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
