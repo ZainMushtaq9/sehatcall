@@ -907,6 +907,20 @@ RED_FLAGS = {
                    "chehre par soojan badh","honton par soojan badh",
                    "ہونٹوں پر سوجن آ","چہرے پر سوجن آ",
                    "منہ پر سوجن آ","گلہ میں سوجن بڑھ",
+                   # "X feels swollen" and throat-tightness forms
+                   # filed ROUTINE although "X is swollen" escalated;
+                   # negated forms ("tongue does not feel swollen",
+                   # "no throat tightness") must not fire. Site-
+                   # specific, so an ankle that feels swollen does
+                   # not read as an airway sign.
+                   "tongue feels swollen","lips feel swollen",
+                   "lip feels swollen","face feels swollen",
+                   "throat feels swollen","mouth feels swollen",
+                   "cheek feels swollen","cheeks feel swollen",
+                   "neck feels swollen","jaw feels swollen",
+                   "throat feels tight","throat tightness",
+                   "tight throat","gala tang","gale mein tangi",
+                   "گلہ تنگ","گلہ میں تنگی",
                    "nigal nahi sakta","nigal nahi sakti",
                    "گلہ سوج","ہونٹ سوج","زبان سوج","چہرہ سوج","گلہ بند",
                    "جیبھ سوج","منہ سوج","گال سوج","گردن سوج","جبڑا سوج"],

@@ -6038,3 +6038,34 @@ def test_swelling_started_getting_worse_forms_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_feels_swollen_and_throat_tightness_forms_escalate():
+    # "X feels swollen" and throat-tightness forms filed ROUTINE with
+    # a normal reading, although "X is swollen" escalated. Negated
+    # forms, a mild rash, and a non-airway site must not fire.
+    for text in ("my tongue feels swollen",
+                 "my lips feel swollen",
+                 "my face feels swollen",
+                 "my throat feels swollen",
+                 "my mouth feels swollen",
+                 "my cheeks feel swollen",
+                 "my neck feels swollen",
+                 "my jaw feels swollen",
+                 "my throat feels tight",
+                 "throat tightness",
+                 "gala tang ho raha hai",
+                 "gale mein tangi hai",
+                 "گلہ تنگ ہو رہا ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("my tongue does not feel swollen",
+                 "my lips do not feel swollen",
+                 "no throat tightness",
+                 "my ankle feels swollen",
+                 "mild rash",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
