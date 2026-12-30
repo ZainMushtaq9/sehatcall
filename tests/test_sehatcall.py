@@ -6144,3 +6144,35 @@ def test_enlarged_and_airway_narrowing_forms_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_blocked_airway_and_saliva_forms_escalate():
+    # Blocked-airway / cannot-swallow-saliva wordings filed ROUTINE
+    # with a normal reading, although "airway is closing" and
+    # "cannot swallow my saliva" escalated. Negated forms and a
+    # mild rash must not fire.
+    for text in ("my airway is blocked",
+                 "airway blockage",
+                 "my throat is blocked",
+                 "throat blockage",
+                 "saliva is dripping from my mouth",
+                 "drool is dripping from my mouth",
+                 "thook nigla nahi ja raha hai",
+                 "thook bahar gir raha hai",
+                 "saans ki naali band lag rahi hai",
+                 "gala band lag raha hai",
+                 "سانس کی نالی بند لگ رہی ہے",
+                 "تھوک نگلا نہیں جا رہا"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("no airway blockage",
+                 "my airway is not blocked",
+                 "my throat is not blocked",
+                 "saliva is not dripping",
+                 "thook nigla ja raha hai",
+                 "mild rash",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

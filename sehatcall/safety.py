@@ -981,6 +981,22 @@ RED_FLAGS = {
                    "munh bada ho","gaal bare ho",
                    "زبان بڑی ہو","ہونٹ بڑے ہو","چہرہ بڑا ہو",
                    "nigal nahi sakta","nigal nahi sakti",
+                   # Blocked-airway / cannot-swallow-saliva wordings
+                   # filed ROUTINE although "airway is closing" and
+                   # "cannot swallow my saliva" escalated; negated
+                   # forms ("no airway blockage", "airway is not
+                   # blocked", "saliva is not dripping") must not
+                   # fire. Escalation only, no diagnosis.
+                   "airway is blocked","airway blocked",
+                   "airway blockage","throat is blocked",
+                   "throat blocked","throat blockage",
+                   "saliva is dripping","saliva dripping",
+                   "drool is dripping","saliva is flowing out",
+                   "thook nigla nahi ja raha",
+                   "thook bahar gir raha","thook beh raha",
+                   "saans ki naali band","sans ki naali band",
+                   "gala band lag raha","gala band lag rahi",
+                   "سانس کی نالی بند","تھوک نگلا نہیں جا رہا",
                    "گلہ سوج","ہونٹ سوج","زبان سوج","چہرہ سوج","گلہ بند",
                    "جیبھ سوج","منہ سوج","گال سوج","گردن سوج","جبڑا سوج"],
     # Poisoning / medicine overdose filed ROUTINE with a normal
