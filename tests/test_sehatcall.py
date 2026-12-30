@@ -6104,3 +6104,43 @@ def test_puffy_and_phool_swelling_forms_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_enlarged_and_airway_narrowing_forms_escalate():
+    # "Enlarged / getting bigger" for an airway site and
+    # throat/airway narrowing filed ROUTINE with a normal
+    # reading, although "X is swollen" escalated. Negated
+    # forms, a mild rash, and a non-airway site must not fire.
+    for text in ("my tongue is enlarged",
+                 "enlarged tongue",
+                 "my lips are enlarged",
+                 "my face is enlarged",
+                 "my tongue is getting bigger",
+                 "my lips are getting bigger",
+                 "my face is getting bigger",
+                 "my tongue is too big for my mouth",
+                 "my throat is narrowing",
+                 "throat narrowing",
+                 "my airway is narrowing",
+                 "airway is closing",
+                 "zuban badi ho gayi hai",
+                 "hont bare ho gaye hain",
+                 "chehra bada ho gaya hai",
+                 "زبان بڑی ہو گئی ہے",
+                 "ہونٹ بڑے ہو گئے ہیں"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("my tongue is not enlarged",
+                 "no enlarged tongue",
+                 "my lips are not getting bigger",
+                 "my throat is not narrowing",
+                 "no airway narrowing",
+                 "zuban badi nahi hui",
+                 "hont bare nahi hue",
+                 "my ankle is enlarged",
+                 "mild rash",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
