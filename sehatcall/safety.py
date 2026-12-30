@@ -3218,6 +3218,30 @@ RED_FLAGS = {
                    "acting strange suddenly","suddenly acting strange",
                    "suddenly not himself","suddenly not herself",
                    "achanak ajeeb bartao","اچانک عجیب برتاؤ"],
+    # Oral tingling/itching, stridor/noisy breathing and sudden
+    # hoarse/muffled voice filed ROUTINE with a normal reading,
+    # although lip/tongue swelling and throat tightness escalated.
+    # Escalation only, no diagnosis; negated forms, an itchy arm
+    # and a mild rash must not fire, so the airway site or sudden
+    # voice wording is stated, not bare "tingling"/"itching".
+    "oral_tingling_itching_or_noisy_breathing": [
+                   "lips are tingling","lips tingling",
+                   "tingling in my lips","tongue is tingling",
+                   "tongue tingling","tingling in my tongue",
+                   "mouth is tingling","tingling in my mouth",
+                   "throat is itching","itching in my throat",
+                   "mouth is itching","itching in my mouth",
+                   "lips are itching","tongue is itching",
+                   "honton mein jhanjhanahat","zuban mein jhanjhanahat",
+                   "munh mein khujli","gale mein khujli",
+                   "honton par khujli",
+                   "stridor","noisy breathing","breathing is noisy",
+                   "whistling sound when breathing",
+                   "suddenly hoarse","voice suddenly became hoarse",
+                   "sudden hoarseness","voice suddenly muffled",
+                   "suddenly muffled",
+                   "ہونٹوں میں جھنجھناہٹ","زبان میں جھنجھناہٹ",
+                   "منہ میں کھجلی","گلہ میں کھجلی"],
     "emergency_help_requested": ["call an ambulance","call ambulance",
                    "send an ambulance","need an ambulance",
                    "ambulance bulao","ambulance bhejo","ambulance bhej dein",

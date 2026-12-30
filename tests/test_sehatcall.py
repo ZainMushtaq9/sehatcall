@@ -6176,3 +6176,53 @@ def test_blocked_airway_and_saliva_forms_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_oral_tingling_itching_and_noisy_breathing_escalate():
+    # Oral tingling/itching, stridor/noisy breathing and sudden
+    # hoarse/muffled voice filed ROUTINE with a normal reading,
+    # although lip/tongue swelling escalated. Negated forms, a
+    # non-airway site and a mild rash must not fire.
+    for text in ("my lips are tingling",
+                 "tingling in my lips",
+                 "my tongue is tingling",
+                 "tingling in my tongue",
+                 "my mouth is tingling",
+                 "my throat is itching",
+                 "itching in my throat",
+                 "my mouth is itching",
+                 "my lips are itching",
+                 "honton mein jhanjhanahat hai",
+                 "zuban mein jhanjhanahat hai",
+                 "munh mein khujli ho rahi hai",
+                 "gale mein khujli ho rahi hai",
+                 "ہونٹوں میں جھنجھناہٹ ہے",
+                 "منہ میں کھجلی ہو رہی ہے",
+                 "stridor",
+                 "noisy breathing",
+                 "my breathing is noisy",
+                 "whistling sound when breathing",
+                 "suddenly hoarse",
+                 "my voice suddenly became hoarse",
+                 "sudden hoarseness",
+                 "my voice is suddenly muffled"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("my lips are not tingling",
+                 "no tingling in my lips",
+                 "my tongue is not tingling",
+                 "no itching in my throat",
+                 "my mouth is not itching",
+                 "honton mein jhanjhanahat nahi hai",
+                 "munh mein khujli nahi ho rahi",
+                 "no noisy breathing",
+                 "my breathing is not noisy",
+                 "my voice is not suddenly muffled",
+                 "my ankle is tingling",
+                 "itchy arm",
+                 "mild rash",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
