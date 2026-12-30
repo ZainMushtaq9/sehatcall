@@ -1898,7 +1898,31 @@ RED_FLAGS = {
                    # Blue-face Roman Urdu filed ROUTINE while
                    # "face turning blue" escalated; negated
                    # "chehra neela nahi hai" must not fire.
-                   "chehra neela","chehra neeli","چہرہ نیلا"],
+                   "chehra neela","chehra neeli","چہرہ نیلا",
+                   # Adjective-first blue nails/fingertips and
+                   # blue/grey skin, lips or face filed ROUTINE
+                   # while "fingernails are blue" escalated.
+                   # Site-specific, so blue lipstick/clothing or
+                   # a blue bruise does not fire; negated forms
+                   # ("no blue fingernails", "naakhun neelay
+                   # nahi hue") must not fire.
+                   "blue fingernails","blue fingertips","blue nails",
+                   "skin looks blue","skin turning blue",
+                   "skin is turning blue","skin turned blue",
+                   "skin looks grey","skin turning grey",
+                   "skin is turning grey","skin turned grey",
+                   "skin looks gray","skin turning gray",
+                   "skin is turning gray","skin turned gray",
+                   "lips are grey","lips turning grey",
+                   "lips turned grey","grey lips",
+                   "lips are gray","lips turning gray",
+                   "lips turned gray","gray lips",
+                   "face looks grey","face turning grey",
+                   "face turned grey","face looks gray",
+                   "face turning gray","face turned gray",
+                   "naakhun neelay","naakhun neele","nakhun neelay",
+                   "jild neeli","hont surmai","chehra surmai",
+                   "ناخن نیلے","جلد نیلی","ہونٹ سرمئی","چہرہ سرمئی"],
     # Bloody diarrhoea filed ROUTINE with a normal reading (blood in
     # stool was covered, the diarrhoea wording was not). Escalation
     # only, no diagnosis; negated forms ("no bloody diarrhoea",

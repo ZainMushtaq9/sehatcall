@@ -6261,3 +6261,46 @@ def test_oral_numbness_sunn_pan_forms_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_blue_grey_skin_nails_forms_escalate():
+    # Adjective-first blue nails/fingertips and blue/grey skin, lips
+    # or face filed ROUTINE with a normal reading, although
+    # "fingernails are blue" escalated. Negated forms, blue
+    # lipstick/clothing, a blue bruise and a mild rash must not fire.
+    for text in ("blue fingernails",
+                 "blue fingertips",
+                 "blue nails",
+                 "my skin looks blue",
+                 "skin turning blue",
+                 "my skin is turning grey",
+                 "skin turned grey",
+                 "my lips are grey",
+                 "lips turning grey",
+                 "grey lips",
+                 "my face looks grey",
+                 "face turning gray",
+                 "naakhun neelay ho gaye hain",
+                 "jild neeli ho gayi hai",
+                 "hont surmai ho gaye hain",
+                 "ناخن نیلے ہو گئے ہیں",
+                 "جلد نیلی ہو گئی ہے",
+                 "ہونٹ سرمئی ہو گئے ہیں"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("no blue fingernails",
+                 "fingernails are not blue",
+                 "my skin is not turning grey",
+                 "lips are not grey",
+                 "no grey lips",
+                 "naakhun neelay nahi hue",
+                 "ناخن نیلے نہیں ہوئے",
+                 "blue lipstick",
+                 "wearing a blue shirt",
+                 "blue bruise on my arm",
+                 "mild rash",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
