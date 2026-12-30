@@ -6226,3 +6226,38 @@ def test_oral_tingling_itching_and_noisy_breathing_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_oral_numbness_sunn_pan_forms_escalate():
+    # Oral numbness in Roman Urdu / Urdu script (sunn pan, plural
+    # "hont sunn ho gaye") filed ROUTINE with a normal reading,
+    # although English lip/tongue numbness escalated. Negated
+    # forms, a non-airway site and a mild rash must not fire.
+    for text in ("honton mein sunn pan hai",
+                 "honton par sunn pan hai",
+                 "hont sunn ho gaye hain",
+                 "munh mein sunn pan hai",
+                 "zuban mein sunn pan hai",
+                 "gale mein sunn pan hai",
+                 "chehre par sunn pan hai",
+                 "ہونٹ سن ہو گئے ہیں",
+                 "زبان سن ہو گئی ہے",
+                 "منہ سن ہو گیا ہے",
+                 "ہونٹوں میں سن پن ہے",
+                 "منہ میں سن پن ہے",
+                 "گلہ سن ہو گیا ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("honton mein sunn pan nahi hai",
+                 "munh sunn nahi hua",
+                 "ہونٹ سن نہیں ہوئے",
+                 "ہونٹوں میں سن پن نہیں ہے",
+                 "pair mein sunn pan hai",
+                 "my lips are not numb",
+                 "no numbness in my lips",
+                 "mild rash",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

@@ -3242,6 +3242,21 @@ RED_FLAGS = {
                    "suddenly muffled",
                    "ہونٹوں میں جھنجھناہٹ","زبان میں جھنجھناہٹ",
                    "منہ میں کھجلی","گلہ میں کھجلی"],
+    # Oral numbness in Roman Urdu / Urdu script (sunn pan, plural
+    # "hont sunn ho gaye") filed ROUTINE with a normal reading,
+    # although English lip/tongue numbness and singular "munh sunn
+    # ho gaya" escalated. Escalation only, no diagnosis; negated
+    # forms and a non-airway site ("pair mein sunn pan") must not
+    # fire, so the airway site is stated, not bare "sunn pan".
+    "oral_numbness_sunn_pan": [
+                   "honton mein sunn pan","honton par sunn pan",
+                   "hont sunn ho gaye","honton sunn",
+                   "munh mein sunn pan","zuban mein sunn pan",
+                   "gale mein sunn pan","gala mein sunn pan",
+                   "chehre par sunn pan","chehre mein sunn pan",
+                   "ہونٹ سن","زبان سن","منہ سن","گلہ سن",
+                   "ہونٹوں میں سن پن","منہ میں سن پن",
+                   "زبان میں سن پن","چہرے پر سن پن"],
     "emergency_help_requested": ["call an ambulance","call ambulance",
                    "send an ambulance","need an ambulance",
                    "ambulance bulao","ambulance bhejo","ambulance bhej dein",
