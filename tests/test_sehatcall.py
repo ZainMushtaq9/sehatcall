@@ -6377,3 +6377,40 @@ def test_ashen_cold_damp_skin_forms_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_waxy_bloodless_colour_drained_forms_escalate():
+    # Waxy / bloodless skin or face and colour-drained forms filed
+    # ROUTINE with a normal reading, although "clammy skin" and
+    # suddenly-pale forms escalated. Negated forms, a waxing
+    # appointment and a mild rash must not fire.
+    for text in ("waxy skin",
+                 "my skin looks waxy",
+                 "my face looks waxy",
+                 "bloodless face",
+                 "my face is bloodless",
+                 "my lips are bloodless",
+                 "face drained of colour",
+                 "face drained of color",
+                 "my colour has drained",
+                 "chehre ka rang ur gaya hai",
+                 "rang bilkul ur gaya hai",
+                 "jild mom jaisi lag rahi hai",
+                 "چہرے کا رنگ اڑ گیا ہے",
+                 "جلد موم جیسی لگ رہی ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("my skin is not waxy",
+                 "no waxy skin",
+                 "no bloodless face",
+                 "my face is not bloodless",
+                 "face is not drained of colour",
+                 "chehre ka rang nahi ura",
+                 "چہرے کا رنگ نہیں اڑا",
+                 "waxing appointment for my skin",
+                 "mild rash",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

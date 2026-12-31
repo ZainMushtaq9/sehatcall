@@ -1496,7 +1496,26 @@ RED_FLAGS = {
                    "face has turned gray",
                    "jild thandi aur paseenay wali",
                    "thandi chipchipi jild",
-                   "جلد ٹھنڈی اور پسینے والی","ٹھنڈی چپچپی جلد"],
+                   "جلد ٹھنڈی اور پسینے والی","ٹھنڈی چپچپی جلد",
+                   # Waxy / bloodless skin or face and colour-drained
+                   # forms filed ROUTINE while "clammy skin" and
+                   # suddenly-pale forms escalated. Site/combined
+                   # wording is stated, so a waxing appointment and
+                   # negated forms ("face is not drained of colour",
+                   # "chehre ka rang nahi ura") must not fire.
+                   "waxy skin","skin looks waxy","skin is waxy",
+                   "waxy face","face looks waxy","face is waxy",
+                   "bloodless face","face is bloodless",
+                   "bloodless lips","lips are bloodless",
+                   "drained of colour","drained of color",
+                   "colour drained from my face",
+                   "color drained from my face",
+                   "colour has drained","color has drained",
+                   "chehre ka rang ur gaya","chehre ka rang ud gaya",
+                   "rang bilkul ur gaya","rang bilkul ud gaya",
+                   "jild mom jaisi","chehra mom jaisa",
+                   "چہرے کا رنگ اڑ گیا","رنگ بالکل اڑ گیا",
+                   "جلد موم جیسی","چہرہ موم جیسا"],
     # Palpitations / racing or pounding heartbeat filed ROUTINE with
     # a normal reading. Escalation only, no diagnosis; negated forms
     # ("no palpitations", "dil ki dhadkan tez nahi hai") and a heart
