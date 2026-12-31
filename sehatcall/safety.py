@@ -998,7 +998,42 @@ RED_FLAGS = {
                    "gala band lag raha","gala band lag rahi",
                    "سانس کی نالی بند","تھوک نگلا نہیں جا رہا",
                    "گلہ سوج","ہونٹ سوج","زبان سوج","چہرہ سوج","گلہ بند",
-                   "جیبھ سوج","منہ سوج","گال سوج","گردن سوج","جبڑا سوج"],
+                   "جیبھ سوج","منہ سوج","گال سوج","گردن سوج","جبڑا سوج",
+                   # Adverb/whole-site swelling and unable-to-swallow
+                   # forms filed ROUTINE although "tongue is swollen"
+                   # and "cannot swallow" escalated: "tongue is
+                   # suddenly swollen", "swelling of my whole face",
+                   # "unable to swallow water". Site-specific, so a
+                   # suddenly swollen ankle does not fire; negated
+                   # forms ("tongue is not suddenly swollen", "not
+                   # unable to swallow") must not fire.
+                   "tongue is suddenly swollen",
+                   "lips are suddenly swollen",
+                   "lip is suddenly swollen",
+                   "face is suddenly swollen",
+                   "throat is suddenly swollen",
+                   "mouth is suddenly swollen",
+                   "cheeks are suddenly swollen",
+                   "cheek is suddenly swollen",
+                   "neck is suddenly swollen",
+                   "jaw is suddenly swollen",
+                   "swelling of my whole face",
+                   "swelling of the whole face",
+                   "swelling of whole face",
+                   "whole face has swollen",
+                   "unable to swallow","not able to swallow",
+                   "zuban achanak sooj","zabaan achanak sooj",
+                   "jeebh achanak sooj","hont achanak sooj",
+                   "honth achanak sooj","chehra achanak sooj",
+                   "gala achanak sooj","munh achanak sooj",
+                   "paani nahi nigal sakta",
+                   "paani nahi nigal sakti",
+                   "pani nahi nigal sakta",
+                   "pani nahi nigal sakti",
+                   "زبان اچانک سوج","چہرہ اچانک سوج",
+                   "ہونٹ اچانک سوج","گلہ اچانک سوج",
+                   "منہ اچانک سوج","پانی نگل نہیں سکتا",
+                   "پانی نگل نہیں سکتی"],
     # Poisoning / medicine overdose filed ROUTINE with a normal
     # reading. Escalation only, no treatment advice; negated forms
     # ("did not take too many tablets", "zehar nahi khaya") and food

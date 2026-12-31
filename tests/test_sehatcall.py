@@ -6414,3 +6414,40 @@ def test_waxy_bloodless_colour_drained_forms_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_suddenly_swollen_airway_and_unable_to_swallow_escalate():
+    # Adverb/whole-site swelling and unable-to-swallow forms filed
+    # ROUTINE with a normal reading, although "tongue is swollen"
+    # and "cannot swallow" escalated. Negated forms, a suddenly
+    # swollen ankle (non-airway site) and a mild rash must not fire.
+    for text in ("my tongue is suddenly swollen",
+                 "my lips are suddenly swollen",
+                 "my face is suddenly swollen",
+                 "my throat is suddenly swollen",
+                 "swelling of my whole face",
+                 "my whole face has swollen",
+                 "I am suddenly unable to swallow water",
+                 "not able to swallow saliva",
+                 "zuban achanak sooj gayi hai",
+                 "chehra achanak sooj gaya hai",
+                 "hont achanak sooj gaye hain",
+                 "paani nahi nigal sakta",
+                 "زبان اچانک سوج گئی ہے",
+                 "چہرہ اچانک سوج گیا ہے",
+                 "پانی نگل نہیں سکتا"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("my tongue is not suddenly swollen",
+                 "no swelling of my whole face",
+                 "I am not unable to swallow water",
+                 "zuban achanak sooj nahi gayi",
+                 "زبان اچانک سوج نہیں گئی",
+                 "my ankle is suddenly swollen",
+                 "able to swallow water",
+                 "mild rash",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
