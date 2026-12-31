@@ -6344,3 +6344,36 @@ def test_suddenly_pale_mottled_skin_forms_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_ashen_cold_damp_skin_forms_escalate():
+    # Ashen face / cold-damp or grey-and-clammy skin filed ROUTINE
+    # with a normal reading, although "clammy skin" escalated.
+    # Negated forms and a mild rash must not fire.
+    for text in ("ashen face",
+                 "my face looks ashen",
+                 "my face is ashen",
+                 "skin feels cold and damp",
+                 "cold damp skin",
+                 "my skin is cold and sweaty",
+                 "skin is grey and clammy",
+                 "face has turned grey",
+                 "jild thandi aur paseenay wali hai",
+                 "thandi chipchipi jild hai",
+                 "جلد ٹھنڈی اور پسینے والی ہے",
+                 "ٹھنڈی چپچپی جلد ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("no ashen face",
+                 "my face is not ashen",
+                 "skin is not cold and damp",
+                 "no cold damp skin",
+                 "skin is not grey and clammy",
+                 "jild thandi aur paseenay wali nahi hai",
+                 "جلد ٹھنڈی اور پسینے والی نہیں ہے",
+                 "mild rash",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

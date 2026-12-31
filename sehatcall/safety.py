@@ -1482,7 +1482,21 @@ RED_FLAGS = {
                    "hont safed par gaye","hont safed pad gaye",
                    "jild thandi aur chipchipi",
                    "چہرہ پیلا پڑ گیا","رنگ پیلا پڑ گیا",
-                   "ہونٹ سفید پڑ گئے","جلد ٹھنڈی اور چپچپی"],
+                   "ہونٹ سفید پڑ گئے","جلد ٹھنڈی اور چپچپی",
+                   # Ashen face / cold-damp or grey-and-clammy skin
+                   # forms filed ROUTINE while "clammy skin"
+                   # escalated. Combined wording is stated, so
+                   # negated forms ("no ashen face", "skin is not
+                   # cold and damp") must not fire.
+                   "ashen face","face looks ashen","face is ashen",
+                   "skin looks ashen","ashen skin","turned ashen",
+                   "gone ashen","cold and damp","cold damp skin",
+                   "cold and sweaty","grey and clammy",
+                   "gray and clammy","face has turned grey",
+                   "face has turned gray",
+                   "jild thandi aur paseenay wali",
+                   "thandi chipchipi jild",
+                   "جلد ٹھنڈی اور پسینے والی","ٹھنڈی چپچپی جلد"],
     # Palpitations / racing or pounding heartbeat filed ROUTINE with
     # a normal reading. Escalation only, no diagnosis; negated forms
     # ("no palpitations", "dil ki dhadkan tez nahi hai") and a heart
