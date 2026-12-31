@@ -6304,3 +6304,43 @@ def test_blue_grey_skin_nails_forms_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_suddenly_pale_mottled_skin_forms_escalate():
+    # Suddenly pale / pale-and-clammy / mottled skin, face or lips
+    # gone white, and Roman Urdu / Urdu-script pale forms filed
+    # ROUTINE with a normal reading, although "clammy skin"
+    # escalated. Negated forms, a bit pale, ordinary sweating in
+    # heat and a mild rash must not fire.
+    for text in ("my skin is pale and clammy",
+                 "suddenly pale",
+                 "I have suddenly gone pale",
+                 "my face went white",
+                 "face has gone white",
+                 "my lips have gone white",
+                 "mottled skin",
+                 "my skin is mottled",
+                 "skin looks mottled",
+                 "chehra peela par gaya hai",
+                 "rang peela par gaya hai",
+                 "hont safed par gaye hain",
+                 "jild thandi aur chipchipi hai",
+                 "چہرہ پیلا پڑ گیا ہے",
+                 "ہونٹ سفید پڑ گئے ہیں",
+                 "جلد ٹھنڈی اور چپچپی ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("my skin is not pale and clammy",
+                 "I am not suddenly pale",
+                 "my face has not gone white",
+                 "no mottled skin",
+                 "chehra peela nahi para",
+                 "چہرہ پیلا نہیں پڑا",
+                 "my skin is a bit pale",
+                 "sweating in the heat",
+                 "mild rash",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text

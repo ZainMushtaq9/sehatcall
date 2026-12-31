@@ -1464,7 +1464,25 @@ RED_FLAGS = {
                    "clammy skin","skin is clammy","skin feels clammy",
                    "cold and clammy","thanda paseena","paseena thanda",
                    "thanda pasina","pasina thanda",
-                   "ٹھنڈا پسینہ"],
+                   "ٹھنڈا پسینہ",
+                   # Suddenly pale / pale-and-clammy / mottled skin
+                   # and face-gone-white forms filed ROUTINE while
+                   # "clammy skin" escalated. Sudden/combined wording
+                   # is stated, so a bit pale, ordinary sweating, or
+                   # negated forms ("not suddenly pale", "chehra
+                   # peela nahi para") must not fire.
+                   "pale and clammy","suddenly pale",
+                   "suddenly gone pale","face went white",
+                   "face has gone white","face gone white",
+                   "lips have gone white","lips gone white",
+                   "mottled skin","skin is mottled",
+                   "skin looks mottled","skin has gone mottled",
+                   "chehra peela par gaya","chehra peela pad gaya",
+                   "rang peela par gaya","rang peela pad gaya",
+                   "hont safed par gaye","hont safed pad gaye",
+                   "jild thandi aur chipchipi",
+                   "چہرہ پیلا پڑ گیا","رنگ پیلا پڑ گیا",
+                   "ہونٹ سفید پڑ گئے","جلد ٹھنڈی اور چپچپی"],
     # Palpitations / racing or pounding heartbeat filed ROUTINE with
     # a normal reading. Escalation only, no diagnosis; negated forms
     # ("no palpitations", "dil ki dhadkan tez nahi hai") and a heart
