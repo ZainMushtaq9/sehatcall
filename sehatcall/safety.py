@@ -3306,7 +3306,24 @@ RED_FLAGS = {
                    "cannot control saliva","drool coming out of my mouth",
                    "munh se raal gir","munh se laar gir",
                    "raal tapak rahi","laar tapak rahi",
-                   "منہ سے رال گر","منہ سے لعاب گر","رال ٹپک رہی"],
+                   "منہ سے رال گر","منہ سے لعاب گر","رال ٹپک رہی",
+                   # Uncontrolled / cannot-stop drooling and saliva
+                   # flowing (beh rahi) forms filed ROUTINE, although
+                   # sudden drooling and cannot-control-saliva
+                   # escalated. Uncontrolled/cannot-stop/flowing
+                   # wording is stated, not bare "drooling", so a baby
+                   # drooling normally and negated forms do not fire.
+                   "drooling uncontrollably","uncontrolled drooling",
+                   "cannot stop drooling","can't stop drooling",
+                   "can not stop drooling",
+                   "saliva flowing from","saliva is flowing from",
+                   "drool flowing from","drool is flowing from",
+                   "saliva flowing out","drool flowing out",
+                   "drooling and cannot close",
+                   "drooling and can't close",
+                   "raal beh rahi","laar beh rahi",
+                   "raal beh raha","laar beh raha",
+                   "منہ سے رال بہہ","رال بہہ رہی","لعاب بہہ رہا"],
     # Sudden altered mental state in plain English filed ROUTINE
     # with a normal reading, although sudden confusion and Roman
     # Urdu not-recognising-people escalated. Escalation only, no

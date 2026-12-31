@@ -6451,3 +6451,38 @@ def test_suddenly_swollen_airway_and_unable_to_swallow_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_uncontrolled_drooling_saliva_flowing_forms_escalate():
+    # Uncontrolled / cannot-stop drooling and saliva-flowing
+    # (raal beh rahi) forms filed ROUTINE with a normal reading,
+    # although sudden drooling and cannot-control-saliva escalated.
+    # Negated forms, a baby drooling normally and a mild rash must
+    # not fire.
+    for text in ("I am drooling uncontrollably",
+                 "uncontrolled drooling",
+                 "I cannot stop drooling",
+                 "can't stop drooling",
+                 "saliva is flowing from my mouth",
+                 "saliva flowing out of my mouth",
+                 "drool is flowing from my mouth",
+                 "I am drooling and cannot close my mouth",
+                 "munh se raal beh rahi hai",
+                 "munh se laar beh rahi hai",
+                 "منہ سے رال بہہ رہی ہے",
+                 "رال بہہ رہی ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("I am not drooling uncontrollably",
+                 "no uncontrolled drooling",
+                 "I can stop drooling",
+                 "saliva is not flowing from my mouth",
+                 "munh se raal nahi beh rahi",
+                 "منہ سے رال نہیں بہہ رہی",
+                 "baby is drooling normally",
+                 "mild rash",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
