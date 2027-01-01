@@ -2746,7 +2746,25 @@ RED_FLAGS = {
                    "بازو ہل نہیں پا رہا","ٹانگ ہل نہیں پا رہی",
                    "ٹانگیں ہل نہیں پا رہیں",
                    "ہاتھ ہلا نہیں پا رہا","بازو ہلا نہیں پا رہا",
-                   "ٹانگ ہلا نہیں پا رہی"],
+                   "ٹانگ ہلا نہیں پا رہی",
+                   # "achanak" (suddenly) between the limb and
+                   # "hil nahi raha/rahi", and English limb-
+                   # "suddenly numb", filed ROUTINE although the
+                   # same forms without "achanak" / "went numb"
+                   # escalated. A named limb is stated, so a limb
+                   # moving again and negated numbness do not fire.
+                   "haath achanak hil nahi raha",
+                   "baazu achanak hil nahi raha",
+                   "bazu achanak hil nahi raha",
+                   "tang achanak hil nahi rahi",
+                   "taang achanak hil nahi rahi",
+                   "taangein achanak hil nahi rahi",
+                   "taangein achanak hil nahi raheen",
+                   "pair achanak hil nahi raha",
+                   "arm suddenly numb","leg suddenly numb",
+                   "hand suddenly numb","foot suddenly numb",
+                   "ہاتھ اچانک ہل نہیں رہا","بازو اچانک ہل نہیں رہا",
+                   "ٹانگ اچانک ہل نہیں رہی","ٹانگیں اچانک ہل نہیں رہیں"],
     # Sudden inability to smile / face or mouth hanging on one side
     # filed ROUTINE with a normal reading (face drooping was covered,
     # "cannot smile on one side" and Roman/Urdu forms were not).

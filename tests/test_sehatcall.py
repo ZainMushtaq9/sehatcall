@@ -6519,3 +6519,31 @@ def test_sudden_voice_loss_throat_closed_forms_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_sudden_limb_not_moving_achanak_and_suddenly_numb_escalate():
+    # "achanak" between limb and "hil nahi raha/rahi", and English
+    # limb-"suddenly numb", filed ROUTINE with a normal reading,
+    # although the forms without "achanak" and "went numb" escalated.
+    # A limb moving again, negated numbness and mild tingling must
+    # not fire.
+    for text in ("taang achanak hil nahi rahi hai",
+                 "haath achanak hil nahi raha",
+                 "baazu achanak hil nahi raha",
+                 "pair achanak hil nahi raha",
+                 "my arm suddenly numb",
+                 "leg suddenly numb",
+                 "ٹانگ اچانک ہل نہیں رہی",
+                 "ہاتھ اچانک ہل نہیں رہا"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("taang achanak hil rahi hai",
+                 "arm is not suddenly numb",
+                 "haath achanak sunn nahi hua",
+                 "mild tingling in foot since yesterday",
+                 "mild rash",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
