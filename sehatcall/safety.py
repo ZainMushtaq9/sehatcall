@@ -3367,6 +3367,25 @@ RED_FLAGS = {
                    "suddenly hoarse","voice suddenly became hoarse",
                    "sudden hoarseness","voice suddenly muffled",
                    "suddenly muffled",
+                   # Sudden voice-loss / throat-closed forms filed
+                   # ROUTINE, although sudden hoarseness and throat
+                   # closing escalated. Sudden/closed wording is
+                   # stated, so a mild sore throat, a voice a bit
+                   # hoarse since yesterday and negated forms
+                   # ("voice has not suddenly gone", "awaz achanak
+                   # band nahi hui") do not fire.
+                   "voice has suddenly gone","voice suddenly gone",
+                   "suddenly lost my voice","suddenly lost his voice",
+                   "suddenly lost her voice",
+                   "voice suddenly disappeared",
+                   "voice has suddenly disappeared",
+                   "throat feels closed","throat is closed up",
+                   "throat closed up","throat feels closed up",
+                   "awaz achanak band","awaaz achanak band",
+                   "awaz achanak chali gayi",
+                   "gala band mehsoos",
+                   "آواز اچانک بند","اچانک آواز بند",
+                   "آواز اچانک چلی گئی",
                    "ہونٹوں میں جھنجھناہٹ","زبان میں جھنجھناہٹ",
                    "منہ میں کھجلی","گلہ میں کھجلی"],
     # Oral numbness in Roman Urdu / Urdu script (sunn pan, plural

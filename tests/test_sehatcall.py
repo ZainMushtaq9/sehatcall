@@ -6486,3 +6486,36 @@ def test_uncontrolled_drooling_saliva_flowing_forms_escalate():
         r = evaluate(128, 84, pulse=72, symptoms_text=text,
                      medicine_taken=True)
         assert r["level"] == "ROUTINE", text
+
+
+def test_sudden_voice_loss_throat_closed_forms_escalate():
+    # Sudden voice-loss and throat-closed forms filed ROUTINE with
+    # a normal reading, although sudden hoarseness and throat
+    # closing escalated. Negated forms, a mild sore throat and a
+    # voice a bit hoarse since yesterday must not fire.
+    for text in ("my voice has suddenly gone",
+                 "voice suddenly gone",
+                 "I suddenly lost my voice",
+                 "my voice suddenly disappeared",
+                 "my throat feels closed",
+                 "my throat is closed up",
+                 "awaz achanak band ho gayi hai",
+                 "awaz achanak chali gayi hai",
+                 "gala band mehsoos ho raha hai",
+                 "اچانک آواز بند ہو گئی ہے",
+                 "آواز اچانک چلی گئی ہے"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "URGENT", text
+    for text in ("my voice has not suddenly gone",
+                 "I have not suddenly lost my voice",
+                 "my throat does not feel closed",
+                 "awaz achanak band nahi hui",
+                 "آواز اچانک بند نہیں ہوئی",
+                 "mild sore throat",
+                 "voice is a bit hoarse since yesterday",
+                 "mild rash",
+                 "mild headache"):
+        r = evaluate(128, 84, pulse=72, symptoms_text=text,
+                     medicine_taken=True)
+        assert r["level"] == "ROUTINE", text
