@@ -22,7 +22,7 @@
   <meta name="twitter:description" content="Synthetic demo data only. No diagnosis. No medicine dose advice.">
   <meta name="twitter:image" content="https://zainmushtaq5439.pythonanywhere.com/og-image.png">
   <style>
-    :root { color-scheme: light; --paper:#f4f7f5; --ink:#17201c; --muted:#4f6157; --line:#d7dfdb; --teal:#087f5b; --teal-dark:#0b4f3a; --amber:#b7791f; --danger:#b42318; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    :root { color-scheme: light; --paper:#f4f7f5; --ink:#17201c; --muted:#4f6157; --line:#d7dfdb; --teal:#087f5b; --teal-dark:#0b4f3a; --amber:#b7791f; --danger:#b42318; --accent:#2057d6; --accent-dark:#1e40af; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
     main { width: min(1040px, calc(100% - 32px)); margin: 40px auto 56px; }
@@ -36,11 +36,11 @@
     td, th { border-bottom: 1px solid #e3eae6; padding: 9px 10px; text-align: left; }
     th { background: #eef4f1; color: var(--teal-dark); font-size: .88rem; letter-spacing: .02em; }
     button, input { font: inherit; }
-    button { border: 0; border-radius: 999px; padding: 11px 18px; background: var(--teal); color: #fff; cursor: pointer; font-weight: 650; transition: background-color 160ms ease-out, transform 120ms ease-out; }
-    button:hover:not(:disabled) { background: var(--teal-dark); }
+    button { border: 0; border-radius: 999px; padding: 11px 18px; background: var(--accent); color: #fff; cursor: pointer; font-weight: 650; transition: background-color 160ms ease-out, transform 120ms ease-out; }
+    button:hover:not(:disabled) { background: var(--accent-dark); }
+    button.secondary:hover:not(:disabled) { background: #d8e8df; }
     button:active:not(:disabled) { transform: scale(.98); }
     button.secondary { background: #e7f0ec; color: #145c45; }
-    button.secondary:hover:not(:disabled) { background: #d8e8df; }
     button:disabled { opacity: .55; cursor: wait; }
     button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
     a { color: var(--teal-dark); text-underline-offset: 2px; }
@@ -49,13 +49,13 @@
     .bubble { max-width: 88%; padding: 11px 14px; border-radius: 16px; line-height: 1.5; white-space: pre-wrap; animation: bubble-in 180ms ease-out; }
     @keyframes bubble-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
     .agent { background: #e8f5ef; justify-self: start; border-bottom-left-radius: 6px; }
-    .patient { background: #e9eefc; justify-self: end; border-bottom-right-radius: 6px; }
+    .patient { background: #eef4f1; justify-self: end; border-bottom-right-radius: 6px; }
     .error { display: none; background: #fff1f1; border: 1px solid var(--danger); border-radius: 10px; padding: 12px; }
     .error.visible { display: block; }
     #answer { flex: 1 1 280px; padding: 11px 14px; border: 1px solid #b9c7c0; border-radius: 999px; background: #fcfdfc; }
     #answer { transition: flex-grow 200ms ease-out, border-color 160ms ease-out, box-shadow 160ms ease-out; }
     #answer:focus { outline: 3px solid rgb(8 127 91 / 30%); outline-offset: 1px; border-color: var(--teal); flex-grow: 2; }
-    button[aria-busy="true"] { background: var(--teal-dark); cursor: wait; }
+    button[aria-busy="true"] { background: var(--accent-dark); cursor: wait; }
     .skeleton-bubble { justify-self: start; width: min(420px, 88%); height: 52px; border-radius: 16px; border-bottom-left-radius: 6px; background: #e4ece8; animation: skeleton-pulse 900ms ease-in-out infinite alternate; }
     @keyframes skeleton-pulse { from { opacity: .55; } to { opacity: 1; } }
     .muted { color: var(--muted); }
