@@ -4,6 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SehatCall Clinician Dashboard (Synthetic)</title>
+  <meta name="description" content="SehatCall synthetic voice follow-up demo and clinician dashboard. Synthetic demo data only. No diagnosis. No medicine dose advice.">
+  <link rel="canonical" href="https://zainmushtaq5439.pythonanywhere.com/">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="SehatCall — Synthetic Voice Follow-up Demo">
+  <meta property="og:description" content="Synthetic demo data only. No diagnosis. No medicine dose advice. Deterministic safety rules decide escalation.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zainmushtaq5439.pythonanywhere.com/">
+  <meta property="og:site_name" content="SehatCall">
+  <meta property="og:image" content="https://zainmushtaq5439.pythonanywhere.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SehatCall synthetic voice follow-up demo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SehatCall — Synthetic Voice Follow-up Demo">
+  <meta name="twitter:description" content="Synthetic demo data only. No diagnosis. No medicine dose advice.">
+  <meta name="twitter:image" content="https://zainmushtaq5439.pythonanywhere.com/og-image.png">
   <style>
     :root { color-scheme: light; --paper:#f4f7f5; --ink:#17201c; --muted:#4f6157; --line:#d7dfdb; --teal:#087f5b; --teal-dark:#0b4f3a; --amber:#b7791f; --danger:#b42318; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     * { box-sizing: border-box; }
@@ -36,7 +52,11 @@
     .error { display: none; background: #fff1f1; border: 1px solid var(--danger); border-radius: 10px; padding: 12px; }
     .error.visible { display: block; }
     #answer { flex: 1 1 280px; padding: 11px 14px; border: 1px solid #b9c7c0; border-radius: 999px; background: #fcfdfc; }
-    #answer:focus { outline: 3px solid rgb(8 127 91 / 30%); outline-offset: 1px; border-color: var(--teal); }
+    #answer { transition: flex-grow 200ms ease-out, border-color 160ms ease-out, box-shadow 160ms ease-out; }
+    #answer:focus { outline: 3px solid rgb(8 127 91 / 30%); outline-offset: 1px; border-color: var(--teal); flex-grow: 2; }
+    button[aria-busy="true"] { background: var(--teal-dark); cursor: wait; }
+    .skeleton-bubble { justify-self: start; width: min(420px, 88%); height: 52px; border-radius: 16px; border-bottom-left-radius: 6px; background: #e4ece8; animation: skeleton-pulse 900ms ease-in-out infinite alternate; }
+    @keyframes skeleton-pulse { from { opacity: .55; } to { opacity: 1; } }
     .muted { color: var(--muted); }
     @media (max-width: 560px) { main { width: calc(100% - 24px); margin-top: 28px; } .notice, .card, .demo, .urgent { padding: 18px; } .bubble { max-width: 94%; } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
@@ -128,13 +148,25 @@
     chat.appendChild(bubble);
     bubble.scrollIntoView({behavior: 'smooth', block: 'nearest'});
   }
-  function setBusy(value) {
+  let skeleton = null;
+  function setBusy(value, label) {
     busy = value;
     startButton.disabled = value;
     routineButton.disabled = value;
     urgentButton.disabled = value;
     send.disabled = value || !sessionId;
     answer.disabled = value || !sessionId;
+    send.textContent = value && label === 'send' ? 'Sending\u2026' : 'Send';
+    send.setAttribute('aria-busy', value && label === 'send' ? 'true' : 'false');
+    startButton.textContent = value && label === 'start' ? 'Starting\u2026' : 'Start synthetic call';
+    startButton.setAttribute('aria-busy', value && label === 'start' ? 'true' : 'false');
+    if (value && !skeleton) {
+      skeleton = document.createElement('div');
+      skeleton.className = 'skeleton-bubble';
+      skeleton.setAttribute('aria-hidden', 'true');
+      chat.appendChild(skeleton);
+    }
+    if (!value && skeleton) { skeleton.remove(); skeleton = null; }
   }
   async function postJson(url, body) {
     const response = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
@@ -144,7 +176,7 @@
     return data;
   }
   async function startCall() {
-    clearError(); result.textContent = ''; chat.replaceChildren(); setBusy(true);
+    clearError(); result.textContent = ''; chat.replaceChildren(); setBusy(true, 'start');
     try {
       const data = await postJson('/api/call/start', {patient_code: 'DEMO1'});
       sessionId = data.session_id;
@@ -158,7 +190,7 @@
   }
   async function sendAnswer(text) {
     if (!sessionId || busy) return null;
-    clearError(); addBubble('patient', text); setBusy(true);
+    clearError(); addBubble('patient', text); setBusy(true, 'send');
     try {
       const data = await postJson('/api/call/step', {session_id: sessionId, text});
       addBubble('agent', data.agent);
